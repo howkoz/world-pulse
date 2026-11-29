@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Desk 29 Nov</title>
+<style>
+  :root {
+    --ink: #13202f; --ink2: #3c4a5a; --muted: #6b7887; --line: #dbe2ea; --bg: #f6f8fb; --card: #ffffff;
+    --blue: #1f6fb5; --red: #b3261e; --grey: #6b6b6b; --purple: #6a3fb5; --amber: #c77700; --teal: #00796b;
+    --green: #2e7d32; --navy: #0d2b4e; --sky: #e8f1fb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", Arial, Helvetica, sans-serif; line-height: 1.45; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+  .mast { background: var(--navy); color: #fff; padding: 18px 0 14px; }
+  .mast .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .brand { font-size: 28px; font-weight: 800; letter-spacing: .5px; }
+  .brand small { font-size: 13px; font-weight: 500; opacity: .75; margin-left: 10px; letter-spacing: 0; }
+  .clock { font-size: 13px; opacity: .9; font-variant-numeric: tabular-nums; }
+  .ticker { background: #0a2240; color: #cfe0f5; font-size: 13px; overflow: hidden; white-space: nowrap; border-top: 1px solid #1d3b60; }
+  .ticker span { display: inline-block; padding: 7px 0; animation: tick 80s linear infinite; }
+  .ticker b { color: #fff; margin: 0 6px 0 28px; }
+  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .hero { background: linear-gradient(180deg, #050b1a 0%, #0d2b4e 60%, #163d6b 100%); color: #fff; padding: 26px 0 30px; }
+  .kicker { display: inline-block; background: #ff5252; color: #fff; font-weight: 800; font-size: 12px; letter-spacing: 1px; padding: 3px 9px; border-radius: 4px; }
+  .hero h1 { font-size: 34px; margin: 10px 0 6px; line-height: 1.15; }
+  .hero p.dek { font-size: 16px; opacity: .92; margin: 0 0 18px; max-width: 860px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 26px; } }
+  .panel { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 14px; }
+  .panel h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #9cc3ec; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+  @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat { background: rgba(255,255,255,.08); border-radius: 10px; padding: 10px; }
+  .stat .n { font-size: 22px; font-weight: 800; }
+  .stat .l { font-size: 11.5px; opacity: .85; }
+  .btn { cursor: pointer; border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fff; border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 600; }
+  .btn.on { background: #fff; color: var(--navy); }
+  .cap { font-size: 13px; min-height: 40px; margin-top: 8px; background: rgba(255,255,255,.08); border-radius: 8px; padding: 8px 10px; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+
+  .scalebar { margin-top: 10px; }
+  .sbrow { display: grid; grid-template-columns: 170px 1fr 86px; align-items: center; gap: 8px; font-size: 12.5px; margin-bottom: 7px; }
+  .sbrow .trk { height: 16px; background: rgba(255,255,255,.08); border-radius: 5px; overflow: hidden; }
+  .sbrow .fil { height: 100%; width: 0; border-radius: 5px; transition: width 1.3s cubic-bezier(.2,.8,.2,1); }
+  .sbrow .v { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+
+  section { padding: 26px 0 6px; }
+  h2 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+
+  .tl { position: relative; height: 120px; margin: 10px 8px 0; }
+  .tl .rail { position: absolute; left: 0; right: 0; top: 54px; height: 8px; background: #e3e9f0; border-radius: 4px; }
+  .tl .dot { position: absolute; top: 49px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #aab6c3; cursor: pointer; }
+  .tl .dot.now { background: var(--green); } .tl .dot.step { background: var(--blue); } .tl .dot.open { background: var(--purple); }
+  .tl .dot.next { background: #ffb300; animation: pulse 1.6s infinite; }
+  .tl .dot.sel { transform: scale(1.3); }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,179,0,.6); } 100% { box-shadow: 0 0 0 12px rgba(255,179,0,0); } }
+  .tl .lab { position: absolute; font-size: 11px; color: var(--ink2); transform: translateX(-50%); white-space: nowrap; }
+  .tl .lab.up { top: 18px; } .tl .lab.down { top: 76px; }
+  .tip { margin-top: 12px; background: var(--sky); border-left: 4px solid var(--blue); padding: 10px 12px; border-radius: 6px; font-size: 14px; min-height: 44px; }
+  @media (max-width: 640px) { .tl .lab { font-size: 9.5px; } }
+
+  .count { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 1px; color: var(--navy); }
+  .agenda { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .ag { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+  .ag.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .rumour { border: 2px dashed #c62828; background: #fff6f5; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .5px; padding: 2px 8px; border-radius: 999px; color: #fff; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+  .chip { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; color: var(--ink2); }
+  .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .story { background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--blue); border-radius: 10px; padding: 14px; cursor: pointer; transition: transform .2s, box-shadow .2s; opacity: 0; transform: translateY(12px); }
+  .story.in { opacity: 1; transform: none; }
+  .story:hover { box-shadow: 0 6px 18px rgba(16,40,70,.12); transform: translateY(-2px); }
+  .story h4 { margin: 6px 0 4px; font-size: 16px; }
+  .story p { margin: 0; font-size: 13.5px; color: var(--ink2); }
+  .story .more { max-height: 0; overflow: hidden; transition: max-height .4s; font-size: 13px; color: var(--ink2); }
+  .story.open .more { max-height: 360px; }
+  .story .more ul { margin: 8px 0 4px; padding-left: 18px; }
+  .story .meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .story .cat { font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+  .story .hint { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+
+  .strip { position: relative; height: 210px; }
+  .strip .day { position: absolute; top: 0; bottom: 22px; border-left: 1px solid var(--line); font-size: 11.5px; color: var(--muted); padding-left: 4px; }
+  .strip .ev { position: absolute; height: 12px; border-radius: 6px; cursor: pointer; }
+  .strip .ev.approx { opacity: .45; }
+  .strip .ev:hover { outline: 2px solid var(--ink); }
+  .striptip { font-size: 13px; color: var(--ink2); min-height: 20px; }
+
+  footer { margin: 34px 0 0; padding: 18px 0 30px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  footer ul { padding-left: 18px; margin: 6px 0; columns: 2; }
+  @media (max-width: 700px) { footer ul { columns: 1; } }
+
+  /* Hormuz chokepoint hero visual */
+  .mineburst { animation: pop 1.6s ease-out infinite; transform-origin: center; }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.2); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.7); } }
+</style>
+</head>
+<body>
+
+<div class="mast">
+  <div class="wrap">
+    <div class="brand">World Desk <small>Howard's personal news, checked against the sources &middot; <a href="World-Pulse.html" style="color:#ffd36b">World Pulse home</a></small></div>
+    <div class="clock" id="clock">loading clock</div>
+  </div>
+</div>
+<div class="ticker"><span id="ticker"></span></div>
+
+<!-- HERO: STRAIT OF HORMUZ -->
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker">HEADLINE &middot; IRAN AND THE MILITARY</span>
+    <h1>Iran says two more tankers hit mines in the Strait of Hormuz, the world's main oil chokepoint</h1>
+    <p class="dek">On Sunday 29 November, Iran's Revolutionary Guard Corps navy said two oil tankers struck mines in the strait: one carrying more than two million barrels of crude north of Oman's port of Khasab, and a second while leaving the eastern end. The claims came with no evidence shown, and the United States Central Command has called some earlier mine reports false. The strait is the narrow gate for roughly a fifth of the world's oil, about twenty million barrels a day in normal times. Whatever the truth of any single strike, weeks of incidents have driven war-risk insurance to near thirty times its prewar level and left ship-tracking feeds disagreeing on how much traffic is still moving.</p>
+
+    <div class="hero-grid">
+      <div class="panel">
+        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">The chokepoint
+          <span><button class="btn on" id="vNorm">Normal flow</button> <button class="btn" id="vMine">Mines claimed</button> <button class="btn" id="vNow">Traffic now</button></span></h3>
+        <svg viewBox="0 0 400 300" id="strait" aria-label="Map of the Strait of Hormuz, the narrow sea gate between Iran to the north and Oman and the United Arab Emirates to the south, with oil tankers moving through" style="width:100%;max-width:400px;display:block;margin:2px auto 0">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff5252" stop-opacity=".5"/><stop offset="100%" stop-color="#ff5252" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- water -->
+          <rect x="0" y="0" width="400" height="300" fill="#0b2b45"/>
+          <!-- Iran (north) -->
+          <path d="M0 0 L400 0 L400 92 Q320 86 250 104 Q190 120 150 96 Q90 68 0 84 Z" fill="#13324d"/>
+          <text x="70" y="40" fill="#9cc3ec" font-size="12" font-weight="700" text-anchor="middle">IRAN</text>
+          <!-- Oman / UAE (south) -->
+          <path d="M0 300 L400 300 L400 196 Q320 190 250 176 Q190 162 150 188 Q90 214 0 200 Z" fill="#123a33"/>
+          <text x="90" y="268" fill="#8fd3c2" font-size="12" font-weight="700" text-anchor="middle">OMAN &amp; U.A.E.</text>
+          <text x="238" y="200" fill="#8fd3c2" font-size="9" text-anchor="middle">Khasab</text>
+          <circle cx="238" cy="188" r="3" fill="#8fd3c2"/>
+          <!-- the narrow gate marker -->
+          <line x1="150" y1="100" x2="150" y2="186" stroke="#ffb300" stroke-width="1.4" stroke-dasharray="4 4" opacity=".8"/>
+          <text x="150" y="150" fill="#ffd36b" font-size="9" text-anchor="middle" transform="rotate(-90 150 150)">narrowest point, about 33 km</text>
+          <!-- shipping lanes (hidden guides) -->
+          <path id="laneOut" d="M20 128 Q150 110 390 120" fill="none" stroke="none"/>
+          <path id="laneIn" d="M390 164 Q150 178 20 160" fill="none" stroke="none"/>
+          <path d="M20 128 Q150 110 390 120" fill="none" stroke="#1d4a6e" stroke-width="10" opacity=".35" stroke-linecap="round"/>
+          <path d="M390 164 Q150 178 20 160" fill="none" stroke="#1d4a6e" stroke-width="10" opacity=".35" stroke-linecap="round"/>
+          <text x="360" y="112" fill="#7fb0dd" font-size="8.5" text-anchor="end">outbound: oil to the world</text>
+          <text x="40" y="176" fill="#7fb0dd" font-size="8.5" text-anchor="start">inbound: empty tankers</text>
+          <!-- tankers + bursts -->
+          <g id="tankers"></g>
+          <g id="bursts"></g>
+        </svg>
+        <div class="count" id="straitCount" style="color:#ffd36b;text-align:center;font-size:30px">~20M</div>
+        <div class="cap" id="straitCap">In normal times about twenty million barrels of oil a day pass through this gate, roughly a fifth of the world's supply. Pick a view.</div>
+      </div>
+
+      <div class="panel">
+        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">Where it is
+          <span><button class="btn on" id="gStrait">Strait</button> <button class="btn" id="gKhasab">Khasab</button></span></h3>
+        <canvas id="globe" style="width:100%;max-width:360px;aspect-ratio:1/1;display:block;margin:0 auto;cursor:grab" aria-label="Realistic globe showing the Strait of Hormuz between Iran and Oman"></canvas>
+        <div class="legend" style="display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:#cfe0f5;margin-top:6px;justify-content:center">
+          <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffd36b;margin-right:5px;vertical-align:-1px"></i>Strait of Hormuz</span>
+          <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8fd3c2;margin-right:5px;vertical-align:-1px"></i>Khasab, Oman</span>
+        </div>
+        <div class="scalebar">
+          <div class="sbrow"><span>This cargo (barrels)</span><div class="trk"><div class="fil" id="fCargo" style="background:#ffb300"></div></div><span class="v">2M+</span></div>
+          <div class="sbrow"><span>Through the strait, a day</span><div class="trk"><div class="fil" id="fFlow" style="background:linear-gradient(90deg,#7fb0dd,#4fc3f7)"></div></div><span class="v">~20M</span></div>
+          <div class="sbrow"><span>War-risk insurance</span><div class="trk"><div class="fil" id="fIns" style="background:linear-gradient(90deg,#ff8a80,#ff5252)"></div></div><span class="v">~30x</span></div>
+        </div>
+        <div class="cap" id="gcap">Real coastlines and today's real day and night line. Drag to spin, or press a button. The strait is only about 33 kilometres (21 miles) wide at its narrowest.</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">2</div><div class="l">tankers Iran says hit mines on Sunday (Iran's claim, unverified)</div></div>
+      <div class="stat"><div class="n">~20M</div><div class="l">barrels of oil a day through the strait in normal times</div></div>
+      <div class="stat"><div class="n">~30x</div><div class="l">rise in war-risk insurance for the route, reports say</div></div>
+      <div class="stat"><div class="n">33 km</div><div class="l">width of the strait at its narrowest (about 21 miles)</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <h2>How a chokepoint crisis builds</h2>
+    <p class="sub">Four steps, from a quiet shipping lane to a world oil worry. Click any dot.</p>
+    <div class="card">
+      <div class="tl" id="tl"><div class="rail"></div></div>
+      <div class="tip" id="tltip">Click a dot to see what it means.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="two">
+      <div class="card">
+        <h2 style="font-size:18px">What is next</h2>
+        <p class="sub">Click one. Countdowns run from your clock; once a moment passes, this page cannot know what happened: check World Pulse.</p>
+        <div class="agenda" id="agenda"></div>
+        <div class="count" id="cd" style="margin-top:10px">--</div>
+        <div style="font-size:13px;color:var(--ink2)" id="cdw"></div>
+        <div class="tip" id="agtip"></div>
+      </div>
+      <div class="card rumour">
+        <span class="tag" style="background:#c62828">IRAN'S OWN CLAIM</span>
+        <h2 style="font-size:17px;margin-top:8px">Two more tankers hit mines in Hormuz</h2>
+        <p style="margin:4px 0 8px;font-size:14px;color:var(--ink2)">Only Iran's Revolutionary Guard says so, with no evidence shown, as it has nearly every day for weeks. The United States Central Command has called some earlier mine reports false.</p>
+        <span class="tag" style="background:#c62828">EACH SIDE'S OWN CLAIM</span>
+        <h2 style="font-size:17px;margin-top:8px">Over 1,000 drones downed, a second night</h2>
+        <p style="margin:4px 0 8px;font-size:14px;color:var(--ink2)">Russia says it shot down 1,017 Ukrainian drones overnight; Ukraine does not publish its launch count. Neither figure can be checked independently.</p>
+        <span class="tag" style="background:#c62828">REPORTED, NOT CONFIRMED</span>
+        <h2 style="font-size:17px;margin-top:8px">The strait is near closed</h2>
+        <p style="margin:4px 0 0;font-size:14px;color:var(--ink2)">One ship-tracking brief records only a couple of transits a day against a baseline near 85; another feed says traffic actually ticked up this month. The two measure different things.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The rest of the world today</h2>
+    <p class="sub">From this morning's scan (29 Nov, about 11:50 UTC, Coordinated Universal Time). Filter by topic, click a card for what changed.</p>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <h2>The week at a glance</h2>
+    <p class="sub">Each bar is one story, placed on the day it happened (Eastern). Faded bars: only the day is known. Hover a bar. <a href="timelines/World-Events-Timeline-Update-29Nov2026.svg">Open the full timeline picture</a>.</p>
+    <div class="card">
+      <div class="strip" id="strip"></div>
+      <div class="striptip" id="striptip">&nbsp;</div>
+    </div>
+  </section>
+
+  <footer>
+    <b>Key:</b> IRGC = Islamic Revolutionary Guard Corps. CENTCOM = United States Central Command. ADNOC = Abu Dhabi National Oil Company. U.A.E. = United Arab Emirates. FCC = Federal Communications Commission. CIA = Central Intelligence Agency. FBI = Federal Bureau of Investigation. NCIC = National Crime Information Center. FinCEN = Financial Crimes Enforcement Network. WHO = World Health Organization. ETF = exchange-traded fund. S&amp;P = Standard and Poor's. UK = United Kingdom. US = United States. VRAEM = Valley of the Apurimac, Ene and Mantaro Rivers (Peru). km = kilometres. UTC = Coordinated Universal Time.<br>
+    <b>Sources:</b>
+    <ul>
+      <li><a href="https://www.anews.com.tr/world/2026/11/29/two-tankers-hit-naval-mines-in-strait-of-hormuz">Anews: Iran says two tankers hit naval mines in the Strait of Hormuz</a></li>
+      <li><a href="https://aa.com.tr/en/world/morning-briefing-nov-29-2026/4141754">Anadolu Agency: morning briefing, 29 November 2026</a></li>
+      <li><a href="https://oilprice.com/Latest-Energy-News/World-News/Tanker-Traffic-at-Hormuz-Ticks-Up-Despite-Intensified-Attacks.html">OilPrice: tanker traffic at Hormuz ticks up despite intensified attacks</a></li>
+      <li><a href="https://abcnews.com/International/wireStory/russian-attacks-kill-3-ukraine-moscow-downed-1000-138511552">ABC News: Russian attacks kill at least three in Ukraine as Moscow claims over 1,000 drones downed</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/11/29/russian-strikes-on-ukraine-kill-three-as-moscow-claims-to-capture-village">Al Jazeera: Russian strikes kill three as Moscow claims to capture a village</a></li>
+      <li><a href="https://www.arabnews.com/world/magnitude-67-earthquake-strikes-near-east-coast-of-russias-kamchatka-3014409">Arab News: magnitude 6.7 earthquake strikes near Russia's Kamchatka coast</a></li>
+      <li><a href="https://earthquake.usgs.gov/earthquakes/map/">United States Geological Survey: earthquake map</a></li>
+      <li><a href="https://www.yahoo.com/news/world/articles/eight-killed-peruvian-military-helicopter-041921797.html">Yahoo News: eight killed in a Peruvian military helicopter crash</a></li>
+      <li><a href="https://globalnews.ca/news/12170074/afghanistan-school-explosion/">Global News: 10 dead, 110 wounded in an Afghanistan school explosion</a></li>
+      <li><a href="https://cointelegraph.com/markets/bitcoin-price-below-59k-anthropic-tech-stock-rebound">Cointelegraph: bitcoin price below 59,000 dollars</a></li>
+      <li><a href="https://news.bitcoin.com/market-updates/bitcoin-price-lags-wall-street-best-week-since-2022/">Bitcoin.com: bitcoin lags as Wall Street posts its best week since 2022</a></li>
+      <li><a href="https://www.bloomberg.com/news/articles/2026-11-27/lloyds-says-outage-on-banking-app-website-affecting-customers">Bloomberg: Lloyds says the banking app and website outage affected customers</a></li>
+      <li><a href="https://www.npr.org/2026/11/26/g-s1-155957/congo-ebola-responders">NPR: Congo Ebola outbreak reaches 12,000 cases as some responders evacuate</a></li>
+    </ul>
+    Facts checked 29 Nov 2026 about 11:50 UTC. The page works out times live from your clock, but it does not fetch news: once a countdown reaches zero it cannot know what happened.
+  </footer>
+</div>
+
+<script src="pulse/world-land.js"></script>
+<script src="pulse/globe.js"></script>
+<script>
+(function () {
+  var ET = 'America/New_York';
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function fmt(ms, opts) { return new Date(ms).toLocaleString('en-US', Object.assign({ timeZone: ET }, opts)); }
+  function el(tag, attrs) { var n = document.createElementNS(SVGNS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); return n; }
+
+  // ---- hero left: the strait ----
+  var tankG = document.getElementById('tankers'), burstG = document.getElementById('bursts');
+  var straitCount = document.getElementById('straitCount'), straitCap = document.getElementById('straitCap');
+
+  function spawnTankers(nOut, nIn) {
+    tankG.innerHTML = '';
+    function one(path, n, color) {
+      for (var i = 0; i < n; i++) {
+        var g = el('g', {});
+        var hull = el('path', { d: 'M-6 -2 L4 -2 L7 0 L4 2 L-6 2 Z', fill: color, opacity: .95 });
+        var deck = el('rect', { x: -4, y: -1.1, width: 3, height: 2.2, fill: '#0d2b4e', opacity: .6 });
+        g.appendChild(hull); g.appendChild(deck);
+        var am = el('animateMotion', { dur: (9 + Math.random() * 6).toFixed(2) + 's', repeatCount: 'indefinite', rotate: 'auto', begin: (-Math.random() * 12).toFixed(2) + 's' });
+        am.appendChild(el('mpath', { href: '#' + path }));
+        am.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#' + path);
+        g.appendChild(am);
+        tankG.appendChild(g);
+      }
+    }
+    one('laneOut', nOut, '#ffd36b');
+    one('laneIn', nIn, '#7fb0dd');
+  }
+  function spawnBursts(n) {
+    burstG.innerHTML = '';
+    for (var i = 0; i < n; i++) {
+      var bx = 120 + Math.random() * 120, by = 118 + Math.random() * 44;
+      var b = el('circle', { cx: bx, cy: by, r: 4, fill: '#ff5252', class: 'mineburst' });
+      b.style.animationDelay = (Math.random() * 1.6).toFixed(2) + 's';
+      burstG.appendChild(b);
+    }
+  }
+
+  var VIEW = {
+    Norm: { count: '~20M', out: 8, in: 6, bursts: 0,
+      t: 'In normal times about twenty million barrels of oil a day move out through the strait, roughly a fifth of the world\'s supply. Tankers run in two lanes, out loaded and back empty.' },
+    Mine: { count: '2', out: 4, in: 3, bursts: 6,
+      t: 'Iran\'s Revolutionary Guard says two tankers hit mines on Sunday, one with more than two million barrels near Khasab. No evidence was shown, and the United States Central Command has called some earlier mine reports false. The red flashes mark the claimed strikes.' },
+    Now: { count: '?', out: 3, in: 2, bursts: 2,
+      t: 'How much is still moving is disputed. One ship-tracking brief records only a couple of transits a day against a baseline near 85; another feed says traffic actually rose this month. The two feeds measure different things, so treat the picture as unclear.' }
+  };
+  function setView(k) {
+    var s = VIEW[k];
+    ['Norm', 'Mine', 'Now'].forEach(function (x) { var b = document.getElementById('v' + x); if (b) b.classList.toggle('on', x === k); });
+    spawnTankers(s.out, s.in); spawnBursts(s.bursts);
+    straitCount.textContent = s.count; straitCap.textContent = s.t;
+  }
+  document.getElementById('vNorm').onclick = function () { setView('Norm'); };
+  document.getElementById('vMine').onclick = function () { setView('Mine'); };
+  document.getElementById('vNow').onclick = function () { setView('Now'); };
+
+  // scale bars (share of a 20M-a-day scale; insurance shown as its own share)
+  setTimeout(function () {
+    document.getElementById('fCargo').style.width = '10%';   // ~2M of ~20M
+    document.getElementById('fFlow').style.width = '100%';
+    document.getElementById('fIns').style.width = '100%';
+  }, 60);
+
+  // ---- hero right: the globe ----
+  var gcap = document.getElementById('gcap'), G = null;
+  var STRAIT = { lat: 26.57, lon: 56.25 }, KHASAB = { lat: 26.18, lon: 56.24 };
+  try {
+    G = WorldGlobe(document.getElementById('globe'), { lat: 26.4, lon: 56.0, spin: 0,
+      markers: [{ lat: STRAIT.lat, lon: STRAIT.lon, color: '#ffd36b', title: 'Strait of Hormuz', key: 'S' },
+                { lat: KHASAB.lat, lon: KHASAB.lon, color: '#8fd3c2', title: 'Khasab, Oman', key: 'K' }],
+      onPick: function (m) { if (m && m.key === 'K') showKhasab(); else showStrait(); } });
+  } catch (e) { gcap.textContent = 'The globe could not load in this browser. The Strait of Hormuz is the narrow sea gate between Iran and Oman, the way out for about a fifth of the world\'s oil.'; }
+  function showStrait() {
+    document.getElementById('gStrait').classList.add('on'); document.getElementById('gKhasab').classList.remove('on');
+    gcap.textContent = 'The Strait of Hormuz links the Gulf to the open sea. It is only about 33 kilometres (21 miles) wide at its narrowest, so every loaded tanker funnels through the same gate.';
+    if (G && G.focus) { try { G.focus(STRAIT.lat, STRAIT.lon); } catch (e) {} }
+  }
+  function showKhasab() {
+    document.getElementById('gKhasab').classList.add('on'); document.getElementById('gStrait').classList.remove('on');
+    gcap.textContent = 'Khasab sits on Oman\'s Musandam peninsula, right at the strait. Iran said one tanker struck a mine north of Khasab on Sunday.';
+    if (G && G.focus) { try { G.focus(KHASAB.lat, KHASAB.lon); } catch (e) {} }
+  }
+  document.getElementById('gStrait').onclick = showStrait;
+  document.getElementById('gKhasab').onclick = showKhasab;
+
+  setView('Norm');
+
+  // ---- "How a chokepoint crisis builds" four steps ----
+  var TL = [
+    { k: 'now', name: 'Weeks of incidents', when: 'through November', d: 'For weeks, Iran\'s Revolutionary Guard has reported near-daily mine strikes and tanker incidents in and around the strait. Few are independently confirmed, and the United States has disputed some of them.' },
+    { k: 'step', name: 'Insurers react', when: 'as risk rises', d: 'War-risk insurance for the route climbs to near thirty times its prewar level, reports say. Higher premiums alone can slow traffic, even where no ship is actually hit.' },
+    { k: 'step', name: 'Two more claims', when: 'Sunday 29 Nov', d: 'Iran says two more tankers hit mines, one carrying over two million barrels near Khasab. No evidence is shown. The United States Central Command has called some earlier mine reports false.' },
+    { k: 'open', name: 'The open question', when: 'now', d: 'How much oil is really still moving is unclear. One tracking feed shows traffic rising this month; another records the strait as nearly closed. The two count different things, and the real figure is not settled.' }
+  ];
+  var tl = document.getElementById('tl'), dots = [];
+  TL.forEach(function (s, i) {
+    var x = 5 + i * (90 / (TL.length - 1));
+    var dd = document.createElement('div'); dd.className = 'dot ' + s.k; dd.style.left = x + '%'; tl.appendChild(dd);
+    var lab = document.createElement('div'); lab.className = 'lab ' + (i % 2 ? 'down' : 'up'); lab.style.left = x + '%'; lab.textContent = s.name; tl.appendChild(lab);
+    dd.addEventListener('click', function () {
+      dots.forEach(function (o) { o.classList.remove('sel'); }); dd.classList.add('sel');
+      document.getElementById('tltip').innerHTML = '<b>' + s.when + '</b> &middot; ' + s.d;
+    });
+    dots.push(dd);
+  });
+
+  // ---- what is next ----
+  var UP = [
+    { k: 'Markets reopen', t: Date.UTC(2026, 11, 1, 14, 30), end: Date.UTC(2026, 11, 1, 21, 0), when: 'Monday 1 December, United States open. A guide time.', d: 'Wall Street reopens after the holiday weekend. A fresh move in oil, after the weekend\'s Hormuz claims, would show up here first.' },
+    { k: 'Starship Flight 16', t: Date.UTC(2026, 11, 15, 0, 0), end: Date.UTC(2026, 11, 31, 0, 0), when: 'Targeted for December; no date set. A rough guide.', d: 'SpaceX\'s sixteenth Starship test flight is reportedly aimed at December, possibly from Florida, with Ship 43. The Federal Aviation Administration has not cleared a date.' },
+    { k: 'FinCEN filing deadline', t: Date.UTC(2026, 11, 30, 5, 0), end: Date.UTC(2026, 11, 31, 0, 0), when: 'Extended to 30 December after the hack.', d: 'After the Financial Crimes Enforcement Network took systems offline, it pushed some filing deadlines to 30 December.' },
+    { k: 'SpaceX space station', t: Date.UTC(2033, 10, 1, 0, 0), end: Date.UTC(2033, 11, 31, 0, 0), when: 'By November 2033, under the new licence. A very long countdown.', d: 'SpaceX must launch at least one authorised orbital data-centre station by 2033 to keep its one-million-satellite licence.' }
+  ];
+  var selU = 0, agEl = document.getElementById('agenda');
+  UP.forEach(function (u, i) {
+    var b = document.createElement('button'); b.className = 'ag' + (i === selU ? ' on' : ''); b.textContent = u.k;
+    b.onclick = function () { selU = i; agEl.querySelectorAll('.ag').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); tick(); };
+    agEl.appendChild(b);
+  });
+  function hms(ms) { var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400); return (d ? d + 'd ' : '') + String(Math.floor(s % 86400 / 3600)).padStart(2, '0') + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  function tick() {
+    var now = Date.now(), u = UP[selU], cd = document.getElementById('cd');
+    document.getElementById('clock').textContent = fmt(now, { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', second: '2-digit' }) + ' Eastern';
+    document.getElementById('agtip').textContent = u.d;
+    document.getElementById('cdw').textContent = 'Counting to ' + fmt(u.t, { year: 'numeric', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + ' Eastern. ' + u.when;
+    if (now < u.t) { cd.textContent = hms(u.t - now); cd.style.fontSize = '40px'; }
+    else if (now < u.end) { cd.textContent = 'Time has come: what happened is not on this page'; cd.style.fontSize = '20px'; }
+    else { cd.textContent = 'Passed: check World Pulse for the result'; cd.style.fontSize = '20px'; }
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---- stories grid ----
+  var CATS = {
+    space: ['#3949ab', 'Space'], tech: ['#1f6fb5', 'Tech and science'], mil: ['#b3261e', 'Iran and military'], war: ['#6b6b6b', 'Wars and spying'],
+    money: ['#6a3fb5', 'Money'], health: ['#c77700', 'Health'], acc: ['#00796b', 'Accidents and weather'], world: ['#0d2b4e', 'World politics']
+  };
+  var STATUS = { upd: ['#1f6fb5', 'UPDATED'], neu: ['#2e7d32', 'NEW'], un: ['#c62828', 'UNPROVEN'], same: ['#8a96a3', 'NO CHANGE'], res: ['#ef6c00', 'RESULT'] };
+  var STORIES = [
+    { c: 'mil', s: 'upd', h: 'Two more tankers hit mines in Hormuz, Iran says', p: 'The headline: the world\'s oil gate under strain.', more: ['Iran\'s Revolutionary Guard says two tankers struck mines on Sunday, one with over two million barrels near Khasab.', 'No evidence was shown; the United States has called some earlier mine reports false.', 'War-risk insurance for the route is reported near thirty times its prewar level.'] },
+    { c: 'war', s: 'upd', h: 'Over 1,000 drones downed for a second night', p: 'Ukraine and Russia keep up the aerial war.', more: ['Russia says it shot down 1,017 Ukrainian drones overnight, hundreds aimed at the Moscow region.', 'Russian strikes killed at least three in Ukraine; Russia launched 140 drones, Ukraine says.', 'Russia also claimed to capture the village of Kolomiytsi. All counts are each side\'s own.'] },
+    { c: 'acc', s: 'neu', h: 'Magnitude 6.7 quake off Russia\'s Kamchatka', p: 'Deep and far offshore, so no tsunami.', more: ['The quake struck about 62 kilometres north-northwest of Yelizovo on Saturday.', 'It was near 188 kilometres deep, so there was no tsunami threat and no immediate damage.', 'Kamchatka has been active since a magnitude 8.8 quake there in July 2025.'] },
+    { c: 'acc', s: 'neu', h: 'Peru military helicopter crash kills eight', p: 'A rescue flight goes down in the coca valley.', more: ['A Peruvian Air Force Mi-17 crashed in the VRAEM while extracting an army patrol.', 'Eight were killed, five Air Force and three Army; the pilot survived.', 'The cause is under investigation. It is Peru\'s second deadly Mi-17 crash this year.'] },
+    { c: 'acc', s: 'neu', h: 'School explosion in eastern Afghanistan kills 10', p: 'A blast near a Kunar school, mostly children.', more: ['The interior ministry put the toll at 10 dead and about 110 wounded, most of them schoolchildren.', 'Officials said the blast appeared to start at a neighbouring store of mining explosives.', 'Some outlets reported lower figures; an investigation is underway.'] },
+    { c: 'money', s: 'upd', h: 'Bitcoin near 59,000 dollars, worst month since 2022', p: 'Deep in the red for November.', more: ['Bitcoin traded near 59,000 to 59,500 dollars on Sunday, little changed on the day.', 'One tracker put November down about 23.5 percent, its weakest month since June 2022.', 'Spot exchange-traded funds saw roughly an eighth straight day of outflows.'] },
+    { c: 'money', s: 'same', h: 'Wall Street closed after its best week since 2022', p: 'No new trading over the weekend.', more: ['Friday\'s shortened session capped Wall Street\'s best week since 2022.', 'The Standard and Poor\'s 500 index sat near 7,297.', 'The next session is Monday 1 December.'] },
+    { c: 'tech', s: 'upd', h: 'Lloyds and Bank of Scotland outage resolved', p: 'Services back after the Black Friday failure.', more: ['Lloyds Banking Group said all services were back up and running.', 'Reports say there is no sign it was a cyberattack; no root cause has been given.', 'The bank said it would run a standard internal review.'] },
+    { c: 'mil', s: 'upd', h: 'Houthi missiles intercepted over Saudi Arabia', p: 'Coalition downs ballistic missiles.', more: ['The Saudi-led coalition said it intercepted Houthi ballistic missiles toward the Eastern Province.', 'Debris fell after the interception, but no civilian injuries were reported.', 'Still marked developing on World Pulse.'] },
+    { c: 'health', s: 'same', h: 'Congo Ebola holds near 12,000 cases', p: 'No new figure today.', more: ['Congo\'s count stands near 12,021 confirmed cases and about 5,900 deaths.', 'It is the fastest-growing Ebola outbreak on record.', 'Fighting is still hampering response teams.'] },
+    { c: 'space', s: 'same', h: 'SpaceX million-satellite licence, Flight 16 ahead', p: 'No new development on the licence.', more: ['The one-million-satellite approval still carries long deadlines and conditions.', 'Separately, Starship Flight 16 is targeted for December, reportedly from Florida.', 'No launch date has been set.'] },
+    { c: 'tech', s: 'same', h: 'Treasury FinCEN systems still offline', p: 'No new figure on the cyber incident.', more: ['The Financial Crimes Enforcement Network\'s systems stayed offline after the breach.', 'Officials have not said what, if anything, was reached.', 'A reported CIA intrusion is still unconfirmed in extent.'] },
+    { c: 'war', s: 'same', h: 'Russian flotilla to Libya still reported turned back', p: 'No new development.', more: ['Reuters still reports, from unnamed sources, that the flotilla reversed course.', 'It followed the sinking of a Russian warship off Libya on 22 November.', 'Russia has not confirmed it.'] },
+    { c: 'tech', s: 'same', h: 'Riemann proof still under human review', p: 'Computers accept it; mathematicians keep reading.', more: ['The computer-checked Lean proof still has the Lean group\'s confidence.', 'No short, human-readable version has been published.', 'The claim is by an Anthropic mathematician who worked with the Claude model.'] },
+    { c: 'acc', s: 'same', h: 'Nigeria funeral-boat toll stays at 24', p: 'No new development on the Bayelsa capsize.', more: ['The boat capsized on 20 November carrying mourners to a burial.', 'The toll stands at about 24.', 'The boat\'s manager was taken into custody.'] },
+    { c: 'acc', s: 'same', h: 'Manchester arena substance still unidentified', p: 'Tests continue; no arrest.', more: ['Tests on the substance released at the Manchester concert are still outstanding.', 'Dozens were treated for eye irritation; one went to hospital.', 'Police are still investigating.'] },
+    { c: 'world', s: 'same', h: 'Germany holds two over an Iran-linked plot', p: 'No new development.', more: ['Two men were arrested over a suspected Iran-linked synagogue plot.', 'They are accused of belonging to a group the United States and others call a proxy.', 'The case is still developing.'] }
+  ];
+  var chips = document.getElementById('chips'), grid = document.getElementById('grid'), active = 'all';
+  function chip(key, label, col) {
+    var b = document.createElement('button'); b.className = 'chip' + (key === 'all' ? ' on' : '');
+    b.innerHTML = (col ? '<i style="background:' + col + '"></i>' : '') + label;
+    b.onclick = function () { active = key; chips.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('on'); }); b.classList.add('on'); render(); };
+    chips.appendChild(b);
+  }
+  chip('all', 'All');
+  Object.keys(CATS).forEach(function (k) { chip(k, CATS[k][1], CATS[k][0]); });
+  function render() {
+    grid.innerHTML = '';
+    STORIES.filter(function (s) { return active === 'all' || s.c === active; }).forEach(function (s, i) {
+      var e = document.createElement('div'); e.className = 'story'; e.style.borderLeftColor = CATS[s.c][0];
+      e.innerHTML = '<div class="meta"><span class="cat" style="color:' + CATS[s.c][0] + '">' + CATS[s.c][1] + '</span>' +
+        '<span class="tag" style="background:' + STATUS[s.s][0] + '">' + STATUS[s.s][1] + '</span></div>' +
+        '<h4>' + s.h + '</h4><p>' + s.p + '</p><div class="more"><ul><li>' + s.more.join('</li><li>') + '</li></ul></div>' +
+        '<div class="hint">Click for details</div>';
+      e.onclick = function () { e.classList.toggle('open'); e.querySelector('.hint').textContent = e.classList.contains('open') ? 'Click to close' : 'Click for details'; };
+      grid.appendChild(e);
+      setTimeout(function () { e.classList.add('in'); }, 60 * i);
+    });
+  }
+  render();
+
+  var tick2 = document.getElementById('ticker'), tt = [{ h: 'Iran says two more tankers hit mines in the Strait of Hormuz, the world\'s main oil chokepoint' }].concat(STORIES).map(function (s) { return '<b>&#9679;</b>' + s.h; }).join('');
+  tick2.innerHTML = tt + tt;
+
+  // ---- week strip (Eastern days, 24 to 29 Nov) ----
+  var strip = document.getElementById('strip'), D0 = 24, D1 = 29, rowY = 22;
+  for (var dd2 = D0; dd2 <= D1; dd2++) {
+    var dv = document.createElement('div'); dv.className = 'day'; dv.style.left = ((dd2 - D0) / (D1 - D0) * 100) + '%';
+    dv.textContent = dd2 < D1 ? new Date(Date.UTC(2026, 10, dd2)).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }) + ' ' + dd2 : ''; strip.appendChild(dv);
+  }
+  var row = 0, items = [
+    { c: 'mil', h: 'Iran says two more tankers hit mines in Hormuz', d: [29, 6, 29, 12, 1] },
+    { c: 'war', h: 'Russia and Ukraine trade over 1,000 drones again', d: [29, 2, 29, 8, 0] },
+    { c: 'acc', h: 'Magnitude 6.7 quake off Russia\'s Kamchatka', d: [28, 13, 28, 14, 0] },
+    { c: 'acc', h: 'Peru military helicopter crash kills eight', d: [28, 12, 28, 16, 1] },
+    { c: 'acc', h: 'School explosion in Kunar, Afghanistan, kills 10', d: [28, 5, 28, 7, 0] },
+    { c: 'mil', h: 'Houthi missiles intercepted over Saudi Arabia', d: [29, 4, 29, 6, 1] },
+    { c: 'money', h: 'Bitcoin near a Black Friday low, worst month since 2022', d: [28, 10, 29, 12, 1] },
+    { c: 'money', h: 'Wall Street caps its best week since 2022', d: [27, 12, 27, 18, 0] },
+    { c: 'tech', h: 'Lloyds and Bank of Scotland outage resolved', d: [28, 9, 28, 12, 0] },
+    { c: 'space', h: 'FCC clears SpaceX for up to one million satellites', d: [25, 12, 26, 20, 1] },
+    { c: 'health', h: 'Congo Ebola holds near 12,000 cases', d: [26, 10, 26, 12, 1] },
+    { c: 'war', h: 'Ukraine downs a Russian jet drone with a laser', d: [28, 2, 28, 4, 0] },
+    { c: 'world', h: 'Germany arrests two over an Iran-linked plot', d: [27, 8, 27, 12, 1] }];
+  items.sort(function (a, b) { return (a.d[0] * 24 + a.d[1]) - (b.d[0] * 24 + b.d[1]); });
+  items.forEach(function (s) {
+    var a = ((s.d[0] - D0) * 24 + s.d[1]) / ((D1 - D0) * 24) * 100, b = ((s.d[2] - D0) * 24 + s.d[3]) / ((D1 - D0) * 24) * 100;
+    a = Math.max(0, a);
+    var ev = document.createElement('div'); ev.className = 'ev' + (s.d[4] ? ' approx' : '');
+    ev.style.left = a + '%'; ev.style.width = Math.max(0.8, b - a) + '%'; ev.style.top = (rowY + row * 13) + 'px'; ev.style.background = CATS[s.c][0];
+    ev.onmouseenter = function () { document.getElementById('striptip').innerHTML = '<b style="color:' + CATS[s.c][0] + '">' + CATS[s.c][1] + ':</b> ' + s.h + (s.d[4] ? ' <i>(only the day is known)</i>' : ''); };
+    strip.appendChild(ev); row++;
+  });
+  strip.style.height = (rowY + row * 13 + 30) + 'px';
+})();
+</script>
+<style id="theme-toggle-style">/* theme-toggle-v2 */
+html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }
+html.dark body { background: #ffffff; }
+html.dark img, html.dark video, html.dark picture, html.dark canvas { filter: invert(1) hue-rotate(180deg); }
+#theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 2147483000; padding: 6px 12px;
+  border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; color: #1e3a8a;
+  font: 600 12px 'Segoe UI', Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#theme-toggle:hover { background: #eef3ff; }
+@media print { #theme-toggle { display: none; } }
+</style>
+<button id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
+<script id="theme-toggle-script">
+(function () {
+  var root = document.documentElement, key = 'theme:' + location.pathname;
+  var btn = document.getElementById('theme-toggle');
+  function set(dark) {
+    root.classList.toggle('dark', dark);
+    if (btn) { btn.textContent = dark ? 'Light' : 'Dark'; }
+  }
+  try { set(localStorage.getItem(key) === 'dark'); } catch (e) { set(false); }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      set(dark);
+      try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>
