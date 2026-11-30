@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Desk 30 Nov</title>
+<style>
+  :root {
+    --ink: #13202f; --ink2: #3c4a5a; --muted: #6b7887; --line: #dbe2ea; --bg: #f6f8fb; --card: #ffffff;
+    --blue: #1f6fb5; --red: #b3261e; --grey: #6b6b6b; --purple: #6a3fb5; --amber: #c77700; --teal: #00796b;
+    --green: #2e7d32; --navy: #0d2b4e; --sky: #e8f1fb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", Arial, Helvetica, sans-serif; line-height: 1.45; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+  .mast { background: var(--navy); color: #fff; padding: 18px 0 14px; }
+  .mast .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .brand { font-size: 28px; font-weight: 800; letter-spacing: .5px; }
+  .brand small { font-size: 13px; font-weight: 500; opacity: .75; margin-left: 10px; letter-spacing: 0; }
+  .clock { font-size: 13px; opacity: .9; font-variant-numeric: tabular-nums; }
+  .ticker { background: #0a2240; color: #cfe0f5; font-size: 13px; overflow: hidden; white-space: nowrap; border-top: 1px solid #1d3b60; }
+  .ticker span { display: inline-block; padding: 7px 0; animation: tick 80s linear infinite; }
+  .ticker b { color: #fff; margin: 0 6px 0 28px; }
+  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .hero { background: linear-gradient(180deg, #050b1a 0%, #0d2b4e 60%, #163d6b 100%); color: #fff; padding: 26px 0 30px; }
+  .kicker { display: inline-block; background: #ff5252; color: #fff; font-weight: 800; font-size: 12px; letter-spacing: 1px; padding: 3px 9px; border-radius: 4px; }
+  .hero h1 { font-size: 34px; margin: 10px 0 6px; line-height: 1.15; }
+  .hero p.dek { font-size: 16px; opacity: .92; margin: 0 0 18px; max-width: 860px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 26px; } }
+  .panel { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 14px; }
+  .panel h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #9cc3ec; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+  @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat { background: rgba(255,255,255,.08); border-radius: 10px; padding: 10px; }
+  .stat .n { font-size: 22px; font-weight: 800; }
+  .stat .l { font-size: 11.5px; opacity: .85; }
+  .btn { cursor: pointer; border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fff; border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 600; }
+  .btn.on { background: #fff; color: var(--navy); }
+  .cap { font-size: 13px; min-height: 40px; margin-top: 8px; background: rgba(255,255,255,.08); border-radius: 8px; padding: 8px 10px; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+
+  .scalebar { margin-top: 10px; }
+  .sbrow { display: grid; grid-template-columns: 170px 1fr 86px; align-items: center; gap: 8px; font-size: 12.5px; margin-bottom: 7px; }
+  .sbrow .trk { height: 16px; background: rgba(255,255,255,.08); border-radius: 5px; overflow: hidden; }
+  .sbrow .fil { height: 100%; width: 0; border-radius: 5px; transition: width 1.3s cubic-bezier(.2,.8,.2,1); }
+  .sbrow .v { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+
+  section { padding: 26px 0 6px; }
+  h2 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+
+  .tl { position: relative; height: 120px; margin: 10px 8px 0; }
+  .tl .rail { position: absolute; left: 0; right: 0; top: 54px; height: 8px; background: #e3e9f0; border-radius: 4px; }
+  .tl .dot { position: absolute; top: 49px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #aab6c3; cursor: pointer; }
+  .tl .dot.now { background: var(--green); } .tl .dot.step { background: var(--blue); } .tl .dot.open { background: var(--purple); }
+  .tl .dot.next { background: #ffb300; animation: pulse 1.6s infinite; }
+  .tl .dot.sel { transform: scale(1.3); }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,179,0,.6); } 100% { box-shadow: 0 0 0 12px rgba(255,179,0,0); } }
+  .tl .lab { position: absolute; font-size: 11px; color: var(--ink2); transform: translateX(-50%); white-space: nowrap; }
+  .tl .lab.up { top: 18px; } .tl .lab.down { top: 76px; }
+  .tip { margin-top: 12px; background: var(--sky); border-left: 4px solid var(--blue); padding: 10px 12px; border-radius: 6px; font-size: 14px; min-height: 44px; }
+  @media (max-width: 640px) { .tl .lab { font-size: 9.5px; } }
+
+  .count { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 1px; color: var(--navy); }
+  .agenda { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .ag { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+  .ag.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .rumour { border: 2px dashed #c62828; background: #fff6f5; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .5px; padding: 2px 8px; border-radius: 999px; color: #fff; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+  .chip { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; color: var(--ink2); }
+  .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .story { background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--blue); border-radius: 10px; padding: 14px; cursor: pointer; transition: transform .2s, box-shadow .2s; opacity: 0; transform: translateY(12px); }
+  .story.in { opacity: 1; transform: none; }
+  .story:hover { box-shadow: 0 6px 18px rgba(16,40,70,.12); transform: translateY(-2px); }
+  .story h4 { margin: 6px 0 4px; font-size: 16px; }
+  .story p { margin: 0; font-size: 13.5px; color: var(--ink2); }
+  .story .more { max-height: 0; overflow: hidden; transition: max-height .4s; font-size: 13px; color: var(--ink2); }
+  .story.open .more { max-height: 360px; }
+  .story .more ul { margin: 8px 0 4px; padding-left: 18px; }
+  .story .meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .story .cat { font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+  .story .hint { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+
+  .strip { position: relative; height: 210px; }
+  .strip .day { position: absolute; top: 0; bottom: 22px; border-left: 1px solid var(--line); font-size: 11.5px; color: var(--muted); padding-left: 4px; }
+  .strip .ev { position: absolute; height: 12px; border-radius: 6px; cursor: pointer; }
+  .strip .ev.approx { opacity: .45; }
+  .strip .ev:hover { outline: 2px solid var(--ink); }
+  .striptip { font-size: 13px; color: var(--ink2); min-height: 20px; }
+
+  footer { margin: 34px 0 0; padding: 18px 0 30px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  footer ul { padding-left: 18px; margin: 6px 0; columns: 2; }
+  @media (max-width: 700px) { footer ul { columns: 1; } }
+
+  /* Aleutian quake hero visual */
+  .qring { animation: qr 2.4s ease-out infinite; transform-origin: 119px 208px; }
+  @keyframes qr { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(9); } }
+</style>
+</head>
+<body>
+
+<div class="mast">
+  <div class="wrap">
+    <div class="brand">World Desk <small>Howard's personal news, checked against the sources &middot; <a href="World-Pulse.html" style="color:#ffd36b">World Pulse home</a></small></div>
+    <div class="clock" id="clock">loading clock</div>
+  </div>
+</div>
+<div class="ticker"><span id="ticker"></span></div>
+
+<!-- HERO: ALEUTIAN EARTHQUAKE -->
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker">HEADLINE &middot; EARTHQUAKE</span>
+    <h1>A magnitude 7.4 earthquake shakes Alaska's Aleutian Islands and sets off a two-hour tsunami alert</h1>
+    <p class="dek">At 10:07 pm Eastern on Sunday 29 November (6:07 pm in Alaska), a strong, shallow earthquake struck under the sea in the far western Aleutian Islands, about 295 kilometres (183 miles) east-southeast of Attu. Seven minutes later the National Tsunami Warning Center put the whole island chain under a tsunami warning. It was lowered to an advisory and then cancelled in about two hours. No destructive wave was recorded, there are no reports of damage or injuries, and Hawaii, the rest of the United States and Canada were never under threat. The nearest islands have no residents.</p>
+
+    <div class="hero-grid">
+      <div class="panel">
+        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">Replay the night
+          <span><button class="btn on" id="rPlay">&#9654; Play</button> <button class="btn" id="rPrev">Back</button> <button class="btn" id="rNext">Next</button></span></h3>
+        <svg viewBox="0 0 400 300" id="quakemap" aria-label="Schematic map of the Aleutian Islands from Attu in the west to Nikolski in the east, with the earthquake centre near Kiska and the tsunami alert zone along the chain" style="width:100%;max-width:440px;display:block;margin:2px auto 0">
+          <rect x="0" y="0" width="400" height="300" fill="#0b2b45"/>
+          <text x="200" y="22" fill="#7fb0dd" font-size="10" text-anchor="middle" letter-spacing="2">BERING SEA</text>
+          <text x="250" y="270" fill="#7fb0dd" font-size="10" text-anchor="middle" letter-spacing="2">NORTH PACIFIC OCEAN</text>
+          <!-- alert zone along the chain -->
+          <path id="zone" d="M40 170 Q110 200 180 207 Q270 205 356 168" fill="none" stroke="#ff5252" stroke-width="20" stroke-linecap="round" opacity="0"/>
+          <circle id="zonePrib" cx="328" cy="32" r="16" fill="#ff5252" opacity="0"/>
+          <!-- islands (schematic, placed by real latitude and longitude) -->
+          <g fill="#2f6f5e" stroke="#8fd3c2" stroke-width=".6">
+            <ellipse cx="48" cy="170" rx="9" ry="4"/><ellipse cx="68" cy="176" rx="3" ry="2"/><ellipse cx="98" cy="188" rx="3" ry="2"/>
+            <ellipse cx="126" cy="199" rx="7" ry="3"/><ellipse cx="150" cy="205" rx="6" ry="3"/><ellipse cx="180" cy="207" rx="7" ry="3"/>
+            <ellipse cx="223" cy="204" rx="8" ry="4"/><ellipse cx="263" cy="193" rx="9" ry="3"/><ellipse cx="300" cy="184" rx="5" ry="2"/>
+            <ellipse cx="352" cy="169" rx="12" ry="4"/><ellipse cx="328" cy="30" rx="4" ry="2"/><ellipse cx="335" cy="38" rx="3" ry="2"/>
+          </g>
+          <g fill="#cfe0f5" font-size="9" text-anchor="middle">
+            <text x="48" y="160">Attu</text><text x="74" y="190">Shemya</text><text x="98" y="180">Buldir</text><text x="128" y="190">Kiska</text>
+            <text x="223" y="194">Adak</text><text x="263" y="183">Atka</text><text x="352" y="158">Nikolski</text><text x="328" y="56">Pribilof Islands</text>
+          </g>
+          <text x="388" y="150" fill="#8fd3c2" font-size="8.5" text-anchor="end">to mainland Alaska &#8594;</text>
+          <!-- quake -->
+          <g id="rings"></g>
+          <g id="afters"></g>
+          <g id="epi" opacity="0">
+            <circle cx="119" cy="208" r="6" fill="#ffd36b" stroke="#fff" stroke-width="1.5"/>
+            <text x="119" y="232" fill="#ffd36b" font-size="10" font-weight="700" text-anchor="middle">magnitude 7.4</text>
+          </g>
+          <!-- clock + alert badge -->
+          <rect x="8" y="34" width="150" height="40" rx="6" fill="#050b1a" opacity=".75"/>
+          <text id="rClock" x="16" y="51" fill="#fff" font-size="12" font-weight="700">Sunday 29 Nov</text>
+          <text id="rClock2" x="16" y="66" fill="#9cc3ec" font-size="9.5">press Play</text>
+          <rect id="badge" x="250" y="34" width="142" height="24" rx="12" fill="#3c4a5a"/>
+          <text id="badgeT" x="321" y="50" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">NO ALERT</text>
+          <text x="8" y="292" fill="#7fb0dd" font-size="8">Schematic: islands simplified, positions from real coordinates. About 1,700 km from Attu to Nikolski.</text>
+        </svg>
+        <div class="cap" id="rCap">Press Play to step through the night, from the first shock to the all clear. Times are Eastern, with Alaska time beside them.</div>
+      </div>
+
+      <div class="panel">
+        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">Where it is
+          <span><button class="btn on" id="gEpi">Quake</button> <button class="btn" id="gAnc">Anchorage</button> <button class="btn" id="gHaw">Hawaii</button></span></h3>
+        <canvas id="globe" style="width:100%;max-width:360px;aspect-ratio:1/1;display:block;margin:0 auto;cursor:grab" aria-label="Realistic globe showing the earthquake in the western Aleutian Islands, with Anchorage and Hawaii marked"></canvas>
+        <div class="legend" style="display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:#cfe0f5;margin-top:6px;justify-content:center">
+          <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffd36b;margin-right:5px;vertical-align:-1px"></i>Earthquake</span>
+          <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8fd3c2;margin-right:5px;vertical-align:-1px"></i>Anchorage</span>
+          <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7fb0dd;margin-right:5px;vertical-align:-1px"></i>Hawaii (no threat)</span>
+        </div>
+        <div class="scalebar">
+          <div class="sbrow"><span>Sunday's aftershock</span><div class="trk"><div class="fil" id="fA" style="background:#7fb0dd"></div></div><span class="v">6.0</span></div>
+          <div class="sbrow"><span>Kamchatka, Saturday</span><div class="trk"><div class="fil" id="fK" style="background:#4fc3f7"></div></div><span class="v">6.7</span></div>
+          <div class="sbrow"><span>This earthquake</span><div class="trk"><div class="fil" id="fQ" style="background:linear-gradient(90deg,#ffb300,#ff5252)"></div></div><span class="v">7.4</span></div>
+          <div class="sbrow"><span>Kamchatka, July 2025</span><div class="trk"><div class="fil" id="fB" style="background:linear-gradient(90deg,#ff8a80,#ff5252)"></div></div><span class="v">8.8</span></div>
+        </div>
+        <div class="cap" id="gcap">Real coastlines and today's real day and night line. Drag to spin, or press a button. Each whole step in magnitude is about 32 times more energy, so the bars understate the gaps.</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">7.4</div><div class="l">magnitude (first measured at 7.5), United States Geological Survey</div></div>
+      <div class="stat"><div class="n">10 km</div><div class="l">depth: shallow, which is why a tsunami alert went out at once</div></div>
+      <div class="stat"><div class="n">7 min</div><div class="l">from the earthquake to the first tsunami warning</div></div>
+      <div class="stat"><div class="n">~2 hrs</div><div class="l">until the alert was cancelled; no destructive wave recorded</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <h2>How a tsunami alert works</h2>
+    <p class="sub">Five steps, from the first shaking to the all clear. Click any dot.</p>
+    <div class="card">
+      <div class="tl" id="tl"><div class="rail"></div></div>
+      <div class="tip" id="tltip">Click a dot to see what it means.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="two">
+      <div class="card">
+        <h2 style="font-size:18px">What is next</h2>
+        <p class="sub">Click one. Countdowns run from your clock; once a moment passes, this page cannot know what happened: check World Pulse.</p>
+        <div class="agenda" id="agenda"></div>
+        <div class="count" id="cd" style="margin-top:10px">--</div>
+        <div style="font-size:13px;color:var(--ink2)" id="cdw"></div>
+        <div class="tip" id="agtip"></div>
+      </div>
+      <div class="card rumour">
+        <span class="tag" style="background:#c62828">NUMBERS CONFLICT</span>
+        <h2 style="font-size:17px;margin-top:8px">How high the Aleutian waves were</h2>
+        <p style="margin:4px 0 8px;font-size:14px;color:var(--ink2)">The cancellation said no destructive tsunami was recorded. Wave heights quoted online range from nothing at all to several metres and contradict each other. None is confirmed here.</p>
+        <span class="tag" style="background:#c62828">ONE OUTLET ONLY</span>
+        <h2 style="font-size:17px;margin-top:8px">32 children dead in the Afghan school blast</h2>
+        <p style="margin:4px 0 8px;font-size:14px;color:var(--ink2)">Only the ABNA news agency reports this, quoting local sources. The official toll is still 10 dead and 110 hurt. No official or international body has confirmed the higher figure.</p>
+        <span class="tag" style="background:#c62828">IRAN'S OWN CLAIM</span>
+        <h2 style="font-size:17px;margin-top:8px">A third tanker hit a mine in Hormuz</h2>
+        <p style="margin:4px 0 0;font-size:14px;color:var(--ink2)">Iran's Revolutionary Guard says so, with no evidence shown. The United States Central Command says the main shipping routes are clear of mines.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The rest of the world today</h2>
+    <p class="sub">From this morning's scan (30 Nov, about 11:50 UTC, Coordinated Universal Time). Filter by topic, click a card for what changed.</p>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <h2>The week at a glance</h2>
+    <p class="sub">Each bar is one story, placed on the day it happened (Eastern). Faded bars: only the day is known. Hover a bar. <a href="timelines/World-Events-Timeline-Update-30Nov2026.svg">Open the full timeline picture</a>.</p>
+    <div class="card">
+      <div class="strip" id="strip"></div>
+      <div class="striptip" id="striptip">&nbsp;</div>
+    </div>
+  </section>
+
+  <footer>
+    <b>Key:</b> USGS = United States Geological Survey. NTWC = National Tsunami Warning Center (Palmer, Alaska). DWP = Department for Work and Pensions (United Kingdom). OPEC+ = Organization of the Petroleum Exporting Countries and its allies. CENTCOM = United States Central Command. IRGC = Islamic Revolutionary Guard Corps. SEC = Securities and Exchange Commission. USSF = United States Space Force. FinCEN = Financial Crimes Enforcement Network. WHO = World Health Organization. ABNA = AhlulBayt News Agency. UK = United Kingdom. US = United States. km = kilometres. UTC = Coordinated Universal Time.<br>
+    <b>Sources:</b>
+    <ul>
+      <li><a href="https://earthquake.usgs.gov/earthquakes/eventpage/attpaoox">United States Geological Survey: magnitude 7.4, 295 km east-southeast of Attu Station, Alaska</a></li>
+      <li><a href="https://www.adn.com/alaska-news/rural-alaska/2026/11/29/74-earthquake-shakes-alaskas-western-aleutian-islands-prompts-tsunami-alerts/">Anchorage Daily News: 7.4 earthquake shakes Alaska's western Aleutian islands</a></li>
+      <li><a href="https://www.yahoo.com/news/weather-news/articles/powerful-alaska-earthquake-prompts-brief-095213901.html">Yahoo News: powerful Alaska earthquake prompts a brief tsunami warning</a></li>
+      <li><a href="https://www.cnn.com/2026/11/29/europe/spain-election-results-sanchez-intl">CNN: conservatives win Spain's election, ending eight years of Sanchez</a></li>
+      <li><a href="https://www.euronews.com/2026/11/29/spains-popular-party-wins-election-secures-majority-with-far-right-vox">Euronews: Spain's Popular Party wins, majority with Vox</a></li>
+      <li><a href="https://www.france24.com/en/africa/20261130-ebola-death-toll-tops-6-000-dr-congo-worst-outbreak">France 24: Ebola death toll tops 6,000 in Congo</a></li>
+      <li><a href="https://www.upi.com/Top_News/World-News/2026/11/30/benefits-agency-outage-ongoing/9511796030495">UPI: British welfare and pensions agency down after a cyberattack</a></li>
+      <li><a href="https://www.itv.com/news/2026-11-29/dwp-services-remain-offline-after-cyber-attack">ITV News: DWP services remain offline after a cyberattack</a></li>
+      <li><a href="https://abcnews.com/International/live-updates/iran-live-updates-centcom-claims-strike-iranian-minelaying/?id=138525913">ABC News: CENTCOM claims a strike on an Iranian mine-laying drone boat</a></li>
+      <li><a href="https://abcnews.com/Business/wireStory/major-opec-members-end-meeting-disclosing-2027-production-138518175">ABC News (Associated Press): OPEC+ members end meeting without 2027 targets</a></li>
+      <li><a href="https://www.cnbc.com/2026/11/30/jensen-huang-congress-hearings-nvidia-china.html">CNBC: Jensen Huang faces Congress this week</a></li>
+      <li><a href="https://www.cnbc.com/2026/11/29/stock-market-today-live-updates.html">CNBC: stock futures rise as Wall Street tries to build on last week</a></li>
+      <li><a href="https://en.yenisafak.com/world/saudi-led-coalition-intercepts-3-houthi-cruise-missiles-drone-3726157">Yeni Safak: Saudi-led coalition intercepts three Houthi cruise missiles and a drone</a></li>
+      <li><a href="https://space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-cygnus-xl-cargo-spacecraft-crs-ng-25">Space.com: Falcon 9 launches the Cygnus XL cargo craft</a></li>
+      <li><a href="https://starlust.org/spacex-launches-classified-ussf-380-mission-and-cygnus-cargo-spacecraft-to-iss-just-12-hours-apart/">Starlust: USSF-380 and Cygnus launched 12 hours apart</a></li>
+      <li><a href="https://www.cnn.com/2026/11/28/world/israel-netanyahu-power-sharing-intl">CNN: Eisenkot rebuffs Netanyahu's power-sharing plan</a></li>
+      <li><a href="https://www.nst.com.my/world/region/2026/11/1587368/indonesia-ends-search-14-miners-trapped-flooded-illegal-gold-mine">New Straits Times: Indonesia ends the search at a flooded illegal gold mine</a></li>
+      <li><a href="https://www.washingtontimes.com/news/2026/nov/29/attacks-kill-least-4-ukraine-russia-moscow-says-downed-1000-drones/">Washington Times (Associated Press): attacks kill at least four in Ukraine and Russia</a></li>
+      <li><a href="https://en.abna24.com/news/1896182/Local-Sources-Death-Toll-from-Kunar-Explosion-in-Afghanistan">ABNA: local sources on the Kunar toll (unconfirmed)</a></li>
+      <li><a href="https://www.coingecko.com/en/coins/bitcoin">CoinGecko: bitcoin price</a></li>
+    </ul>
+    Facts checked 30 Nov 2026 about 11:50 UTC. The page works out times live from your clock, but it does not fetch news: once a countdown reaches zero it cannot know what happened.
+  </footer>
+</div>
+
+<script src="pulse/world-land.js"></script>
+<script src="pulse/globe.js"></script>
+<script>
+(function () {
+  var ET = 'America/New_York';
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function fmt(ms, opts) { return new Date(ms).toLocaleString('en-US', Object.assign({ timeZone: ET }, opts)); }
+  function el(tag, attrs) { var n = document.createElementNS(SVGNS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); return n; }
+  function $(id) { return document.getElementById(id); }
+
+  // ---- hero left: replay of the night ----
+  var EPI = [119, 208];
+  var ALERT = { none: ['#3c4a5a', 'NO ALERT'], warn: ['#d32f2f', 'TSUNAMI WARNING'], adv: ['#ef6c00', 'ADVISORY'], clear: ['#2e7d32', 'CANCELLED'] };
+  var STEPS = [
+    { t: 'Sun 10:06 pm Eastern', a: '6:06 pm in Alaska', alert: 'none', epi: 0, rings: 0, afters: 0,
+      c: 'A quiet Sunday evening in the western Aleutians, a chain of islands stretching about 1,700 kilometres toward Russia. The nearest islands to what comes next have no residents.' },
+    { t: 'Sun 10:07 pm Eastern', a: '6:07 pm in Alaska', alert: 'none', epi: 1, rings: 3, afters: 0,
+      c: 'The earthquake: magnitude 7.4, only about 10 kilometres down, under the sea near Kiska and Buldir. The first reading was 7.5. A big, shallow, undersea quake is the kind that can move the ocean.' },
+    { t: 'Sun 10:12 pm Eastern', a: '6:12 pm in Alaska', alert: 'none', epi: 1, rings: 1, afters: 1,
+      c: 'Five minutes on, a magnitude 6.0 aftershock hits the same spot. Aftershocks are the ground settling after the main break.' },
+    { t: 'Sun 10:14 pm Eastern', a: '6:14 pm in Alaska', alert: 'warn', epi: 1, rings: 1, afters: 2,
+      c: 'TSUNAMI WARNING. Seven minutes after the quake, the National Tsunami Warning Center warns the chain from Attu to Samalga Pass near Nikolski, plus the Pribilof Islands. It acts on the size and place of the quake, before any wave has been measured.' },
+    { t: 'Sun 10:35 pm Eastern', a: '6:35 pm in Alaska', alert: 'warn', epi: 1, rings: 1, afters: 3,
+      c: 'A magnitude 5.6 aftershock. Meanwhile the warning centre watches tide gauges and deep-ocean buoys for a real wave. It says there is no threat to Hawaii, the rest of the United States or Canada.' },
+    { t: 'Around midnight Eastern', a: 'about 8 pm in Alaska', alert: 'adv', epi: 1, rings: 0, afters: 4,
+      c: 'Lowered to an ADVISORY: stay out of the water and off beaches, but no large flooding expected. Outlets differ by minutes on exactly when this step and the next one came.' },
+    { t: 'Around midnight Eastern', a: 'within about two hours of the quake', alert: 'clear', epi: 1, rings: 0, afters: 5,
+      c: 'CANCELLED. The centre says no destructive tsunami was recorded. No damage or injuries are reported. By sunrise the feed shows at least five aftershocks of magnitude 5.3 or more.' }
+  ];
+  var AFT = [[112, 204], [124, 214], [108, 212], [128, 203], [116, 199]];
+  var rI = 0, rTimer = null;
+  function drawStep() {
+    var s = STEPS[rI], a = ALERT[s.alert];
+    $('rClock').textContent = s.t; $('rClock2').textContent = s.a;
+    $('badge').setAttribute('fill', a[0]); $('badgeT').textContent = a[1];
+    $('rCap').textContent = 'Step ' + (rI + 1) + ' of ' + STEPS.length + '. ' + s.c;
+    $('epi').setAttribute('opacity', s.epi);
+    var z = $('zone'), zp = $('zonePrib'), on = s.alert === 'warn' || s.alert === 'adv';
+    z.setAttribute('stroke', a[0]); zp.setAttribute('fill', a[0]);
+    z.setAttribute('opacity', on ? .45 : (s.alert === 'clear' ? .18 : 0)); zp.setAttribute('opacity', on ? .45 : (s.alert === 'clear' ? .18 : 0));
+    var rg = $('rings'); rg.innerHTML = '';
+    for (var i = 0; i < s.rings; i++) {
+      var c = el('circle', { cx: EPI[0], cy: EPI[1], r: 6, fill: 'none', stroke: '#ffd36b', 'stroke-width': 1.6, class: 'qring' });
+      c.style.animationDelay = (i * 0.6) + 's'; rg.appendChild(c);
+    }
+    var ag = $('afters'); ag.innerHTML = '';
+    for (var j = 0; j < s.afters; j++) ag.appendChild(el('circle', { cx: AFT[j][0], cy: AFT[j][1], r: 2.6, fill: '#ff8a80', stroke: '#fff', 'stroke-width': .5 }));
+  }
+  function stopPlay() { if (rTimer) { clearInterval(rTimer); rTimer = null; } $('rPlay').innerHTML = '&#9654; Play'; }
+  $('rPlay').onclick = function () {
+    if (rTimer) { stopPlay(); return; }
+    if (rI >= STEPS.length - 1) rI = -1;
+    $('rPlay').innerHTML = '&#10074;&#10074; Pause';
+    rI++; drawStep();
+    rTimer = setInterval(function () { if (rI >= STEPS.length - 1) { stopPlay(); return; } rI++; drawStep(); }, 4200);
+  };
+  $('rNext').onclick = function () { stopPlay(); rI = Math.min(STEPS.length - 1, rI + 1); drawStep(); };
+  $('rPrev').onclick = function () { stopPlay(); rI = Math.max(0, rI - 1); drawStep(); };
+  rI = 1; drawStep();
+  $('rCap').textContent = 'Press Play to step through the night, from the first shock to the all clear. Times are Eastern, with Alaska time beside them.';
+
+  // magnitude bars: linear from magnitude 5 to 9
+  setTimeout(function () {
+    function w(m) { return ((m - 5) / 4 * 100).toFixed(0) + '%'; }
+    $('fA').style.width = w(6.0); $('fK').style.width = w(6.7); $('fQ').style.width = w(7.4); $('fB').style.width = w(8.8);
+  }, 60);
+
+  // ---- hero right: the globe ----
+  var gcap = $('gcap'), G = null;
+  var P = { Epi: { lat: 51.77, lon: 177.15, t: 'The earthquake was under the sea in the Rat Islands part of the Aleutians, close to the line where the Pacific sea floor slides beneath Alaska. That boundary makes this one of the most active earthquake zones on Earth.' },
+            Anc: { lat: 61.22, lon: -149.9, t: 'Anchorage, Alaska\'s biggest city, is about 2,300 kilometres (1,400 miles) east of the earthquake. The warning never reached mainland Alaska.' },
+            Haw: { lat: 21.3, lon: -157.86, t: 'Hawaii sits about 3,700 kilometres (2,300 miles) to the south-east, open ocean all the way. The Pacific Tsunami Warning Center said there was no threat there.' } };
+  try {
+    G = WorldGlobe($('globe'), { lat: 50, lon: -175, spin: 0,
+      markers: [{ lat: P.Epi.lat, lon: P.Epi.lon, color: '#ffd36b', title: 'Magnitude 7.4 earthquake', label: 'M 7.4', key: 'Epi' },
+                { lat: P.Anc.lat, lon: P.Anc.lon, color: '#8fd3c2', title: 'Anchorage, Alaska', key: 'Anc' },
+                { lat: P.Haw.lat, lon: P.Haw.lon, color: '#7fb0dd', title: 'Hawaii: no tsunami threat', key: 'Haw' }],
+      onPick: function (m) { if (m && P[m.key]) show(m.key); } });
+  } catch (e) { gcap.textContent = 'The globe could not load in this browser. The earthquake was in the far western Aleutian Islands of Alaska, closer to Russia\'s Kamchatka than to Anchorage.'; }
+  function show(k) {
+    ['Epi', 'Anc', 'Haw'].forEach(function (x) { $('g' + x).classList.toggle('on', x === k); });
+    gcap.textContent = P[k].t;
+    if (G && G.focus) { try { G.focus(P[k].lat, P[k].lon); } catch (e) {} }
+  }
+  ['Epi', 'Anc', 'Haw'].forEach(function (k) { $('g' + k).onclick = function () { show(k); }; });
+
+  // ---- "How a tsunami alert works" ----
+  var TL = [
+    { k: 'now', name: 'The ground breaks', when: 'minute 0', d: 'Seismometers around the world pick up the shaking within seconds. Computers work out where it was, how deep and how big. On Sunday the first answer was magnitude 7.5; it was later refined to 7.4.' },
+    { k: 'step', name: 'Warn first', when: 'minute 7 on Sunday', d: 'If the quake is large, shallow and under the sea, the National Tsunami Warning Center in Palmer, Alaska sends a warning at once for nearby coasts. Nobody has seen a wave yet. A tsunami can reach close islands in minutes, so waiting for proof would be too late.' },
+    { k: 'step', name: 'Measure the sea', when: 'the next hour or two', d: 'Tide gauges in harbours and pressure sensors on the deep sea floor show whether the ocean is really moving. Forecasters compare the readings with computer models.' },
+    { k: 'step', name: 'Step down', when: 'about midnight Eastern on Sunday', d: 'A warning means a dangerous flood is possible: move to high ground. An advisory is one level lower: strong currents, stay out of the water. Sunday\'s warning was lowered to an advisory as the readings came in small.' },
+    { k: 'open', name: 'All clear', when: 'about two hours after the quake', d: 'The alert is cancelled when the gauges show no dangerous wave. Why this quake made no big wave has not been explained by an official source in what this scan read. One outlet says the fault moved sideways instead of up and down; that is a single-source explanation, so treat it as unconfirmed.' }
+  ];
+  var tl = $('tl'), dots = [];
+  TL.forEach(function (s, i) {
+    var x = 5 + i * (90 / (TL.length - 1));
+    var dd = document.createElement('div'); dd.className = 'dot ' + s.k; dd.style.left = x + '%'; tl.appendChild(dd);
+    var lab = document.createElement('div'); lab.className = 'lab ' + (i % 2 ? 'down' : 'up'); lab.style.left = x + '%'; lab.textContent = s.name; tl.appendChild(lab);
+    dd.addEventListener('click', function () {
+      dots.forEach(function (o) { o.classList.remove('sel'); }); dd.classList.add('sel');
+      $('tltip').innerHTML = '<b>' + s.when + '</b> &middot; ' + s.d;
+    });
+    dots.push(dd);
+  });
+
+  // ---- what is next ----
+  var UP = [
+    { k: 'Bitcoin month close', t: Date.UTC(2026, 11, 1, 0, 0), end: Date.UTC(2026, 11, 1, 6, 0), when: 'Midnight UTC, 7 pm Eastern tonight.', d: 'Bitcoin closes November, its weakest month since 2022 so far. Analysts quoted by crypto outlets call 58,000 dollars the level to hold.' },
+    { k: 'Nvidia boss: House', t: Date.UTC(2026, 11, 1, 15, 0), end: Date.UTC(2026, 11, 1, 23, 0), when: 'Tuesday 1 December; the hour is not announced. A guide time.', d: 'Jensen Huang is due before three House committees behind closed doors, CNBC reports, over the reported Chinese spy breach.' },
+    { k: 'Nvidia boss: Senate', t: Date.UTC(2026, 11, 3, 15, 0), end: Date.UTC(2026, 11, 3, 23, 0), when: 'Thursday 3 December; the hour is not announced. A guide time.', d: 'A public hearing before the Senate Banking Committee, the first time he answers questions in the open.' },
+    { k: 'Next SpaceX launch', t: Date.UTC(2026, 11, 4, 12, 55), end: Date.UTC(2026, 11, 4, 16, 0), when: 'Friday 4 December, as listed by Spaceflight Now. Launch times often move.', d: 'A Falcon 9 with Canada\'s MDA CHORUS radar satellite from Cape Canaveral.' },
+    { k: 'Starship Flight 16', t: Date.UTC(2026, 11, 15, 0, 0), end: Date.UTC(2026, 11, 31, 0, 0), when: 'Listed for December; no date set. A rough guide.', d: 'SpaceX\'s sixteenth Starship test flight is listed for December from Launch Complex 39A in Florida, with Ship 43 and Booster 23. The Federal Aviation Administration has not cleared it and no date is set.' }
+  ];
+  var selU = 0, agEl = $('agenda');
+  UP.forEach(function (u, i) {
+    var b = document.createElement('button'); b.className = 'ag' + (i === selU ? ' on' : ''); b.textContent = u.k;
+    b.onclick = function () { selU = i; agEl.querySelectorAll('.ag').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); tick(); };
+    agEl.appendChild(b);
+  });
+  function hms(ms) { var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400); return (d ? d + 'd ' : '') + String(Math.floor(s % 86400 / 3600)).padStart(2, '0') + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  function tick() {
+    var now = Date.now(), u = UP[selU], cd = $('cd');
+    $('clock').textContent = fmt(now, { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', second: '2-digit' }) + ' Eastern';
+    $('agtip').textContent = u.d;
+    $('cdw').textContent = 'Counting to ' + fmt(u.t, { year: 'numeric', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + ' Eastern. ' + u.when;
+    if (now < u.t) { cd.textContent = hms(u.t - now); cd.style.fontSize = '40px'; }
+    else if (now < u.end) { cd.textContent = 'Time has come: what happened is not on this page'; cd.style.fontSize = '20px'; }
+    else { cd.textContent = 'Passed: check World Pulse for the result'; cd.style.fontSize = '20px'; }
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---- stories grid ----
+  var CATS = {
+    space: ['#3949ab', 'Space'], tech: ['#1f6fb5', 'Tech and science'], mil: ['#b3261e', 'Iran and military'], war: ['#6b6b6b', 'Wars and spying'],
+    money: ['#6a3fb5', 'Money'], health: ['#c77700', 'Health'], acc: ['#00796b', 'Accidents and weather'], world: ['#0d2b4e', 'World politics']
+  };
+  var STATUS = { upd: ['#1f6fb5', 'UPDATED'], neu: ['#2e7d32', 'NEW'], un: ['#c62828', 'UNPROVEN'], same: ['#8a96a3', 'NO CHANGE'], res: ['#ef6c00', 'RESULT'] };
+  var STORIES = [
+    { c: 'acc', s: 'neu', h: 'Magnitude 7.4 quake in Alaska\'s Aleutians, tsunami alert cancelled', p: 'The headline: a strong shock, a fast warning, no wave.', more: ['Struck at 10:07 pm Eastern on Sunday, about 10 kilometres deep, 295 kilometres from Attu.', 'A tsunami warning went out in seven minutes and was cancelled in about two hours.', 'No damage or injuries reported; the nearest islands are uninhabited.'] },
+    { c: 'world', s: 'neu', h: 'Spain\'s conservatives win, ending eight years of Sanchez', p: 'The right takes a majority, but needs the far right.', more: ['The People\'s Party won 132 seats and the far-right Vox 52; a majority is 176 of 350.', 'Prime Minister Pedro Sanchez conceded; his Socialists fell to 116 seats.', 'Turnout was the highest since Spain returned to democracy, CNN reports.'] },
+    { c: 'health', s: 'upd', h: 'Congo\'s Ebola deaths pass 6,000', p: 'The outbreak keeps growing.', more: ['The government counts 12,254 cases and 6,025 deaths across eight provinces.', 'Cases rose by more than 230 between Thursday and Saturday.', 'France 24 reports two experimental vaccines are due to start testing on Monday.'] },
+    { c: 'tech', s: 'neu', h: 'UK benefits department offline after a cyberattack', p: 'A fourth day with the portals down.', more: ['State pension, Universal Credit and disability benefit portals were taken down on Thursday night.', 'The department confirmed a deliberate attack; payments are going out as normal.', 'No evidence so far that personal data was taken. Nobody has been named.'] },
+    { c: 'mil', s: 'upd', h: 'US destroys an Iranian mine-laying boat; Iran claims a third tanker', p: 'Both sides raise the stakes in Hormuz.', more: ['United States Central Command says an aircraft destroyed an uncrewed Iranian boat trying to lay mines.', 'Iran says a third tanker hit a mine off Ghanam Island. No evidence shown.', 'Big oil producers ended a Sunday meeting without 2027 output targets; oil rose about 1 percent.'] },
+    { c: 'money', s: 'upd', h: 'Nvidia\'s Jensen Huang faces Congress this week', p: 'Closed doors Tuesday, public Thursday.', more: ['Three House committees on Tuesday, the Senate Banking Committee on Thursday, CNBC reports.', 'California\'s attorney general has subpoenaed Nvidia.', 'The Wall Street Journal reports a civil investigation by the Securities and Exchange Commission.'] },
+    { c: 'mil', s: 'upd', h: 'Saudi coalition downs Houthi cruise and ballistic missiles', p: 'A busy Sunday over Saudi Arabia.', more: ['Three cruise missiles and a drone in the west; three ballistic missiles toward Riyadh and the east.', 'The coalition says it hit 24 Houthi targets and told civilians to leave the Ras Isa fuel terminal.', 'Counts differ between outlets; none is independently verified.'] },
+    { c: 'space', s: 'neu', h: 'SpaceX flies two Falcon 9 rockets 12 hours apart', p: 'Space station cargo, then a secret payload.', more: ['A Cygnus XL cargo ship left Cape Canaveral for the International Space Station with over five tons.', 'USSF-380, a classified Space Force mission, lifted off from California at 11:22 pm Eastern.', 'Starship Flight 16 is still listed for December from Florida, with no date.'] },
+    { c: 'world', s: 'neu', h: 'Israel: Netanyahu\'s power-sharing offer is turned down', p: 'Coalition talks stay stuck.', more: ['Netanyahu offered rival Gadi Eisenkot the first turn as prime minister in a rotation.', 'Eisenkot said no on Sunday and stays with the parties trying to replace him.', 'Netanyahu\'s bloc has 53 seats, Eisenkot\'s side 48; a majority is 61.'] },
+    { c: 'war', s: 'upd', h: 'Ukraine: Zelensky says he would accept a ceasefire on current lines', p: 'No overnight drone counts found yet.', more: ['He told Al Jazeera it would be a very big compromise.', 'The weekend\'s strikes killed four to six people on both sides, the Associated Press reports.', 'He warned on Thursday that Russia is preparing a massive strike on the power grid.'] },
+    { c: 'money', s: 'upd', h: 'Bitcoin near 59,000 to 60,000 dollars into the month close', p: 'November ends tonight, 7 pm Eastern.', more: ['Down roughly 20 to 23 percent for the month, depending on the tracker.', 'Analysts quoted by crypto outlets watch 58,000 dollars at the close.', 'Prices differ by site because each takes its snapshot at a different moment.'] },
+    { c: 'money', s: 'upd', h: 'Stock futures up before Monday\'s open', p: 'Wall Street tries to build on its best week in years.', more: ['Nasdaq 100 futures up 0.3 to 0.8 percent; Standard and Poor\'s 500 futures up 0.2 to 0.4 percent.', 'Last week the Dow and Standard and Poor\'s 500 gained 5.7 percent each.', 'Asian markets rose on Monday.'] },
+    { c: 'acc', s: 'un', h: 'Afghan school blast: one outlet says 32 children died', p: 'The official toll is still 10.', more: ['ABNA quotes local sources for the higher figure; nobody official confirms it.', 'Officials say early findings point to negligence at a mining explosives store.', 'The United Nations mission says it is following up.'] },
+    { c: 'acc', s: 'neu', h: 'Indonesia: flooded illegal gold mine kills 13', p: 'Search called off with 14 still missing.', more: ['A river burst into the shafts in Bogor, West Java, on 23 November.', 'Eleven miners escaped.', 'Rescuers stopped on Friday, citing the danger to their own teams.'] },
+    { c: 'world', s: 'neu', h: 'Albania: clashes as protesters demand the prime minister go', p: 'The Flamingo Revolution keeps growing.', more: ['Police and protesters clashed on Saturday, Independence Day.', 'It began in May over a luxury resort in a nature reserve linked to the Trump family.', 'Prime Minister Edi Rama, 13 years in power, refuses to resign.'] },
+    { c: 'tech', s: 'same', h: 'Treasury FinCEN systems: no restoration news', p: 'Some systems still offline.', more: ['The Financial Crimes Enforcement Network took systems offline after unauthorised access.', 'Certain filing deadlines run to 30 December.', 'No update found today.'] },
+    { c: 'tech', s: 'same', h: 'Riemann proof still under human review', p: 'Computers accept it; mathematicians keep reading.', more: ['The computer-checked proof stands.', 'The verdict of mathematicians on the ideas is still to come.', 'No short, human-readable version has been published.'] },
+    { c: 'acc', s: 'same', h: 'Kamchatka quake and Peru helicopter: nothing new', p: 'Two of Saturday\'s stories hold steady.', more: ['No damage or casualties from the magnitude 6.7 Kamchatka quake.', 'The cause of Peru\'s Mi-17 crash is still not established.', 'Both stay on World Pulse.'] }
+  ];
+  var chips = $('chips'), grid = $('grid'), active = 'all';
+  function chip(key, label, col) {
+    var b = document.createElement('button'); b.className = 'chip' + (key === 'all' ? ' on' : '');
+    b.innerHTML = (col ? '<i style="background:' + col + '"></i>' : '') + label;
+    b.onclick = function () { active = key; chips.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('on'); }); b.classList.add('on'); render(); };
+    chips.appendChild(b);
+  }
+  chip('all', 'All');
+  Object.keys(CATS).forEach(function (k) { chip(k, CATS[k][1], CATS[k][0]); });
+  function render() {
+    grid.innerHTML = '';
+    STORIES.filter(function (s) { return active === 'all' || s.c === active; }).forEach(function (s, i) {
+      var e = document.createElement('div'); e.className = 'story'; e.style.borderLeftColor = CATS[s.c][0];
+      e.innerHTML = '<div class="meta"><span class="cat" style="color:' + CATS[s.c][0] + '">' + CATS[s.c][1] + '</span>' +
+        '<span class="tag" style="background:' + STATUS[s.s][0] + '">' + STATUS[s.s][1] + '</span></div>' +
+        '<h4>' + s.h + '</h4><p>' + s.p + '</p><div class="more"><ul><li>' + s.more.join('</li><li>') + '</li></ul></div>' +
+        '<div class="hint">Click for details</div>';
+      e.onclick = function () { e.classList.toggle('open'); e.querySelector('.hint').textContent = e.classList.contains('open') ? 'Click to close' : 'Click for details'; };
+      grid.appendChild(e);
+      setTimeout(function () { e.classList.add('in'); }, 60 * i);
+    });
+  }
+  render();
+
+  var tick2 = $('ticker'), tt = STORIES.map(function (s) { return '<b>&#9679;</b>' + s.h; }).join('');
+  tick2.innerHTML = tt + tt;
+
+  // ---- week strip (Eastern days, 25 to 30 Nov) ----
+  var strip = $('strip'), D0 = 25, D1 = 31, rowY = 22;
+  for (var dd2 = D0; dd2 <= D1; dd2++) {
+    var dv = document.createElement('div'); dv.className = 'day'; dv.style.left = ((dd2 - D0) / (D1 - D0) * 100) + '%';
+    dv.textContent = dd2 < D1 ? new Date(Date.UTC(2026, 10, dd2)).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }) + ' ' + dd2 : ''; strip.appendChild(dv);
+  }
+  var row = 0, items = [
+    { c: 'acc', h: 'Magnitude 7.4 quake in the Aleutians; tsunami alert for about two hours', d: [29, 22.1, 30, 0.2, 0] },
+    { c: 'world', h: 'Spain votes; conservatives win', d: [29, 3, 29, 17, 1] },
+    { c: 'space', h: 'Falcon 9 launches Cygnus cargo ship', d: [29, 10.6, 29, 11.4, 0] },
+    { c: 'space', h: 'Falcon 9 launches the classified USSF-380', d: [29, 23.4, 30, 0.2, 0] },
+    { c: 'mil', h: 'US destroys an Iranian mine-laying boat', d: [29, 6, 29, 14, 1] },
+    { c: 'mil', h: 'Iran claims a third tanker hit a mine (unproven)', d: [29, 19, 30, 2, 1] },
+    { c: 'mil', h: 'Saudi coalition downs Houthi missiles', d: [29, 2, 29, 12, 1] },
+    { c: 'money', h: 'OPEC+ ends meeting without 2027 targets', d: [29, 8, 29, 13, 1] },
+    { c: 'world', h: 'Eisenkot turns down Netanyahu\'s offer', d: [29, 6, 29, 12, 1] },
+    { c: 'world', h: 'Albania: Independence Day clashes', d: [28, 8, 28, 16, 1] },
+    { c: 'tech', h: 'UK benefits department offline after a cyberattack (still down)', d: [26, 17, 30, 7, 1] },
+    { c: 'health', h: 'Congo Ebola deaths pass 6,000', d: [28, 6, 28, 18, 1] },
+    { c: 'acc', h: 'Magnitude 6.7 quake off Russia\'s Kamchatka', d: [28, 8.25, 28, 9, 0] },
+    { c: 'acc', h: 'School explosion in Kunar, Afghanistan', d: [28, 1, 28, 4, 1] },
+    { c: 'acc', h: 'Indonesia calls off search at flooded gold mine', d: [27, 0, 27, 10, 1] },
+    { c: 'money', h: 'Wall Street caps its best week since 2022', d: [27, 9.5, 27, 13, 0] },
+    { c: 'war', h: 'Russia and Ukraine trade over 1,000 drones, two nights', d: [27, 18, 29, 2, 1] }];
+  items.sort(function (a, b) { return (a.d[0] * 24 + a.d[1]) - (b.d[0] * 24 + b.d[1]); });
+  items.forEach(function (s) {
+    var a = ((s.d[0] - D0) * 24 + s.d[1]) / ((D1 - D0) * 24) * 100, b = ((s.d[2] - D0) * 24 + s.d[3]) / ((D1 - D0) * 24) * 100;
+    a = Math.max(0, a);
+    var ev = document.createElement('div'); ev.className = 'ev' + (s.d[4] ? ' approx' : '');
+    ev.style.left = a + '%'; ev.style.width = Math.max(0.8, b - a) + '%'; ev.style.top = (rowY + row * 13) + 'px'; ev.style.background = CATS[s.c][0];
+    ev.onmouseenter = function () { $('striptip').innerHTML = '<b style="color:' + CATS[s.c][0] + '">' + CATS[s.c][1] + ':</b> ' + s.h + (s.d[4] ? ' <i>(only the day is known)</i>' : ''); };
+    strip.appendChild(ev); row++;
+  });
+  strip.style.height = (rowY + row * 13 + 30) + 'px';
+})();
+</script>
+<style id="theme-toggle-style">/* theme-toggle-v2 */
+html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }
+html.dark body { background: #ffffff; }
+html.dark img, html.dark video, html.dark picture, html.dark canvas { filter: invert(1) hue-rotate(180deg); }
+#theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 2147483000; padding: 6px 12px;
+  border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; color: #1e3a8a;
+  font: 600 12px 'Segoe UI', Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#theme-toggle:hover { background: #eef3ff; }
+@media print { #theme-toggle { display: none; } }
+</style>
+<button id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
+<script id="theme-toggle-script">
+(function () {
+  var root = document.documentElement, key = 'theme:' + location.pathname;
+  var btn = document.getElementById('theme-toggle');
+  function set(dark) {
+    root.classList.toggle('dark', dark);
+    if (btn) { btn.textContent = dark ? 'Light' : 'Dark'; }
+  }
+  try { set(localStorage.getItem(key) === 'dark'); } catch (e) { set(false); }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      set(dark);
+      try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>
