@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Desk 1 Dec</title>
+<style>
+  :root {
+    --ink: #13202f; --ink2: #3c4a5a; --muted: #6b7887; --line: #dbe2ea; --bg: #f6f8fb; --card: #ffffff;
+    --blue: #1f6fb5; --red: #b3261e; --grey: #6b6b6b; --purple: #6a3fb5; --amber: #c77700; --teal: #00796b;
+    --green: #2e7d32; --navy: #0d2b4e; --sky: #e8f1fb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", Arial, Helvetica, sans-serif; line-height: 1.45; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+  .mast { background: var(--navy); color: #fff; padding: 18px 0 14px; }
+  .mast .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .brand { font-size: 28px; font-weight: 800; letter-spacing: .5px; }
+  .brand small { font-size: 13px; font-weight: 500; opacity: .75; margin-left: 10px; letter-spacing: 0; }
+  .clock { font-size: 13px; opacity: .9; font-variant-numeric: tabular-nums; }
+  .ticker { background: #0a2240; color: #cfe0f5; font-size: 13px; overflow: hidden; white-space: nowrap; border-top: 1px solid #1d3b60; }
+  .ticker span { display: inline-block; padding: 7px 0; animation: tick 80s linear infinite; }
+  .ticker b { color: #fff; margin: 0 6px 0 28px; }
+  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .hero { background: linear-gradient(180deg, #050b1a 0%, #0d2b4e 60%, #163d6b 100%); color: #fff; padding: 26px 0 30px; }
+  .kicker { display: inline-block; background: #ff5252; color: #fff; font-weight: 800; font-size: 12px; letter-spacing: 1px; padding: 3px 9px; border-radius: 4px; }
+  .hero h1 { font-size: 34px; margin: 10px 0 6px; line-height: 1.15; }
+  .hero p.dek { font-size: 16px; opacity: .92; margin: 0 0 18px; max-width: 860px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 26px; } }
+  .panel { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 14px; }
+  .panel h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #9cc3ec; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+  @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat { background: rgba(255,255,255,.08); border-radius: 10px; padding: 10px; }
+  .stat .n { font-size: 22px; font-weight: 800; }
+  .stat .l { font-size: 11.5px; opacity: .85; }
+  .btn { cursor: pointer; border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fff; border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 600; }
+  .btn.on { background: #fff; color: var(--navy); }
+  .cap { font-size: 13px; min-height: 40px; margin-top: 8px; background: rgba(255,255,255,.08); border-radius: 8px; padding: 8px 10px; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+
+  .scalebar { margin-top: 10px; }
+  .sbrow { display: grid; grid-template-columns: 170px 1fr 86px; align-items: center; gap: 8px; font-size: 12.5px; margin-bottom: 7px; }
+  .sbrow .trk { height: 16px; background: rgba(255,255,255,.08); border-radius: 5px; overflow: hidden; }
+  .sbrow .fil { height: 100%; width: 0; border-radius: 5px; transition: width 1.3s cubic-bezier(.2,.8,.2,1); }
+  .sbrow .v { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+
+  section { padding: 26px 0 6px; }
+  h2 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+
+  .tl { position: relative; height: 120px; margin: 10px 8px 0; }
+  .tl .rail { position: absolute; left: 0; right: 0; top: 54px; height: 8px; background: #e3e9f0; border-radius: 4px; }
+  .tl .dot { position: absolute; top: 49px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #aab6c3; cursor: pointer; }
+  .tl .dot.now { background: var(--green); } .tl .dot.step { background: var(--blue); } .tl .dot.open { background: var(--purple); }
+  .tl .dot.next { background: #ffb300; animation: pulse 1.6s infinite; }
+  .tl .dot.sel { transform: scale(1.3); }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,179,0,.6); } 100% { box-shadow: 0 0 0 12px rgba(255,179,0,0); } }
+  .tl .lab { position: absolute; font-size: 11px; color: var(--ink2); transform: translateX(-50%); white-space: nowrap; }
+  .tl .lab.up { top: 18px; } .tl .lab.down { top: 76px; }
+  .tip { margin-top: 12px; background: var(--sky); border-left: 4px solid var(--blue); padding: 10px 12px; border-radius: 6px; font-size: 14px; min-height: 44px; }
+  @media (max-width: 640px) { .tl .lab { font-size: 9.5px; } }
+
+  .count { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 1px; color: var(--navy); }
+  .agenda { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .ag { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+  .ag.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .rumour { border: 2px dashed #c62828; background: #fff6f5; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .5px; padding: 2px 8px; border-radius: 999px; color: #fff; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+  .chip { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; color: var(--ink2); }
+  .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .story { background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--blue); border-radius: 10px; padding: 14px; cursor: pointer; transition: transform .2s, box-shadow .2s; opacity: 0; transform: translateY(12px); }
+  .story.in { opacity: 1; transform: none; }
+  .story:hover { box-shadow: 0 6px 18px rgba(16,40,70,.12); transform: translateY(-2px); }
+  .story h4 { margin: 6px 0 4px; font-size: 16px; }
+  .story p { margin: 0; font-size: 13.5px; color: var(--ink2); }
+  .story .more { max-height: 0; overflow: hidden; transition: max-height .4s; font-size: 13px; color: var(--ink2); }
+  .story.open .more { max-height: 360px; }
+  .story .more ul { margin: 8px 0 4px; padding-left: 18px; }
+  .story .meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .story .cat { font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+  .story .hint { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+
+  .strip { position: relative; height: 210px; }
+  .strip .day { position: absolute; top: 0; bottom: 22px; border-left: 1px solid var(--line); font-size: 11.5px; color: var(--muted); padding-left: 4px; }
+  .strip .ev { position: absolute; height: 12px; border-radius: 6px; cursor: pointer; }
+  .strip .ev.approx { opacity: .45; }
+  .strip .ev:hover { outline: 2px solid var(--ink); }
+  .striptip { font-size: 13px; color: var(--ink2); min-height: 20px; }
+
+  footer { margin: 34px 0 0; padding: 18px 0 30px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  footer ul { padding-left: 18px; margin: 6px 0; columns: 2; }
+  @media (max-width: 700px) { footer ul { columns: 1; } }
+
+  /* Beijing visit hero visual */
+  .trainpulse { animation: tp 1.8s ease-out infinite; }
+  @keyframes tp { 0% { opacity: .9; r: 6; } 100% { opacity: 0; r: 20; } }
+  .gap { position: relative; height: 62px; margin: 14px 6px 0; }
+  .gap .rail { position: absolute; left: 0; right: 0; top: 26px; height: 8px; background: rgba(255,255,255,.1); border-radius: 4px; }
+  .gap .fill { position: absolute; left: 0; top: 26px; height: 8px; width: 0; background: linear-gradient(90deg,#ffd36b,#ff5252); border-radius: 4px; transition: width 1.6s cubic-bezier(.2,.8,.2,1); }
+  .gap .pt { position: absolute; top: 20px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; border: 3px solid #fff; cursor: pointer; }
+  .gap .yl { position: absolute; top: 0; font-size: 11.5px; font-weight: 700; transform: translateX(-50%); white-space: nowrap; color: #cfe0f5; }
+  .gap .yl.b { top: 46px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="mast">
+  <div class="wrap">
+    <div class="brand">World Desk <small>Howard's personal news, checked against the sources &middot; <a href="World-Pulse.html" style="color:#ffd36b">World Pulse home</a></small></div>
+    <div class="clock" id="clock">loading clock</div>
+  </div>
+</div>
+<div class="ticker"><span id="ticker"></span></div>
+
+<!-- HERO: KIM JONG UN IN BEIJING -->
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker">HEADLINE &middot; WORLD POLITICS</span>
+    <h1>Kim Jong Un arrives in Beijing on North Korea's first state visit to China in 44 years</h1>
+    <p class="dek">North Korea's leader reached Beijing on Tuesday afternoon, local time, which was the early hours of Tuesday in the Eastern United States. A state visit is the highest level of welcome one country can give another's leader. The last North Korean leader to get one in China was his grandfather, Kim Il Sung, in 1982. President Xi Jinping held a welcome ceremony at the Great Hall of the People and the two men talked for about two hours, Chinese state television said. Nothing about what they agreed has been published. It comes about two weeks after Xi hosted Donald Trump and Vladimir Putin at a three-way summit that Kim did not attend.</p>
+
+    <div class="hero-grid">
+      <div class="panel">
+        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">Replay the trip
+          <span><button class="btn on" id="rPlay">&#9654; Play</button> <button class="btn" id="rPrev">Back</button> <button class="btn" id="rNext">Next</button></span></h3>
+        <svg viewBox="0 0 400 300" id="tripmap" aria-label="Schematic map of north-east China and the Korean peninsula, with Pyongyang on the right and Beijing on the left and a dashed line between them" style="width:100%;max-width:440px;display:block;margin:2px auto 0">
+          <rect x="0" y="0" width="400" height="300" fill="#1d3a33"/>
+          <!-- sea (schematic) -->
+          <g fill="#0b2b45">
+            <ellipse cx="158" cy="172" rx="46" ry="30"/>
+            <ellipse cx="254" cy="158" rx="42" ry="22"/>
+            <ellipse cx="250" cy="262" rx="86" ry="78"/>
+            <rect x="372" y="60" width="28" height="240"/>
+            <ellipse cx="386" cy="150" rx="22" ry="120"/>
+          </g>
+          <ellipse cx="204" cy="150" rx="12" ry="9" fill="#1d3a33"/>
+          <g fill="#7fb0dd" font-size="9" text-anchor="middle" letter-spacing="1.5">
+            <text x="156" y="176">BOHAI SEA</text><text x="250" y="262">YELLOW SEA</text>
+          </g>
+          <g fill="#8fd3c2" font-size="10" text-anchor="middle" letter-spacing="2" opacity=".8">
+            <text x="110" y="80">CHINA</text><text x="336" y="100">NORTH KOREA</text><text x="346" y="238">SOUTH KOREA</text>
+          </g>
+          <!-- the line between the two capitals -->
+          <path id="route" d="M313 149 Q270 96 190 96 Q110 96 64 116" fill="none" stroke="#ffd36b" stroke-width="2" stroke-dasharray="5 5" opacity=".35"/>
+          <path id="routeDone" d="M313 149 Q270 96 190 96 Q110 96 64 116" fill="none" stroke="#ffd36b" stroke-width="3" stroke-linecap="round"/>
+          <!-- cities -->
+          <circle cx="313" cy="149" r="5" fill="#ff8a80" stroke="#fff" stroke-width="1.2"/><text x="313" y="168" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">Pyongyang</text>
+          <circle cx="64" cy="116" r="5" fill="#ffd36b" stroke="#fff" stroke-width="1.2"/><text x="64" y="135" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">Beijing</text>
+          <circle cx="346" cy="204" r="3" fill="#cfe0f5"/><text x="346" y="218" fill="#cfe0f5" font-size="9" text-anchor="middle">Seoul</text>
+          <circle id="pulse" class="trainpulse" cx="313" cy="149" r="6" fill="none" stroke="#fff" stroke-width="1.5"/>
+          <circle id="train" cx="313" cy="149" r="6" fill="#fff" stroke="#0d2b4e" stroke-width="2"/>
+          <!-- clock + status badge -->
+          <rect x="8" y="8" width="176" height="40" rx="6" fill="#050b1a" opacity=".8"/>
+          <text id="rClock" x="16" y="25" fill="#fff" font-size="12" font-weight="700">Monday 30 Nov</text>
+          <text id="rClock2" x="16" y="40" fill="#9cc3ec" font-size="9.5">press Play</text>
+          <rect id="badge" x="236" y="8" width="156" height="24" rx="12" fill="#3c4a5a"/>
+          <text id="badgeT" x="314" y="24" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">IN PYONGYANG</text>
+          <text x="8" y="282" fill="#9cc3ec" font-size="8">Schematic: coasts simplified, cities placed by real coordinates.</text>
+          <text x="8" y="293" fill="#9cc3ec" font-size="8">The route was not published; the line only joins the two capitals (about 810 km apart).</text>
+        </svg>
+        <div class="cap" id="rCap">Press Play to follow the trip from Pyongyang to the talks in Beijing.</div>
+      </div>
+
+      <div class="panel">
+        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">Where it is
+          <span><button class="btn on" id="gBei">Beijing</button> <button class="btn" id="gPyo">Pyongyang</button> <button class="btn" id="gShe">Shenzhen</button></span></h3>
+        <canvas id="globe" style="width:100%;max-width:340px;aspect-ratio:1/1;display:block;margin:0 auto;cursor:grab" aria-label="Realistic globe showing Beijing, Pyongyang and Shenzhen"></canvas>
+        <div class="legend" style="display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:#cfe0f5;margin-top:6px;justify-content:center">
+          <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffd36b;margin-right:5px;vertical-align:-1px"></i>Beijing: the visit</span>
+          <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff8a80;margin-right:5px;vertical-align:-1px"></i>Pyongyang</span>
+          <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8fd3c2;margin-right:5px;vertical-align:-1px"></i>Shenzhen: the 19 Nov summit</span>
+        </div>
+        <div class="cap" id="gcap">Real coastlines and today's real day and night line. Drag to spin, or press a button.</div>
+        <div class="gap" id="gap">
+          <div class="rail"></div><div class="fill" id="gapFill"></div>
+        </div>
+        <div class="cap" id="gapcap" style="min-height:34px">44 years between state visits. Click a dot.</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">44 years</div><div class="l">since a North Korean leader last made a state visit to China (Kim Il Sung, 1982)</div></div>
+      <div class="stat"><div class="n">~2 hrs</div><div class="l">of talks between Xi and Kim, Chinese state television said</div></div>
+      <div class="stat"><div class="n">12 days</div><div class="l">since Xi hosted Trump and Putin in Shenzhen; Kim was not there</div></div>
+      <div class="stat"><div class="n">2 days</div><div class="l">is how long China says the visit lasts; South Korea's spy agency expects him home Thursday</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <h2>What happens on a state visit, and where this one stands</h2>
+    <p class="sub">Six steps. Green is done, blue is expected, purple is not known yet. Click any dot.</p>
+    <div class="card">
+      <div class="tl" id="tl"><div class="rail"></div></div>
+      <div class="tip" id="tltip">Click a dot to see what it means.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="two">
+      <div class="card">
+        <h2 style="font-size:18px">What is next</h2>
+        <p class="sub">Click one. Countdowns run from your clock; once a moment passes, this page cannot know what happened: check World Pulse.</p>
+        <div class="agenda" id="agenda"></div>
+        <div class="count" id="cd" style="margin-top:10px">--</div>
+        <div style="font-size:13px;color:var(--ink2)" id="cdw"></div>
+        <div class="tip" id="agtip"></div>
+      </div>
+      <div class="card rumour">
+        <span class="tag" style="background:#c62828">ONE OUTLET ONLY</span>
+        <h2 style="font-size:17px;margin-top:8px">Kim came by armoured train, a trip of nearly 24 hours</h2>
+        <p style="margin:4px 0 8px;font-size:14px;color:var(--ink2)">Only one outlet in this scan, Clash Report, says so. Chinese state media gave only the departure (Monday night) and the arrival (Tuesday afternoon). He has used a train on earlier trips, but that does not confirm this one.</p>
+        <span class="tag" style="background:#c62828">AGGREGATOR SITES ONLY</span>
+        <h2 style="font-size:17px;margin-top:8px">A ransomware group published 600 gigabytes of UK benefits data</h2>
+        <p style="margin:4px 0 8px;font-size:14px;color:var(--ink2)">Aggregator sites say a group called Rhysida claims the attack on Britain's benefits department. No major outlet or official statement confirming it was found. The government has said there is no evidence personal data was taken.</p>
+        <span class="tag" style="background:#c62828">IRAN'S OWN CLAIM</span>
+        <h2 style="font-size:17px;margin-top:8px">Three tankers hit mines in the Strait of Hormuz</h2>
+        <p style="margin:4px 0 8px;font-size:14px;color:var(--ink2)">Iran's Revolutionary Guard says so. No maritime authority has confirmed any of the three, and the United States has called earlier mine reports false.</p>
+        <span class="tag" style="background:#c62828">LISTING ONLY</span>
+        <h2 style="font-size:17px;margin-top:8px">Starship Flight 16 on 10 December</h2>
+        <p style="margin:4px 0 0;font-size:14px;color:var(--ink2)">Wikipedia's launch table says no earlier than 10 December. SpaceX has not announced a date and the Federal Aviation Administration has not cleared the flight.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The rest of the world today</h2>
+    <p class="sub">From this morning's scan (1 Dec, about 11:55 UTC, Coordinated Universal Time). Filter by topic, click a card for what changed.</p>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <h2>The week at a glance</h2>
+    <p class="sub">Each bar is one story, placed on the day it happened (Eastern). Faded bars: only the day is known. Hover a bar. <a href="timelines/World-Events-Timeline-Update-01Dec2026.svg">Open the full timeline picture</a>.</p>
+    <div class="card">
+      <div class="strip" id="strip"></div>
+      <div class="striptip" id="striptip">&nbsp;</div>
+    </div>
+  </section>
+
+  <footer>
+    <b>Key:</b> AI = artificial intelligence. AP = Associated Press. CCTV = China Central Television, the state broadcaster. DWP = Department for Work and Pensions (United Kingdom). IRGC = Islamic Revolutionary Guard Corps. NTSB = National Transportation Safety Board. USGS = United States Geological Survey. UK = United Kingdom. US = United States. km = kilometres. UTC = Coordinated Universal Time.<br>
+    <b>Sources:</b>
+    <ul>
+      <li><a href="https://www.nbcnews.com/world/asia/kim-jong-un-north-korea-state-visit-china-xi-jinping-trump-rcna611927">NBC News: Kim Jong Un arrives in China on his first state visit</a></li>
+      <li><a href="https://www.abc.net.au/news/2026-12-01/kim-jong-un-visits-china-for-first-state-visit/107449288">ABC News (Australia): Xi and Kim meet for talks</a></li>
+      <li><a href="https://www.upi.com/Top_News/World-News/2026/12/01/Kim-Jong-Un-Xi-Jinping-North-Korea-China-state-visit/5191796110679/">UPI: Kim Jong Un arrives in Beijing</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/1/north-korean-leader-kim-travels-to-china-for-first-state-visit">Al Jazeera: Kim in China for first state visit</a></li>
+      <li><a href="https://clashreport.com/world/articles/kim-jong-un-beijing-xi-state-visit-pcy137hemi">Clash Report: armoured train (single source, unconfirmed)</a></li>
+      <li><a href="https://www.thestar.com.my/news/world/2026/12/01/russian-missile-and-drone-strikes-kill-four-in-kyiv">Reuters via The Star: Russian strikes kill four in Kyiv</a></li>
+      <li><a href="https://www.wsls.com/news/world/2026/12/01/russia-fires-drones-at-ukraine-as-zelenskyy-warns-of-a-possible-ballistic-missile-attack/">Associated Press via WSLS: Russian attack kills five</a></li>
+      <li><a href="https://www.houstonchronicle.com/news/world/article/estonia-closes-its-border-with-russia-after-22557959.php">Associated Press via Houston Chronicle: Estonia closes its border with Russia</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/11/30/estonia-prepares-to-close-russian-border-crossings-deepening-rift">Al Jazeera: Estonia closes border with Russia</a></li>
+      <li><a href="https://www.wral.com/news/ap/c1526-powerful-6-8-magnitude-earthquake-rocks-southern-mexico-with-no-immediate-damage-reported/">Associated Press via WRAL: magnitude 6.8 earthquake rocks southern Mexico</a></li>
+      <li><a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson">United States Geological Survey: earthquake feed</a></li>
+      <li><a href="https://www.npr.org/2026/12/01/g-s1-156298/canada-suspected-ai-assisted-cyberattack">NPR: Canada detects a suspected AI-assisted cyberattack</a></li>
+      <li><a href="https://www.france24.com/en/france/20261130-paris-court-nicolas-sarkozy-appeal-libyan-campaign-funding-case">France 24: Paris court upholds Sarkozy's five-year sentence</a></li>
+      <li><a href="https://taipeitimes.com/News/taiwan/archives/2026/11/30/2003868630">Taipei Times: nuclear referendum</a></li>
+      <li><a href="https://www.cidrap.umn.edu/ebola/ebola-deaths-top-6000-dr-congo-vaccine-enters-new-phase-testing">CIDRAP: Ebola deaths top 6,000 as vaccine testing begins</a></li>
+      <li><a href="https://bitcoinmagazine.com/markets/bitcoin-price-trades-november-closes">Bitcoin Magazine: November closes with the worst monthly loss since 2022</a></li>
+      <li><a href="https://finance.yahoo.com/markets/live/stock-market-today-monday-november-30-dow-sp-500-nasdaq-tech-crypto-141605527.html">Yahoo Finance: stocks rally to cap a volatile month</a></li>
+      <li><a href="https://forbesmiddleeast.com/innovation/technology/anthropic-soars-16hitting-$100-for-first-time-since-ipo-1">Forbes Middle East: Anthropic shares jump 16 percent</a></li>
+      <li><a href="https://www.cbsnews.com/news/nvidia-jensen-huang-closed-door-testimony-house-committees/">CBS News: Jensen Huang's closed-door testimony</a></li>
+      <li><a href="https://arabnews.com/saudi-arabia/houthi-drone-attack-sparks-fire-at-saudi-gas-plant-3014662">Arab News: Houthi drone sparks fire at Saudi gas plant</a></li>
+      <li><a href="https://abcnews.com/International/live-updates/iran-live-updates-centcom-claims-strike-iranian-minelaying/?id=138525913">ABC News: Iran live updates</a></li>
+      <li><a href="https://www.timesofisrael.com/eisenkot-vows-to-form-government-within-8-days-accuses-likud-of-stalling-unity-talks/">Times of Israel: Eisenkot vows to form a government within 8 days</a></li>
+      <li><a href="https://www.insidehousing.co.uk/news/social-landlords-tell-of-service-impact-following-dwp-cyberattack-99937">Inside Housing: landlords on the DWP cyberattack</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Starship_flight_16">Wikipedia: Starship flight 16</a></li>
+    </ul>
+    Facts checked 1 Dec 2026 about 11:55 UTC. The page works out times live from your clock, but it does not fetch news: once a countdown reaches zero it cannot know what happened.
+  </footer>
+</div>
+
+<script src="pulse/world-land.js"></script>
+<script src="pulse/globe.js"></script>
+<script>
+(function () {
+  var ET = 'America/New_York';
+  function fmt(ms, opts) { return new Date(ms).toLocaleString('en-US', Object.assign({ timeZone: ET }, opts)); }
+  function $(id) { return document.getElementById(id); }
+
+  // ---- hero left: replay of the trip ----
+  var COL = { home: '#3c4a5a', way: '#ef6c00', there: '#1f6fb5', talk: '#2e7d32', next: '#6a3fb5' };
+  var STEPS = [
+    { t: 'Monday 30 Nov, night in Pyongyang', a: 'Monday morning Eastern', f: 0, b: ['home', 'IN PYONGYANG'],
+      c: 'Kim Jong Un is still at home. China announced the visit in advance and said the two leaders would discuss relations between the two countries and matters of shared interest.' },
+    { t: 'Monday 30 Nov, night', a: 'Monday, about midday Eastern', f: 0.12, b: ['way', 'ON THE WAY'],
+      c: 'He leaves Pyongyang on Monday night, the Chinese state news agency Xinhua reports. No hour was given.' },
+    { t: 'Overnight into Tuesday', a: 'Monday afternoon and evening Eastern', f: 0.6, b: ['way', 'ON THE WAY'],
+      c: 'The route was not published. One outlet says he travelled by armoured train for nearly 24 hours; that is a single source, so it sits in the unconfirmed box below.' },
+    { t: 'Tuesday 1 Dec, afternoon in Beijing', a: 'Tuesday, early hours Eastern', f: 1, b: ['there', 'IN BEIJING'],
+      c: 'He arrives in Beijing on Tuesday afternoon, Xinhua reports. Beijing is 13 hours ahead of Eastern time, so this was the middle of the night in the eastern United States.' },
+    { t: 'Tuesday 1 Dec, Great Hall of the People', a: 'Tuesday, before dawn Eastern', f: 1, b: ['talk', 'WELCOME CEREMONY'],
+      c: 'Xi Jinping holds a welcome ceremony at the Great Hall of the People, the huge building on Tiananmen Square where China receives foreign leaders.' },
+    { t: 'Tuesday 1 Dec, the talks', a: 'about two hours', f: 1, b: ['talk', 'TALKS: ABOUT 2 HOURS'],
+      c: 'The two leaders talk for about two hours, Chinese state television says. No account of what was said or agreed has been published by either side.' },
+    { t: 'Wednesday and Thursday', a: 'what is expected', f: 1, b: ['next', 'WHAT COMES NEXT'],
+      c: 'China calls it a two-day visit. South Korea\'s news agency Yonhap expected him to tour sites in China, and South Korea\'s spy agency expects him home on Thursday. None of that has happened yet.' }
+  ];
+  var route = $('routeDone'), LEN = 0;
+  try { LEN = route.getTotalLength(); } catch (e) { LEN = 0; }
+  if (LEN) { route.style.strokeDasharray = LEN; route.style.transition = 'stroke-dashoffset 1.6s ease'; }
+  var rI = 0, rTimer = null, cur = 0, anim = null;
+  function place(f) {
+    if (!LEN) return;
+    var p = route.getPointAtLength(LEN * f);
+    $('train').setAttribute('cx', p.x); $('train').setAttribute('cy', p.y);
+    $('pulse').setAttribute('cx', p.x); $('pulse').setAttribute('cy', p.y);
+  }
+  function glide(to) {
+    if (anim) cancelAnimationFrame(anim);
+    var from = cur, t0 = null;
+    if (!window.requestAnimationFrame) { cur = to; place(to); return; }
+    function step(ts) { if (t0 === null) t0 = ts; var k = Math.min(1, (ts - t0) / 1600); cur = from + (to - from) * k; place(cur); if (k < 1) anim = requestAnimationFrame(step); }
+    anim = requestAnimationFrame(step);
+  }
+  function drawStep() {
+    var s = STEPS[rI];
+    $('rClock').textContent = s.t; $('rClock2').textContent = s.a;
+    $('badge').setAttribute('fill', COL[s.b[0]]); $('badgeT').textContent = s.b[1];
+    $('rCap').textContent = 'Step ' + (rI + 1) + ' of ' + STEPS.length + '. ' + s.c;
+    if (LEN) route.style.strokeDashoffset = LEN * (1 - s.f);
+    glide(s.f);
+  }
+  function stopPlay() { if (rTimer) { clearInterval(rTimer); rTimer = null; } $('rPlay').innerHTML = '&#9654; Play'; }
+  $('rPlay').onclick = function () {
+    if (rTimer) { stopPlay(); return; }
+    if (rI >= STEPS.length - 1) rI = -1;
+    $('rPlay').innerHTML = '&#10074;&#10074; Pause';
+    rI++; drawStep();
+    rTimer = setInterval(function () { if (rI >= STEPS.length - 1) { stopPlay(); return; } rI++; drawStep(); }, 4200);
+  };
+  $('rNext').onclick = function () { stopPlay(); rI = Math.min(STEPS.length - 1, rI + 1); drawStep(); };
+  $('rPrev').onclick = function () { stopPlay(); rI = Math.max(0, rI - 1); drawStep(); };
+  drawStep();
+  $('rCap').textContent = 'Press Play to follow the trip from Pyongyang to the talks in Beijing. Times are local, with Eastern beside them.';
+
+  // ---- hero right: the globe ----
+  var gcap = $('gcap'), G = null;
+  var P = { Bei: { lat: 39.9, lon: 116.4, t: 'Beijing, China\'s capital. The welcome ceremony and the talks were at the Great Hall of the People.' },
+            Pyo: { lat: 39.03, lon: 125.75, t: 'Pyongyang, North Korea\'s capital, is about 810 kilometres (500 miles) east of Beijing in a straight line. China is North Korea\'s biggest trading partner.' },
+            She: { lat: 22.54, lon: 114.06, t: 'Shenzhen, in southern China. On 19 November Xi hosted Donald Trump and Vladimir Putin here for a three-way meeting. Kim was not there.' } };
+  try {
+    G = WorldGlobe($('globe'), { lat: 34, lon: 119, spin: 0,
+      markers: [{ lat: P.Bei.lat, lon: P.Bei.lon, color: '#ffd36b', title: 'Beijing: the state visit', label: 'Beijing', key: 'Bei' },
+                { lat: P.Pyo.lat, lon: P.Pyo.lon, color: '#ff8a80', title: 'Pyongyang, North Korea', key: 'Pyo' },
+                { lat: P.She.lat, lon: P.She.lon, color: '#8fd3c2', title: 'Shenzhen: the 19 November summit', key: 'She' }],
+      onPick: function (m) { if (m && P[m.key]) show(m.key); } });
+  } catch (e) { gcap.textContent = 'The globe could not load in this browser. Beijing and Pyongyang are about 810 kilometres apart, on either side of the Bohai Sea and Korea Bay.'; }
+  function show(k) {
+    ['Bei', 'Pyo', 'She'].forEach(function (x) { $('g' + x).classList.toggle('on', x === k); });
+    gcap.textContent = P[k].t;
+    if (G && G.focus) { try { G.focus(P[k].lat, P[k].lon); } catch (e) {} }
+  }
+  ['Bei', 'Pyo', 'She'].forEach(function (k) { $('g' + k).onclick = function () { show(k); }; });
+
+  // ---- 44 year gap line (1982 to 2026) ----
+  var GAP = [
+    { y: 1982, col: '#ffd36b', lab: 'Kim Il Sung', lx: 8, d: '1982: Kim Il Sung, the founder of North Korea and Kim Jong Un\'s grandfather, makes a state visit to China. It is the last one by a North Korean leader until today.' },
+    { y: 2018, col: '#8fd3c2', lab: 'first trip', lx: 74, d: '2018: Kim Jong Un\'s first trip to China as leader. It was described at the time as an unofficial visit, a lower level of welcome than a state visit.' },
+    { y: 2026, col: '#ff5252', lab: 'Kim Jong Un', lx: 92, d: '2026: today\'s state visit, the first in 44 years. A state visit is the highest level of diplomatic welcome: full ceremony, formal talks, usually a banquet.' }
+  ];
+  var gap = $('gap');
+  GAP.forEach(function (g) {
+    var x = (g.y - 1982) / 44 * 100;
+    var pt = document.createElement('div'); pt.className = 'pt'; pt.style.left = x + '%'; pt.style.background = g.col; gap.appendChild(pt);
+    var y1 = document.createElement('div'); y1.className = 'yl'; y1.style.left = Math.min(96, Math.max(4, x)) + '%'; y1.textContent = g.y; gap.appendChild(y1);
+    var y2 = document.createElement('div'); y2.className = 'yl b'; y2.style.left = g.lx + '%'; y2.textContent = g.lab; gap.appendChild(y2);
+    pt.onclick = function () { $('gapcap').textContent = g.d; };
+  });
+  setTimeout(function () { $('gapFill').style.width = '100%'; }, 80);
+
+  // ---- "What happens on a state visit" ----
+  var TL = [
+    { k: 'now', name: 'Arrival', when: 'Done: Tuesday afternoon in Beijing', d: 'Kim left Pyongyang on Monday night and reached Beijing on Tuesday afternoon, Xinhua reported. How he travelled is not confirmed.' },
+    { k: 'now', name: 'Welcome ceremony', when: 'Done: Tuesday', d: 'Xi Jinping welcomed him at the Great Hall of the People. A formal ceremony like this is what separates a state visit from an ordinary working trip.' },
+    { k: 'now', name: 'Formal talks', when: 'Done: about two hours on Tuesday', d: 'China said beforehand the leaders would exchange views on relations between the two countries and matters of shared interest. That is all that is public.' },
+    { k: 'open', name: 'What was agreed', when: 'Not known', d: 'Neither Chinese nor North Korean state media had published an account of the talks when this scan ran. Analysts quoted by NBC News say North Korea wants closer ties with its biggest trading partner and to show its growing weight in the region. That is analysis, not an outcome.' },
+    { k: 'step', name: 'Tours', when: 'Expected, not confirmed', d: 'South Korea\'s Yonhap news agency reported that Kim was expected to tour sites in China during the visit. Nothing about where or when has been confirmed.' },
+    { k: 'step', name: 'Home', when: 'Expected Thursday 3 December', d: 'China calls it a two-day visit. South Korea\'s spy agency expects Kim to return home on Thursday. World Pulse will log it when it happens.' }
+  ];
+  var tl = $('tl'), dots = [];
+  TL.forEach(function (s, i) {
+    var x = 5 + i * (90 / (TL.length - 1));
+    var dd = document.createElement('div'); dd.className = 'dot ' + s.k; dd.style.left = x + '%'; tl.appendChild(dd);
+    var lab = document.createElement('div'); lab.className = 'lab ' + (i % 2 ? 'down' : 'up'); lab.style.left = x + '%'; lab.textContent = s.name; tl.appendChild(lab);
+    dd.addEventListener('click', function () {
+      dots.forEach(function (o) { o.classList.remove('sel'); }); dd.classList.add('sel');
+      $('tltip').innerHTML = '<b>' + s.when + '</b> &middot; ' + s.d;
+    });
+    dots.push(dd);
+  });
+
+  // ---- what is next ----
+  var UP = [
+    { k: 'Nvidia boss: House', t: Date.UTC(2026, 11, 1, 15, 0), end: Date.UTC(2026, 11, 1, 23, 0), when: 'Today, Tuesday 1 December; the hour is not announced. A guide time.', d: 'Jensen Huang answers questions from House committees behind closed doors, CBS News reports. The House Intelligence Committee was left out.' },
+    { k: 'Kim heads home', t: Date.UTC(2026, 11, 3, 4, 0), end: Date.UTC(2026, 11, 3, 16, 0), when: 'Thursday 3 December; only the day is expected. A guide time.', d: 'South Korea\'s spy agency expects Kim Jong Un to return from China on Thursday.' },
+    { k: 'Nvidia boss: Senate', t: Date.UTC(2026, 11, 3, 15, 0), end: Date.UTC(2026, 11, 3, 23, 0), when: 'Thursday 3 December; the hour is not announced. A guide time.', d: 'A public hearing before the Senate Banking Committee, the first time he answers questions in the open.' },
+    { k: 'Next SpaceX launch', t: Date.UTC(2026, 11, 4, 12, 55), end: Date.UTC(2026, 11, 4, 16, 0), when: 'Friday 4 December, as listed. Launch times often move.', d: 'A Falcon 9 with Canada\'s MDA CHORUS radar satellite from Cape Canaveral.' },
+    { k: 'Israel deadline', t: Date.UTC(2026, 11, 6, 22, 0), end: Date.UTC(2026, 11, 7, 12, 0), when: 'Sunday 6 December, end of the day in Israel.', d: 'Gadi Eisenkot\'s 28 days to form a government run out. He says he will do it within eight days and will not ask for more time.' },
+    { k: 'Starship Flight 16', t: Date.UTC(2026, 11, 10, 0, 0), end: Date.UTC(2026, 11, 31, 0, 0), when: 'No earlier than 10 December, per a Wikipedia listing. Not announced by SpaceX.', d: 'SpaceX\'s sixteenth Starship test flight, from Launch Complex 39A in Florida with Ship 43 and Booster 23. The Federal Aviation Administration has not cleared it.' }
+  ];
+  var selU = 0, agEl = $('agenda');
+  UP.forEach(function (u, i) {
+    var b = document.createElement('button'); b.className = 'ag' + (i === selU ? ' on' : ''); b.textContent = u.k;
+    b.onclick = function () { selU = i; agEl.querySelectorAll('.ag').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); tick(); };
+    agEl.appendChild(b);
+  });
+  function hms(ms) { var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400); return (d ? d + 'd ' : '') + String(Math.floor(s % 86400 / 3600)).padStart(2, '0') + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  function tick() {
+    var now = Date.now(), u = UP[selU], cd = $('cd');
+    $('clock').textContent = fmt(now, { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', second: '2-digit' }) + ' Eastern';
+    $('agtip').textContent = u.d;
+    $('cdw').textContent = 'Counting to ' + fmt(u.t, { year: 'numeric', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + ' Eastern. ' + u.when;
+    if (now < u.t) { cd.textContent = hms(u.t - now); cd.style.fontSize = '40px'; }
+    else if (now < u.end) { cd.textContent = 'Time has come: what happened is not on this page'; cd.style.fontSize = '20px'; }
+    else { cd.textContent = 'Passed: check World Pulse for the result'; cd.style.fontSize = '20px'; }
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---- stories grid ----
+  var CATS = {
+    space: ['#3949ab', 'Space'], tech: ['#1f6fb5', 'Tech and science'], mil: ['#b3261e', 'Iran and military'], war: ['#6b6b6b', 'Wars and spying'],
+    money: ['#6a3fb5', 'Money'], health: ['#c77700', 'Health'], acc: ['#00796b', 'Accidents and weather'], world: ['#0d2b4e', 'World politics']
+  };
+  var STATUS = { upd: ['#1f6fb5', 'UPDATED'], neu: ['#2e7d32', 'NEW'], un: ['#c62828', 'UNPROVEN'], same: ['#8a96a3', 'NO CHANGE'], res: ['#ef6c00', 'RESULT'] };
+  var STORIES = [
+    { c: 'world', s: 'neu', h: 'Kim Jong Un in Beijing: first state visit in 44 years', p: 'The headline: two hours of talks with Xi, no details yet.', more: ['Arrived Tuesday afternoon in Beijing after leaving Pyongyang on Monday night.', 'The last state visit by a North Korean leader was Kim Il Sung\'s in 1982.', 'China calls it a two-day visit; he is expected home on Thursday.'] },
+    { c: 'war', s: 'upd', h: 'Russia strikes Kyiv; four or five killed', p: 'Missiles and drones hit the capital at breakfast time.', more: ['Reuters, quoting the mayor: four killed and 32 wounded. The Associated Press: five killed across Kyiv and other cities.', 'Debris hit a 25-storey apartment block, a hospital and a school building.', 'Ukraine\'s air force counted 105 drones. Zelensky warned more ballistic missiles could follow.'] },
+    { c: 'war', s: 'neu', h: 'Estonia shuts all its road crossings with Russia', p: 'Concrete blocks and razor wire at the border.', more: ['All five road crossings are closed; rail could be next, the prime minister said.', 'Estonia blames Russian intelligence for an arson attack on a defence company and an attempt on another.', 'Reports differ on how long: at least six months, or until the threat is gone. Russia rejects the accusations.'] },
+    { c: 'acc', s: 'neu', h: 'Magnitude 6.8 earthquake shakes southern Mexico', p: 'Deep under Chiapas; seven hurt, no deaths.', more: ['Struck at 8:36 am Eastern on Monday, about 139 kilometres down.', 'Minor damage to churches, a cathedral and schools in at least 11 towns.', 'It set off Mexico City\'s earthquake alarm.'] },
+    { c: 'tech', s: 'neu', h: 'Canada finds a suspected AI-assisted break-in', p: 'Some government websites may go offline for fixes.', more: ['Unauthorised activity was found in government networks over several weeks.', 'Officials believe the intruders used artificial intelligence tools.', 'The export controls system was breached. Nobody has been named and it is unclear if data was taken.'] },
+    { c: 'world', s: 'neu', h: 'Sarkozy loses his appeal; five-year sentence stands', p: 'The Libya campaign money case.', more: ['A Paris appeals court upheld his conviction for criminal conspiracy.', 'Reuters reports he was cleared of three other charges, as before.', 'His lawyer will appeal to France\'s highest court. No arrest was ordered.'] },
+    { c: 'world', s: 'neu', h: 'Taiwan votes to bring back nuclear power', p: 'About 62 percent said yes.', more: ['About 7.43 million yes votes to 4.56 million no; it needed about 5 million.', 'Held on Saturday with local elections.', 'It does not restart any reactor by itself.'] },
+    { c: 'money', s: 'res', h: 'Bitcoin closed November near 59,600 dollars', p: 'Result: the worst month since June 2022.', more: ['Binance data: 59,613 dollars, down 23.2 percent on the month.', 'It held above the 58,000 dollars analysts were watching.', 'A record 6.2 billion dollars left United States spot bitcoin funds in November.'] },
+    { c: 'money', s: 'upd', h: 'Wall Street rises Monday but loses November', p: 'Anthropic shares jump 16 percent.', more: ['Standard and Poor\'s 500 up 0.65 percent to 7,344.73; Nasdaq up 1.45 percent; Dow up 0.10 percent.', 'For the month: Nasdaq down 3.8 percent, Standard and Poor\'s 500 down 3.1, Dow down 1.8.', 'Anthropic closed at 106.45 dollars, its highest since listing. Outlets give different reasons.'] },
+    { c: 'health', s: 'upd', h: 'Ebola: first vaccine trial begins in Congo', p: 'Deaths now above 6,000.', more: ['Volunteers in Bunia got a candidate vaccine from Oxford University and the Serum Institute of India.', 'A later official count: 12,366 cases and 6,082 deaths.', 'A separate trial is testing treatments. There is still no approved vaccine for this strain.'] },
+    { c: 'money', s: 'upd', h: 'Nvidia\'s Jensen Huang goes before the House today', p: 'Behind closed doors; public hearing Thursday.', more: ['He agreed under the threat of a subpoena, CBS News reports.', 'The House Intelligence Committee was left out; Democrats objected.', 'The parties disagree on whether he is under oath.'] },
+    { c: 'mil', s: 'upd', h: 'Houthi drone starts a fire at a Saudi gas plant', p: 'Then two cruise missiles downed near Riyadh.', more: ['The drone hit a plant in Khamis Mushait on Monday evening; a small fire, nobody hurt.', 'On Tuesday the coalition said it downed two cruise missiles and six drones.', 'No casualties reported from the interceptions.'] },
+    { c: 'mil', s: 'upd', h: 'Hormuz: Iran warns ships that US escorts are no guarantee', p: 'No new tanker incident confirmed.', more: ['Iran still claims three tankers hit mines; nobody has confirmed any of them.', 'Iran says ships must use the routes it authorises.', 'Qatar says it is trying to revive talks between the United States and Iran.'] },
+    { c: 'tech', s: 'upd', h: 'UK benefits portals down a fifth day', p: 'Still no date to return.', more: ['Payments continue; some internal systems are back.', 'Social landlords cannot check housing costs because their portal is down too.', 'Unproven: aggregator sites say a ransomware group claims it and published stolen data.'] },
+    { c: 'world', s: 'upd', h: 'Israel: Eisenkot says he will form a government within eight days', p: 'His mandate runs out on 6 December.', more: ['Unity talks with Netanyahu collapsed.', 'He has early deals with two parties; Naftali Bennett\'s party has not signed.', 'No majority of 61 seats is confirmed.'] },
+    { c: 'world', s: 'upd', h: 'Spain: Feijoo opens talks with the far right', p: 'A government is not expected before January.', more: ['He would prefer to govern alone but has not ruled out a coalition with Vox.', 'The new parliament is due to be set up on 23 December.', 'Pedro Sanchez stays on as caretaker.'] },
+    { c: 'space', s: 'upd', h: 'Starship Flight 16: a listing says no earlier than 10 December', p: 'Not announced by SpaceX.', more: ['Wikipedia\'s launch table carries the date; SpaceX has given none.', 'The Federal Aviation Administration has not cleared the flight.', 'It would be the first Starship launch from Florida. The next Falcon 9 is listed for Friday.'] },
+    { c: 'acc', s: 'same', h: 'Florida Learjet crash: still no first report', p: 'It is due about now.', more: ['The National Transportation Safety Board has not published a date.', 'A first report usually comes about 30 days after a crash; this one was on 1 November.', 'World Pulse keeps checking.'] },
+    { c: 'acc', s: 'same', h: 'Aleutian and Kamchatka quakes, Afghan school blast: nothing new', p: 'Three recent stories hold steady.', more: ['No damage reported from either earthquake.', 'The Afghan school toll is officially still 10; the claim of 32 is still from one outlet.', 'All stay on World Pulse.'] }
+  ];
+  var chips = $('chips'), grid = $('grid'), active = 'all';
+  function chip(key, label, col) {
+    var b = document.createElement('button'); b.className = 'chip' + (key === 'all' ? ' on' : '');
+    b.innerHTML = (col ? '<i style="background:' + col + '"></i>' : '') + label;
+    b.onclick = function () { active = key; chips.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('on'); }); b.classList.add('on'); render(); };
+    chips.appendChild(b);
+  }
+  chip('all', 'All');
+  Object.keys(CATS).forEach(function (k) { chip(k, CATS[k][1], CATS[k][0]); });
+  function render() {
+    grid.innerHTML = '';
+    STORIES.filter(function (s) { return active === 'all' || s.c === active; }).forEach(function (s, i) {
+      var e = document.createElement('div'); e.className = 'story'; e.style.borderLeftColor = CATS[s.c][0];
+      e.innerHTML = '<div class="meta"><span class="cat" style="color:' + CATS[s.c][0] + '">' + CATS[s.c][1] + '</span>' +
+        '<span class="tag" style="background:' + STATUS[s.s][0] + '">' + STATUS[s.s][1] + '</span></div>' +
+        '<h4>' + s.h + '</h4><p>' + s.p + '</p><div class="more"><ul><li>' + s.more.join('</li><li>') + '</li></ul></div>' +
+        '<div class="hint">Click for details</div>';
+      e.onclick = function () { e.classList.toggle('open'); e.querySelector('.hint').textContent = e.classList.contains('open') ? 'Click to close' : 'Click for details'; };
+      grid.appendChild(e);
+      setTimeout(function () { e.classList.add('in'); }, 60 * i);
+    });
+  }
+  render();
+
+  var tick2 = $('ticker'), tt = STORIES.map(function (s) { return '<b>&#9679;</b>' + s.h; }).join('');
+  tick2.innerHTML = tt + tt;
+
+  // ---- week strip (Eastern days, 26 Nov to 1 Dec; day 31 means 1 Dec) ----
+  var strip = $('strip'), D0 = 26, D1 = 32, rowY = 22;
+  for (var dd2 = D0; dd2 <= D1; dd2++) {
+    var dv = document.createElement('div'); dv.className = 'day'; dv.style.left = ((dd2 - D0) / (D1 - D0) * 100) + '%';
+    var dt = new Date(Date.UTC(2026, 10, dd2));
+    dv.textContent = dd2 < D1 ? dt.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }) + ' ' + dt.getUTCDate() : ''; strip.appendChild(dv);
+  }
+  var row = 0, items = [
+    { c: 'world', h: 'Kim Jong Un travels to Beijing and meets Xi', d: [30, 7, 31, 6, 1] },
+    { c: 'war', h: 'Russia strikes Kyiv with missiles and drones', d: [31, 0, 31, 3, 1] },
+    { c: 'war', h: 'Estonia shuts its road crossings with Russia', d: [30, 2, 31, 5, 1] },
+    { c: 'acc', h: 'Magnitude 6.8 quake, Chiapas, Mexico', d: [30, 8.6, 30, 9.1, 0] },
+    { c: 'tech', h: 'Canada announces a suspected AI-assisted break-in', d: [30, 9, 30, 17, 1] },
+    { c: 'world', h: 'Sarkozy loses his appeal in Paris', d: [30, 4, 30, 10, 1] },
+    { c: 'money', h: 'Wall Street\'s Monday session; Anthropic up 16 percent', d: [30, 9.5, 30, 16, 0] },
+    { c: 'money', h: 'Bitcoin closes November near 59,600 dollars', d: [30, 18.5, 30, 19.5, 0] },
+    { c: 'health', h: 'Ebola vaccine trial begins in Bunia, Congo', d: [30, 2, 30, 12, 1] },
+    { c: 'mil', h: 'Houthi drone hits a Saudi gas plant', d: [30, 10, 30, 15, 1] },
+    { c: 'mil', h: 'Saudi coalition downs two cruise missiles and six drones', d: [31, 0, 31, 5, 1] },
+    { c: 'tech', h: 'UK benefits department offline after a cyberattack (still down)', d: [26, 17, 31, 7, 1] },
+    { c: 'acc', h: 'Magnitude 7.4 quake in the Aleutians; tsunami alert for about two hours', d: [29, 22.1, 30, 0.2, 0] },
+    { c: 'world', h: 'Spain votes; conservatives win', d: [29, 3, 29, 17, 1] },
+    { c: 'acc', h: 'Magnitude 6.7 quake off Russia\'s Kamchatka', d: [28, 8.25, 28, 9, 0] },
+    { c: 'world', h: 'Taiwan votes for nuclear power', d: [27, 19, 28, 4, 1] },
+    { c: 'money', h: 'Wall Street caps its best week since 2022', d: [27, 9.5, 27, 13, 0] }];
+  items.sort(function (a, b) { return (a.d[0] * 24 + a.d[1]) - (b.d[0] * 24 + b.d[1]); });
+  items.forEach(function (s) {
+    var a = ((s.d[0] - D0) * 24 + s.d[1]) / ((D1 - D0) * 24) * 100, b = ((s.d[2] - D0) * 24 + s.d[3]) / ((D1 - D0) * 24) * 100;
+    a = Math.max(0, a);
+    var ev = document.createElement('div'); ev.className = 'ev' + (s.d[4] ? ' approx' : '');
+    ev.style.left = a + '%'; ev.style.width = Math.max(0.8, b - a) + '%'; ev.style.top = (rowY + row * 13) + 'px'; ev.style.background = CATS[s.c][0];
+    ev.onmouseenter = function () { $('striptip').innerHTML = '<b style="color:' + CATS[s.c][0] + '">' + CATS[s.c][1] + ':</b> ' + s.h + (s.d[4] ? ' <i>(only the day is known)</i>' : ''); };
+    strip.appendChild(ev); row++;
+  });
+  strip.style.height = (rowY + row * 13 + 30) + 'px';
+})();
+</script>
+<style id="theme-toggle-style">/* theme-toggle-v3 */
+html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }
+html.dark body { background: #ffffff; }
+html.dark img, html.dark video, html.dark picture, html.dark canvas { filter: invert(1) hue-rotate(180deg); }
+#theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 2147483000; padding: 6px 12px;
+  border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; color: #1e3a8a;
+  font: 600 12px 'Segoe UI', Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#theme-toggle:hover { background: #eef3ff; }
+@media print { #theme-toggle { display: none; } }
+</style>
+<button id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
+<script id="theme-toggle-script">
+(function () {
+  var root = document.documentElement, key = 'theme:' + location.pathname;
+  var btn = document.getElementById('theme-toggle');
+  function set(dark) {
+    root.classList.toggle('dark', dark);
+    if (btn) { btn.textContent = dark ? 'Light' : 'Dark'; }
+  }
+  var h = /theme=(dark|light)/.exec(location.hash || '');
+  if (h) { set(h[1] === 'dark'); try { localStorage.setItem(key, h[1]); } catch (e) {} }
+  else { try { set(localStorage.getItem(key) === 'dark'); } catch (e) { set(false); } }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      set(dark);
+      try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
  "about": "World Pulse data. One entry per running story (thread), each with a dated log of updates. Add to it, never rewrite history: new facts go in as a new update. Run build_pulse.py after editing.",
- "updated_utc": "2026-11-30T11:50:00Z",
+ "updated_utc": "2026-12-01T11:55:00Z",
  "categories": {
   "space": {
    "label": "Space",
@@ -1112,6 +1112,22 @@
        "https://abcnews.com/Business/wireStory/major-opec-members-end-meeting-disclosing-2027-production-138518175"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-01",
+     "when": "Mon 30 Nov to Tue 1 Dec",
+     "tag": "UPDATED",
+     "text": "No new tanker incident was confirmed overnight. Outlets are still relaying the claims by Iran's Revolutionary Guard Corps navy that three tankers hit mines, two on Sunday and a third on Monday. No maritime authority has confirmed any of them. The Guard warned shipowners and captains that United States military escorts do not guarantee safe passage, and repeated that ships must use the routes Iran authorises, closer to its own coast. The United States says it is enforcing a naval blockade of Iran's ports. Qatar says it is working to revive talks between the United States and Iran.",
+     "src": [
+      [
+       "ABC News live updates",
+       "https://abcnews.com/International/live-updates/iran-live-updates-centcom-claims-strike-iranian-minelaying/?id=138525913"
+      ],
+      [
+       "Daily News Egypt",
+       "https://africa.dailynewsegypt.com/iran-tankers-hormuz-mines-musandam/"
+      ]
+     ]
     }
    ]
   },
@@ -1536,6 +1552,30 @@
        "https://www.pbs.org/newshour/world/zelenskyy-warns-of-imminent-major-russian-attack-on-ukraines-power-grid"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-01",
+     "when": "Tue 1 Dec, from about midnight Eastern (7 am in Kyiv)",
+     "tag": "UPDATED",
+     "text": "Russia hit Kyiv with missiles and drones early on Tuesday. Reuters, quoting the city's mayor, reports four people killed and 32 wounded; the Associated Press reports five killed and more than 20 wounded across Kyiv and other cities. Debris struck a 25-storey apartment block, a hospital and a school building in the Obolonskyi district. Ukraine's air force said Russia launched 105 drones overnight. The attack began about 7 am in Kyiv, midnight Eastern, and the bridges over the Dnipro river were closed for a time. President Volodymyr Zelensky warned that more ballistic missile strikes could follow. On Monday Russia struck energy sites, hours after President Donald Trump called Zelensky's ceasefire offer progress. No large Ukrainian drone wave against Moscow was found in today's search.",
+     "src": [
+      [
+       "Reuters via The Star",
+       "https://www.thestar.com.my/news/world/2026/12/01/russian-missile-and-drone-strikes-kill-four-in-kyiv"
+      ],
+      [
+       "Associated Press via WSLS",
+       "https://www.wsls.com/news/world/2026/12/01/russia-fires-drones-at-ukraine-as-zelenskyy-warns-of-a-possible-ballistic-missile-attack/"
+      ],
+      [
+       "Kyiv Independent",
+       "https://kyivindependent.com/russian-attacks-kill-6-injure-49-across-ukraine-over-past-day"
+      ],
+      [
+       "Radio Free Europe",
+       "https://rferl.org/a/trump-russia-zelenskyy-ceasefire-putin-frontline/33908215.html"
+      ]
+     ]
     }
    ]
   },
@@ -1890,12 +1930,24 @@
        "https://bitcoinworld.co.in/bitcoin-58000-monthly-close-key-level/"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-01",
+     "when": "Mon 30 Nov, 7 pm Eastern (midnight UTC)",
+     "tag": "RESULT",
+     "text": "November closed with Bitcoin near 59,000 to 59,600 dollars, depending on the exchange. Binance data put the close at 59,613 dollars, down 23.2 percent from the month's open of 77,582; the data site CoinGlass put the fall at 23.12 percent. That is the worst month since June 2022. The price held above the 58,000 dollars analysts were watching, and above the 21 November low of 55,501. Investors pulled a record 6.2 billion dollars out of United States spot bitcoin exchange-traded funds during the month.",
+     "src": [
+      [
+       "Bitcoin Magazine",
+       "https://bitcoinmagazine.com/markets/bitcoin-price-trades-november-closes"
+      ],
+      [
+       "CoinDesk",
+       "https://www.coindesk.com/markets/2026/11/30/bitcoin-set-for-november-drop-as-stocks-rebound-options-traders-turn-to-puts"
+      ]
+     ]
     }
-   ],
-   "next": {
-    "what": "Bitcoin closes November (its weakest month since 2022 so far); analysts watch 58,000 dollars",
-    "utc": "2026-12-01T00:00:00Z"
-   }
+   ]
   },
   {
    "id": "nvidia-ceo",
@@ -2192,6 +2244,26 @@
       [
        "Washington Times",
        "https://www.washingtontimes.com/news/2026/nov/29/republicans-plan-aggressive-probe-nvidia-ceo-jensen-huang-chinese-spy/"
+      ]
+     ]
+    },
+    {
+     "ed": "2026-12-01",
+     "when": "Tue 1 Dec",
+     "tag": "UPDATED",
+     "text": "Jensen Huang's week in Congress starts today behind closed doors. CBS News reports he agreed to a transcribed interview with House committees under the threat of a subpoena. The House Intelligence Committee has been left out, which Democrats criticised. The two parties disagree on whether he will be under oath: a Democratic leader said apparently not, a Foreign Affairs Committee spokesperson said he will be. The hour has not been announced and nothing from inside the room was public when this scan ran. The public Senate Banking Committee hearing is on Thursday.",
+     "src": [
+      [
+       "CBS News",
+       "https://www.cbsnews.com/news/nvidia-jensen-huang-closed-door-testimony-house-committees/"
+      ],
+      [
+       "NBC News",
+       "https://www.nbcnews.com/business/corporations/nvidia-jensen-huang-congressional-testimony-rcna612061"
+      ],
+      [
+       "CNBC",
+       "https://cnbc.com/2026/11/30/jensen-huang-nvidia-congress.html"
       ]
      ]
     }
@@ -2494,6 +2566,26 @@
       [
        "World Health Organization",
        "https://www.who.int/news/item/04-11-2026-two-new-candidate-vaccines-to-join-ebola-trial-as-treatment-research-advances"
+      ]
+     ]
+    },
+    {
+     "ed": "2026-12-01",
+     "when": "Mon 30 Nov",
+     "tag": "UPDATED",
+     "text": "The first vaccine trial against this strain of Ebola began on Monday in Bunia, the centre of the outbreak. Volunteers received a candidate vaccine called ChAdOx1 BDBV, developed by Oxford University and the Serum Institute of India, in a trial named Tumaini that tests safety and whether the vaccine works. It is aimed first at contacts of confirmed cases and people at high risk; one report says 200 volunteers. A Moderna vaccine is expected to join. A separate trial is testing treatments. A later count from health authorities gives 12,366 cases and 6,082 deaths, up from 12,254 and 6,025.",
+     "src": [
+      [
+       "CIDRAP",
+       "https://www.cidrap.umn.edu/ebola/ebola-deaths-top-6000-dr-congo-vaccine-enters-new-phase-testing"
+      ],
+      [
+       "RTE",
+       "https://www.rte.ie/news/world/2026/1130/1601223-ebola-vaccine-trial/"
+      ],
+      [
+       "Medical Xpress (AFP)",
+       "https://medicalxpress.com/news/2026-12-volunteers-ebola-candidate-vaccine-dr.html"
       ]
      ]
     }
@@ -3147,6 +3239,11 @@
      "tag": "NO CHANGE",
      "text": "No change.",
      "src": []
+    },
+    {
+     "ed": "2026-12-01",
+     "tag": "NO CHANGE",
+     "text": "No change."
     }
    ]
   },
@@ -3378,6 +3475,22 @@
       [
        "Arab News",
        "https://www.arabnews.com/saudi-arabia/saudi-arabia-intercepts-missiles-as-houthis-target-riyadh-energy-sites-3014443"
+      ]
+     ]
+    },
+    {
+     "ed": "2026-12-01",
+     "when": "Mon 30 Nov evening to Tue 1 Dec",
+     "tag": "UPDATED",
+     "text": "A Houthi drone hit a gas plant in Khamis Mushait, in south-western Saudi Arabia, on Monday evening. It started a small fire and nobody was hurt, Arab News reports. On Tuesday the Saudi-led coalition said it shot down two cruise missiles fired toward the Riyadh region and six drones over the Eastern Province. No casualties or damage were reported from those. The Houthis call the gas plant attack a reply to Saudi strikes in Yemen.",
+     "src": [
+      [
+       "Arab News",
+       "https://arabnews.com/saudi-arabia/houthi-drone-attack-sparks-fire-at-saudi-gas-plant-3014662"
+      ],
+      [
+       "Kuwait Times",
+       "https://kuwaittimes.com/article/54723/world/coalition-intercepts-2-houthi-cruise-missiles-6-drones-over-saudi-arabia/"
       ]
      ]
     }
@@ -4058,6 +4171,22 @@
        "https://www.bnnbloomberg.ca/markets/dow-jones/2026/11/30/world-stocks-advance-following-last-weeks-recovery-on-wall-street/"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-01",
+     "when": "Mon 30 Nov, close at 4 pm Eastern",
+     "tag": "UPDATED",
+     "text": "Wall Street rose on Monday to end a rough month. The Standard and Poor's 500 gained 0.65 percent to 7,344.73, the Dow added 48.79 points (0.10 percent) to 50,823.73, and the Nasdaq rose 1.45 percent to 24,479.21. All three still lost ground in November: the Nasdaq 3.8 percent, the Standard and Poor's 500 3.1 percent and the Dow 1.8 percent. Yahoo Finance called it the worst November for the Standard and Poor's 500 and the Nasdaq since 2008. Data storage companies and Anthropic led the gains.",
+     "src": [
+      [
+       "Yahoo Finance",
+       "https://finance.yahoo.com/markets/live/stock-market-today-monday-november-30-dow-sp-500-nasdaq-tech-crypto-141605527.html"
+      ],
+      [
+       "Associated Press via TV News Check",
+       "https://tvnewscheck.com/business/article/dow-adds-49-nasdaq-rallies-350-sp-500-gains-47"
+      ]
+     ]
     }
    ]
   },
@@ -4348,7 +4477,7 @@
    "id": "anthropic-listing",
    "title": "Anthropic stock market debut expected",
    "cat": "money",
-   "status": "quiet",
+   "status": "watching",
    "place": "New York",
    "lat": 40.757,
    "lon": -73.986,
@@ -4474,6 +4603,26 @@
      "tag": "NO CHANGE",
      "text": "Third scan with nothing new. Marked as gone quiet.",
      "src": []
+    },
+    {
+     "ed": "2026-12-01",
+     "when": "Mon 30 Nov",
+     "tag": "UPDATED",
+     "text": "Anthropic's shares jumped 16 percent on Monday to close at 106.45 dollars, the highest close since the company listed and a second day of double-digit gains. Last week the stock had closed below its listing price of 83 dollars. Outlets give different reasons: a new analyst rating with a 120 dollar target, the stock joining a major MSCI index, and an essay by chief executive Dario Amodei saying the company will delay training its newest model until January. The company has not said what moved the price.",
+     "src": [
+      [
+       "Forbes Middle East",
+       "https://forbesmiddleeast.com/innovation/technology/anthropic-soars-16hitting-$100-for-first-time-since-ipo-1"
+      ],
+      [
+       "CNBC",
+       "https://www.cnbc.com/2026/11/30/jim-cramer-anthropic-stock-rebound-ai-market.html"
+      ],
+      [
+       "Yahoo Finance",
+       "https://finance.yahoo.com/markets/stocks/article/anthropics-stunning-stock-rebound-is-continuing-105302372.html"
+      ]
+     ]
     }
    ]
   },
@@ -5096,7 +5245,7 @@
    "id": "poland-missiles",
    "title": "Russian missile and drones come down in Poland",
    "cat": "war",
-   "status": "developing",
+   "status": "quiet",
    "place": "Eastern Poland",
    "lat": 51.4,
    "lon": 22.9,
@@ -5232,6 +5381,11 @@
      "tag": "NO CHANGE",
      "text": "No new incident on Polish territory found today. The last was a Russian drone that briefly crossed into Poland on 24 November.",
      "src": []
+    },
+    {
+     "ed": "2026-12-01",
+     "tag": "NO CHANGE",
+     "text": "No new incident on Polish territory found in today's search. Marked as gone quiet after several scans with no news."
     }
    ]
   },
@@ -5491,7 +5645,7 @@
    "first": "2026-11-21",
    "next": {
     "what": "NTSB preliminary report on the Learjet 60 crash (usually about 30 days after; date not announced)",
-    "utc": "2026-12-01T17:00:00Z"
+    "utc": "2026-12-04T17:00:00Z"
    },
    "updates": [
     {
@@ -5664,6 +5818,11 @@
      "tag": "NO CHANGE",
      "text": "No National Transportation Safety Board (NTSB) preliminary report yet. It usually comes about 30 days after a crash; no date has been announced.",
      "src": []
+    },
+    {
+     "ed": "2026-12-01",
+     "tag": "NO CHANGE",
+     "text": "No preliminary report yet. The National Transportation Safety Board (NTSB) has not published a date; its usual 30 days points to about now."
     }
    ],
    "story": "Story-Learjet-Greenacres-Crash.html"
@@ -5814,7 +5973,7 @@
    "id": "riemann-claim",
    "title": "Anthropic mathematician claims a proof of the Riemann Hypothesis",
    "cat": "tech",
-   "status": "developing",
+   "status": "quiet",
    "place": "San Francisco",
    "lat": 37.77,
    "lon": -122.42,
@@ -5947,6 +6106,11 @@
      "tag": "NO CHANGE",
      "text": "No new development. The computer-checked proof stands; mathematicians' verdict on the ideas is still to come.",
      "src": []
+    },
+    {
+     "ed": "2026-12-01",
+     "tag": "NO CHANGE",
+     "text": "No new development found in today's search. Marked as gone quiet after several scans with no news."
     }
    ]
   },
@@ -6336,7 +6500,7 @@
    "id": "libya-warship-sunk",
    "title": "Ukraine sinks a Russian warship in Libya",
    "cat": "war",
-   "status": "developing",
+   "status": "quiet",
    "place": "Benghazi, Libya",
    "lat": 32.12,
    "lon": 20.07,
@@ -6440,6 +6604,11 @@
      "tag": "NO CHANGE",
      "text": "No new development. Russia has still not confirmed the loss of the warship at Benghazi.",
      "src": []
+    },
+    {
+     "ed": "2026-12-01",
+     "tag": "NO CHANGE",
+     "text": "Today's search found no new report and no Russian confirmation. Third scan with nothing new. Marked as gone quiet."
     }
    ]
   },
@@ -6917,6 +7086,11 @@
      "tag": "NO CHANGE",
      "text": "No change.",
      "src": []
+    },
+    {
+     "ed": "2026-12-01",
+     "tag": "NO CHANGE",
+     "text": "No change."
     }
    ]
   },
@@ -6973,7 +7147,7 @@
    "id": "us-spy-treasury-hacks",
    "title": "Hackers hit a CIA intelligence system; Treasury crime unit goes offline",
    "cat": "tech",
-   "status": "developing",
+   "status": "quiet",
    "place": "Washington, DC area",
    "lat": 38.95,
    "lon": -77.15,
@@ -7063,6 +7237,11 @@
      "tag": "NO CHANGE",
      "text": "No restoration update found. The Financial Crimes Enforcement Network still has some systems offline, with certain filing deadlines extended to 30 December.",
      "src": []
+    },
+    {
+     "ed": "2026-12-01",
+     "tag": "NO CHANGE",
+     "text": "No restoration update found in today's search. Third scan with nothing new. Marked as gone quiet."
     }
    ]
   },
@@ -7127,6 +7306,11 @@
      "tag": "NO CHANGE",
      "text": "No change.",
      "src": []
+    },
+    {
+     "ed": "2026-12-01",
+     "tag": "NO CHANGE",
+     "text": "No change."
     }
    ]
   },
@@ -7186,6 +7370,11 @@
      "tag": "NO CHANGE",
      "text": "No change.",
      "src": []
+    },
+    {
+     "ed": "2026-12-01",
+     "tag": "NO CHANGE",
+     "text": "No change."
     }
    ]
   },
@@ -7290,13 +7479,33 @@
        "https://starlust.org/profile/starship-flight-16/"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-01",
+     "when": "checked Tue 1 Dec",
+     "tag": "UPDATED",
+     "text": "Starship check: Wikipedia's launch table now lists Flight 16 for no earlier than 10 December from Launch Complex 39A in Florida. SpaceX has not announced a date and the Federal Aviation Administration has not cleared the flight, so treat 10 December as provisional. Ship 43 and Booster 23 are still the expected vehicles, and it is not known whether a tower catch will be tried. No change on the one-million-satellite licence.",
+     "src": [
+      [
+       "Wikipedia: Starship flight 16",
+       "https://en.wikipedia.org/wiki/Starship_flight_16"
+      ],
+      [
+       "Starlust",
+       "https://starlust.org/profile/starship-flight-16/"
+      ]
+     ]
     }
-   ]
+   ],
+   "next": {
+    "what": "Starship Flight 16, no earlier than this date from Florida (listed on Wikipedia; not announced by SpaceX, not yet cleared)",
+    "utc": "2026-12-10T00:00:00Z"
+   }
   },
   {
    "id": "ukraine-laser-drone",
    "cat": "war",
-   "status": "developing",
+   "status": "quiet",
    "title": "Ukraine downs a Russian jet drone with a laser, a world first",
    "place": "Ukraine",
    "lat": 49.0,
@@ -7343,13 +7552,18 @@
      "tag": "NO CHANGE",
      "text": "No new development found today.",
      "src": []
+    },
+    {
+     "ed": "2026-12-01",
+     "tag": "NO CHANGE",
+     "text": "No new report found in today's search. Third scan with nothing new. Marked as gone quiet."
     }
    ]
   },
   {
    "id": "germany-iran-cell",
    "cat": "world",
-   "status": "developing",
+   "status": "quiet",
    "title": "Germany arrests two over an Iran-linked synagogue plot",
    "place": "Cologne and Heidelberg, Germany",
    "lat": 50.94,
@@ -7384,6 +7598,11 @@
      "tag": "NO CHANGE",
      "text": "No new report on this case found in today's search.",
      "src": []
+    },
+    {
+     "ed": "2026-12-01",
+     "tag": "NO CHANGE",
+     "text": "No new report on this case found in today's search. Marked as gone quiet after several scans with no news."
     }
    ]
   },
@@ -7435,6 +7654,11 @@
      "tag": "NO CHANGE",
      "text": "No change. Services remain restored.",
      "src": []
+    },
+    {
+     "ed": "2026-12-01",
+     "tag": "NO CHANGE",
+     "text": "No change."
     }
    ]
   },
@@ -7470,6 +7694,11 @@
      "tag": "NO CHANGE",
      "text": "No damage or casualties reported from the magnitude 6.7 Kamchatka earthquake.",
      "src": []
+    },
+    {
+     "ed": "2026-12-01",
+     "tag": "NO CHANGE",
+     "text": "No damage or casualties reported."
     }
    ]
   },
@@ -7505,6 +7734,11 @@
      "tag": "NO CHANGE",
      "text": "No new development. The cause of the Mi-17 crash is still not established.",
      "src": []
+    },
+    {
+     "ed": "2026-12-01",
+     "tag": "NO CHANGE",
+     "text": "No new development found. The cause is still not established."
     }
    ]
   },
@@ -7553,6 +7787,11 @@
        "https://en.abna24.com/news/1896182/Local-Sources-Death-Toll-from-Kunar-Explosion-in-Afghanistan"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-01",
+     "tag": "NO CHANGE",
+     "text": "No new toll found in today's search. The official count is still 10 dead and 110 hurt; the claim of 32 children dead is still from one outlet only."
     }
    ]
   },
@@ -7585,6 +7824,11 @@
        "https://www.yahoo.com/news/weather-news/articles/powerful-alaska-earthquake-prompts-brief-095213901.html"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-01",
+     "tag": "NO CHANGE",
+     "text": "No damage or injuries reported. No new report found in today's search."
     }
    ]
   },
@@ -7615,6 +7859,22 @@
       [
        "Catalan News",
        "https://www.catalannews.com/politics/item/spanish-election-results-november-29-2026"
+      ]
+     ]
+    },
+    {
+     "ed": "2026-12-01",
+     "when": "Mon 30 Nov",
+     "tag": "UPDATED",
+     "text": "Alberto Nunez Feijoo has begun talks with the far-right Vox party on forming a government. Reports say he would prefer to govern alone, has not ruled out a coalition, and that Vox might back him without joining the cabinet. The new parliament is due to be set up on 23 December and the talks are expected to run into January. Pedro Sanchez stays on as caretaker prime minister. Outlets still differ on the People's Party seat count, 132 or 134.",
+     "src": [
+      [
+       "Anadolu Agency",
+       "https://www.aa.com.tr/en/europe/profile-alberto-nunez-feijoo-the-conservative-poised-to-become-spain-s-next-leader/4142408"
+      ],
+      [
+       "Ynet News",
+       "https://www.ynetnews.com/article/bjvdd7s1mx"
       ]
      ]
     }
@@ -7649,6 +7909,18 @@
        "https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-01",
+     "when": "Tue 1 Dec",
+     "tag": "UPDATED",
+     "text": "A fifth day offline. Britain's Department for Work and Pensions still has no date for bringing back the portals for Universal Credit, the state pension and disability benefits. Payments continue. Some internal systems are reported restored. Social landlords told Inside Housing they cannot check housing costs because the landlord portal is down too. Unproven: aggregator sites report that a ransomware group called Rhysida has claimed the attack and says it published about 600 gigabytes of stolen data. No major outlet or official statement confirming that was found in this scan, and the government has said there is no evidence personal data was taken.",
+     "src": [
+      [
+       "Inside Housing",
+       "https://www.insidehousing.co.uk/news/social-landlords-tell-of-service-impact-following-dwp-cyberattack-99937"
+      ]
+     ]
     }
    ]
   },
@@ -7681,6 +7953,11 @@
        "https://spaceflightnow.com/launch-schedule/"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-01",
+     "tag": "NO CHANGE",
+     "text": "No change. The next listed SpaceX launch is still the Falcon 9 with the MDA CHORUS radar satellite on 4 December."
     }
    ],
    "next": {
@@ -7713,8 +7990,32 @@
        "https://www.upi.com/Top_News/World-News/2026/11/28/netanyahu-eisenkot-power-sharing/8751795916926/"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-01",
+     "when": "Mon 30 Nov",
+     "tag": "UPDATED",
+     "text": "After the unity talks with Benjamin Netanyahu collapsed, Gadi Eisenkot said he will form a government within eight days and accused Netanyahu's Likud party of stalling. His mandate from President Isaac Herzog runs out on 6 December; he could ask for 14 more days but has said he will not. He has preliminary deals with the Yisrael Beytenu and Democrats parties. Naftali Bennett's party has not yet signed. No majority of 61 seats is confirmed.",
+     "src": [
+      [
+       "Times of Israel",
+       "https://www.timesofisrael.com/eisenkot-vows-to-form-government-within-8-days-accuses-likud-of-stalling-unity-talks/"
+      ],
+      [
+       "Ynet News",
+       "https://www.ynetnews.com/article/bj6jsrtkqx"
+      ],
+      [
+       "Jerusalem Post",
+       "https://www.jpost.com/israel-news/politics-and-diplomacy/article-916374"
+      ]
+     ]
     }
-   ]
+   ],
+   "next": {
+    "what": "Gadi Eisenkot's 28-day mandate to form an Israeli government runs out (end of the day in Israel)",
+    "utc": "2026-12-06T22:00:00Z"
+   }
   },
   {
    "id": "indonesia-mine-flood",
@@ -7741,6 +8042,11 @@
        "https://abcnews.com/International/wireStory/29-miners-believed-trapped-flooding-unauthorized-gold-mine-138433064"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-01",
+     "tag": "NO CHANGE",
+     "text": "No change."
     }
    ]
   },
@@ -7767,6 +8073,211 @@
       [
        "Wikipedia",
        "https://en.wikipedia.org/wiki/Flamingo_Revolution"
+      ]
+     ]
+    },
+    {
+     "ed": "2026-12-01",
+     "tag": "NO CHANGE",
+     "text": "No new report found in today's search."
+    }
+   ]
+  },
+  {
+   "id": "kim-beijing-state-visit",
+   "title": "Kim Jong Un in Beijing on North Korea's first state visit to China in 44 years",
+   "cat": "world",
+   "status": "developing",
+   "place": "Beijing, China",
+   "lat": 39.9,
+   "lon": 116.4,
+   "first": "2026-12-01",
+   "next": {
+    "what": "Kim Jong Un expected to head home from China, according to South Korea's spy agency (day only; a guide time)",
+    "utc": "2026-12-03T04:00:00Z"
+   },
+   "updates": [
+    {
+     "ed": "2026-12-01",
+     "when": "Tue 1 Dec, afternoon in Beijing (early morning Eastern)",
+     "tag": "NEW",
+     "text": "North Korea's leader Kim Jong Un arrived in Beijing on Tuesday afternoon for a state visit, the highest level of diplomatic welcome. The last North Korean leader to make one was his grandfather Kim Il Sung in 1982. Chinese state news agency Xinhua said he left Pyongyang on Monday night; one outlet says he came by armoured train. President Xi Jinping held a welcome ceremony at the Great Hall of the People and the two talked for about two hours, China's state broadcaster said. Nothing about what was agreed has been published. The visit comes two weeks after Xi hosted Donald Trump and Vladimir Putin for a three-way summit that Kim did not attend. China calls it a two-day visit; South Korea's spy agency expects Kim to go home on Thursday.",
+     "src": [
+      [
+       "NBC News",
+       "https://www.nbcnews.com/world/asia/kim-jong-un-north-korea-state-visit-china-xi-jinping-trump-rcna611927"
+      ],
+      [
+       "ABC News (Australia)",
+       "https://www.abc.net.au/news/2026-12-01/kim-jong-un-visits-china-for-first-state-visit/107449288"
+      ],
+      [
+       "UPI",
+       "https://www.upi.com/Top_News/World-News/2026/12/01/Kim-Jong-Un-Xi-Jinping-North-Korea-China-state-visit/5191796110679/"
+      ],
+      [
+       "Al Jazeera",
+       "https://www.aljazeera.com/news/2026/12/1/north-korean-leader-kim-travels-to-china-for-first-state-visit"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "estonia-russia-border",
+   "title": "Estonia shuts all its road crossings with Russia",
+   "cat": "war",
+   "status": "developing",
+   "place": "Narva, Estonia",
+   "lat": 59.38,
+   "lon": 28.19,
+   "first": "2026-12-01",
+   "updates": [
+    {
+     "ed": "2026-12-01",
+     "when": "Mon 30 Nov to Tue 1 Dec",
+     "tag": "NEW",
+     "text": "Estonia closed all five of its road border crossings with Russia. Its internal security service says Russian intelligence was behind an arson attack in August on a Tallinn company that makes military vehicles for Ukraine, and an attempted attack on a drone maker. Soldiers and border guards are placing concrete blocks and razor wire. Reports differ on how long it lasts: one says at least six months, another calls it indefinite, and the foreign minister said until the threat is gone. Prime Minister Kristen Michal said rail traffic could be closed next. Russia rejects the accusations and called the closure a new Iron Curtain.",
+     "src": [
+      [
+       "Al Jazeera",
+       "https://www.aljazeera.com/news/2026/11/30/estonia-prepares-to-close-russian-border-crossings-deepening-rift"
+      ],
+      [
+       "Associated Press via Houston Chronicle",
+       "https://www.houstonchronicle.com/news/world/article/estonia-closes-its-border-with-russia-after-22557959.php"
+      ],
+      [
+       "Reuters via Yahoo",
+       "https://sg.news.yahoo.com/estonia-seals-russia-border-concrete-105309101.html"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chiapas-quake",
+   "title": "Magnitude 6.8 earthquake in Chiapas, southern Mexico",
+   "cat": "acc",
+   "status": "developing",
+   "place": "Chiapas, Mexico",
+   "lat": 16.475,
+   "lon": -93.598,
+   "first": "2026-12-01",
+   "updates": [
+    {
+     "ed": "2026-12-01",
+     "when": "Mon 30 Nov, 8:36 am Eastern (7:36 am in Chiapas)",
+     "tag": "NEW",
+     "text": "A magnitude 6.8 earthquake struck Chiapas in southern Mexico, about 4 kilometres from the town of Nueva Palestina, the United States Geological Survey says. It was deep, about 139 kilometres down, which spreads the shaking widely but weakens it at the surface. Seven people were reported injured and there were no deaths. President Claudia Sheinbaum said there was no major damage. Churches and the cathedral in the state capital had minor damage, and schools in at least 11 towns reported cracks or fallen ceiling panels. The shaking set off Mexico City's earthquake alarm, hundreds of kilometres away. Mexico's own seismologists place the centre near the town of Arriaga.",
+     "src": [
+      [
+       "United States Geological Survey feed",
+       "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson"
+      ],
+      [
+       "Associated Press via WRAL",
+       "https://www.wral.com/news/ap/c1526-powerful-6-8-magnitude-earthquake-rocks-southern-mexico-with-no-immediate-damage-reported/"
+      ],
+      [
+       "The Nation (Thailand)",
+       "https://www.nationthailand.com/news/world/40074122"
+      ],
+      [
+       "Fox Weather",
+       "https://www.foxweather.com/earth-space/magnitude-6-8-earthquake-mexico-communities-rattled"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "canada-ai-cyberattack",
+   "title": "Canada finds a suspected AI-assisted break-in on government networks",
+   "cat": "tech",
+   "status": "developing",
+   "place": "Ottawa, Canada",
+   "lat": 45.42,
+   "lon": -75.7,
+   "first": "2026-12-01",
+   "updates": [
+    {
+     "ed": "2026-12-01",
+     "when": "announced Mon 30 Nov",
+     "tag": "NEW",
+     "text": "Canada's government said it has found unauthorised activity inside its networks over the past several weeks, and believes the intruders used artificial intelligence (AI) tools. It warned that some public websites and services may be taken offline for a short time while security fixes go in. The system that handles export controls, called NEXCOL, was breached and taken down; one report says it was back on Saturday. Officials have not named the attackers or said whether data was taken, and did not link it to recent attacks in Britain or Europe.",
+     "src": [
+      [
+       "NPR",
+       "https://www.npr.org/2026/12/01/g-s1-156298/canada-suspected-ai-assisted-cyberattack"
+      ],
+      [
+       "UPI",
+       "https://www.upi.com/Top_News/World-News/2026/12/01/canada-artificial-intelligence-cyber-attack/8371796104133/"
+      ],
+      [
+       "Euronews",
+       "https://www.euronews.com/2026/12/01/canadian-government-says-it-was-targeted-by-ai-enabled-cyberattack"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sarkozy-appeal",
+   "title": "France: appeals court upholds Sarkozy's conviction and five-year sentence",
+   "cat": "world",
+   "status": "developing",
+   "place": "Paris, France",
+   "lat": 48.86,
+   "lon": 2.35,
+   "first": "2026-12-01",
+   "updates": [
+    {
+     "ed": "2026-12-01",
+     "when": "Mon 30 Nov",
+     "tag": "NEW",
+     "text": "A Paris appeals court upheld former French president Nicolas Sarkozy's conviction for criminal conspiracy over a plan to get money from Libya for his 2007 election campaign, and kept his five-year prison sentence. Reuters reports the judges cleared him of three other charges, as the lower court had. The court said he played a decisive role and was the only one to benefit. It did not order his arrest. His lawyer says he will appeal to France's highest court. One outlet's account of the other charges differs from Reuters.",
+     "src": [
+      [
+       "France 24",
+       "https://www.france24.com/en/france/20261130-paris-court-nicolas-sarkozy-appeal-libyan-campaign-funding-case"
+      ],
+      [
+       "ABC News (Australia)",
+       "https://www.abc.net.au/news/2026-12-01/sarkozy-appeal-criminal-appeal-france/107444974"
+      ],
+      [
+       "Al Jazeera",
+       "https://www.aljazeera.com/news/2026/11/30/french-court-rejects-sarkozys-appeal-in-libya-financing-case"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "taiwan-nuclear-vote",
+   "title": "Taiwan votes to bring back nuclear power",
+   "cat": "world",
+   "status": "settled",
+   "place": "Taipei, Taiwan",
+   "lat": 25.03,
+   "lon": 121.56,
+   "first": "2026-12-01",
+   "updates": [
+    {
+     "ed": "2026-12-01",
+     "when": "vote Sat 28 Nov; final count reported by Tue 1 Dec",
+     "tag": "NEW",
+     "text": "Taiwan's voters backed nuclear power in a referendum held with local elections on Saturday. The final count reported is about 7.43 million yes votes to 4.56 million no, roughly 62 percent yes; it needed about 5 million to pass. The result ends the island's nuclear-free policy on paper but does not restart any reactor by itself. Anti-nuclear groups say safety questions about the ageing plants remain.",
+     "src": [
+      [
+       "Taipei Times",
+       "https://taipeitimes.com/News/taiwan/archives/2026/11/30/2003868630"
+      ],
+      [
+       "Taipei Times: World News Quick Take",
+       "https://www.taipeitimes.com/News/world/archives/2026/12/01/2003868695"
       ]
      ]
     }
@@ -7970,11 +8481,11 @@
    "links": [
     [
      "World Desk page",
-     "World-Desk-24Nov2026.html"
+     "archive/World-Desk-24Nov2026.html"
     ],
     [
      "Timeline 19 to 24 Nov (picture)",
-     "timelines/World-Events-Timeline-Update-24Nov2026.svg"
+     "archive/timelines/World-Events-Timeline-Update-24Nov2026.svg"
     ]
    ]
   },
@@ -8065,6 +8576,21 @@
     [
      "Timeline picture",
      "timelines/World-Events-Timeline-Update-30Nov2026.svg"
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "scan": "1 Dec, 6:50 am Eastern",
+   "headline": "Kim Jong Un arrives in Beijing on North Korea's first state visit to China in 44 years; Russia strikes Kyiv, killing at least four; Estonia shuts its road border with Russia; a magnitude 6.8 quake shakes southern Mexico",
+   "links": [
+    [
+     "World Desk",
+     "World-Desk-01Dec2026.html"
+    ],
+    [
+     "Timeline picture",
+     "timelines/World-Events-Timeline-Update-01Dec2026.svg"
     ]
    ]
   }
