@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Desk 2 Dec</title>
+<style>
+  :root {
+    --ink: #13202f; --ink2: #3c4a5a; --muted: #6b7887; --line: #dbe2ea; --bg: #f6f8fb; --card: #ffffff;
+    --blue: #1f6fb5; --red: #b3261e; --grey: #6b6b6b; --purple: #6a3fb5; --amber: #c77700; --teal: #00796b;
+    --green: #2e7d32; --navy: #0d2b4e; --sky: #e8f1fb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", Arial, Helvetica, sans-serif; line-height: 1.45; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+  .mast { background: var(--navy); color: #fff; padding: 18px 0 14px; }
+  .mast .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .brand { font-size: 28px; font-weight: 800; letter-spacing: .5px; }
+  .brand small { font-size: 13px; font-weight: 500; opacity: .75; margin-left: 10px; letter-spacing: 0; }
+  .clock { font-size: 13px; opacity: .9; font-variant-numeric: tabular-nums; }
+  .ticker { background: #0a2240; color: #cfe0f5; font-size: 13px; overflow: hidden; white-space: nowrap; border-top: 1px solid #1d3b60; }
+  .ticker span { display: inline-block; padding: 7px 0; animation: tick 80s linear infinite; }
+  .ticker b { color: #fff; margin: 0 6px 0 28px; }
+  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .hero { background: linear-gradient(180deg, #050b1a 0%, #0d2b4e 60%, #163d6b 100%); color: #fff; padding: 26px 0 30px; }
+  .kicker { display: inline-block; background: #ff5252; color: #fff; font-weight: 800; font-size: 12px; letter-spacing: 1px; padding: 3px 9px; border-radius: 4px; }
+  .hero h1 { font-size: 34px; margin: 10px 0 6px; line-height: 1.15; }
+  .hero p.dek { font-size: 16px; opacity: .92; margin: 0 0 18px; max-width: 860px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 26px; } }
+  .panel { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 14px; }
+  .panel h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #9cc3ec; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+  @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat { background: rgba(255,255,255,.08); border-radius: 10px; padding: 10px; }
+  .stat .n { font-size: 22px; font-weight: 800; }
+  .stat .l { font-size: 11.5px; opacity: .85; }
+  .btn { cursor: pointer; border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fff; border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 600; }
+  .btn.on { background: #fff; color: var(--navy); }
+  .cap { font-size: 13px; min-height: 40px; margin-top: 8px; background: rgba(255,255,255,.08); border-radius: 8px; padding: 8px 10px; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+
+  .scalebar { margin-top: 10px; }
+  .sbrow { display: grid; grid-template-columns: 170px 1fr 86px; align-items: center; gap: 8px; font-size: 12.5px; margin-bottom: 7px; }
+  .sbrow .trk { height: 16px; background: rgba(255,255,255,.08); border-radius: 5px; overflow: hidden; }
+  .sbrow .fil { height: 100%; width: 0; border-radius: 5px; transition: width 1.3s cubic-bezier(.2,.8,.2,1); }
+  .sbrow .v { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+
+  section { padding: 26px 0 6px; }
+  h2 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+
+  .tl { position: relative; height: 120px; margin: 10px 8px 0; }
+  .tl .rail { position: absolute; left: 0; right: 0; top: 54px; height: 8px; background: #e3e9f0; border-radius: 4px; }
+  .tl .dot { position: absolute; top: 49px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #aab6c3; cursor: pointer; }
+  .tl .dot.now { background: var(--green); } .tl .dot.step { background: var(--blue); } .tl .dot.open { background: var(--purple); }
+  .tl .dot.next { background: #ffb300; animation: pulse 1.6s infinite; }
+  .tl .dot.sel { transform: scale(1.3); }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,179,0,.6); } 100% { box-shadow: 0 0 0 12px rgba(255,179,0,0); } }
+  .tl .lab { position: absolute; font-size: 11px; color: var(--ink2); transform: translateX(-50%); white-space: nowrap; }
+  .tl .lab.up { top: 18px; } .tl .lab.down { top: 76px; }
+  .tip { margin-top: 12px; background: var(--sky); border-left: 4px solid var(--blue); padding: 10px 12px; border-radius: 6px; font-size: 14px; min-height: 44px; }
+  @media (max-width: 640px) { .tl .lab { font-size: 9.5px; } }
+
+  .count { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 1px; color: var(--navy); }
+  .agenda { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .ag { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+  .ag.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .rumour { border: 2px dashed #c62828; background: #fff6f5; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .5px; padding: 2px 8px; border-radius: 999px; color: #fff; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+  .chip { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; color: var(--ink2); }
+  .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .story { background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--blue); border-radius: 10px; padding: 14px; cursor: pointer; transition: transform .2s, box-shadow .2s; opacity: 0; transform: translateY(12px); }
+  .story.in { opacity: 1; transform: none; }
+  .story:hover { box-shadow: 0 6px 18px rgba(16,40,70,.12); transform: translateY(-2px); }
+  .story h4 { margin: 6px 0 4px; font-size: 16px; }
+  .story p { margin: 0; font-size: 13.5px; color: var(--ink2); }
+  .story .more { max-height: 0; overflow: hidden; transition: max-height .4s; font-size: 13px; color: var(--ink2); }
+  .story.open .more { max-height: 360px; }
+  .story .more ul { margin: 8px 0 4px; padding-left: 18px; }
+  .story .meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .story .cat { font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+  .story .hint { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+
+  .strip { position: relative; height: 210px; }
+  .strip .day { position: absolute; top: 0; bottom: 22px; border-left: 1px solid var(--line); font-size: 11.5px; color: var(--muted); padding-left: 4px; }
+  .strip .ev { position: absolute; height: 12px; border-radius: 6px; cursor: pointer; }
+  .strip .ev.approx { opacity: .45; }
+  .strip .ev:hover { outline: 2px solid var(--ink); }
+  .striptip { font-size: 13px; color: var(--ink2); min-height: 20px; }
+
+  footer { margin: 34px 0 0; padding: 18px 0 30px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  footer ul { padding-left: 18px; margin: 6px 0; columns: 2; }
+  @media (max-width: 700px) { footer ul { columns: 1; } }
+
+  /* Buffett hero visual */
+  .lifedot { cursor: pointer; }
+  .gap { position: relative; height: 62px; margin: 14px 6px 0; }
+  .gap .rail { position: absolute; left: 0; right: 0; top: 26px; height: 8px; background: rgba(255,255,255,.1); border-radius: 4px; }
+  .gap .fill { position: absolute; left: 0; top: 26px; height: 8px; width: 0; background: linear-gradient(90deg,#8fd3c2,#ffd36b); border-radius: 4px; transition: width 1.6s cubic-bezier(.2,.8,.2,1); }
+  .gap .pt { position: absolute; top: 20px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; border: 3px solid #fff; cursor: pointer; }
+  .gap .yl { position: absolute; top: 0; font-size: 11.5px; font-weight: 700; transform: translateX(-50%); white-space: nowrap; color: #cfe0f5; }
+  .gap .yl.b { top: 46px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="mast">
+  <div class="wrap">
+    <div class="brand">World Desk <small>Howard's personal news, checked against the sources &middot; <a href="World-Pulse.html" style="color:#ffd36b">World Pulse home</a></small></div>
+    <div class="clock" id="clock">loading clock</div>
+  </div>
+</div>
+<div class="ticker"><span id="ticker"></span></div>
+
+<!-- HERO: WARREN BUFFETT -->
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker">HEADLINE &middot; MONEY</span>
+    <h1>Warren Buffett, the most famous investor of his age, dies at 96</h1>
+    <p class="dek">Berkshire Hathaway, the company he ran for six decades, announced on Tuesday that Warren Buffett had died peacefully that day. No cause was given. His son Howard Buffett, who chairs the board, said the family had lost a father, grandfather and great-grandfather. Greg Abel, who took over from him as chief executive, said history will remember him as the greatest investor of all time. Buffett stepped down as chairman in September, 74 days before he died. The company and the family say they will honour his life at the next Berkshire annual meeting.</p>
+
+    <div class="hero-grid">
+      <div class="panel">
+        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">Replay 96 years
+          <span><button class="btn on" id="rPlay">&#9654; Play</button> <button class="btn" id="rPrev">Back</button> <button class="btn" id="rNext">Next</button></span></h3>
+        <svg viewBox="0 0 400 300" id="lifemap" aria-label="A rising line from 1930 to 2026 with dots for the main moments of Warren Buffett's life" style="width:100%;max-width:440px;display:block;margin:2px auto 0">
+          <rect x="0" y="0" width="400" height="300" fill="#0b1f38"/>
+          <g stroke="#1d3b60" stroke-width="1">
+            <line x1="30" y1="250" x2="386" y2="250"/><line x1="30" y1="190" x2="386" y2="190"/><line x1="30" y1="130" x2="386" y2="130"/><line x1="30" y1="70" x2="386" y2="70"/>
+          </g>
+          <g fill="#7fb0dd" font-size="9" text-anchor="middle">
+            <text x="30" y="266">1930</text><text x="141" y="266">1960</text><text x="252" y="266">1990</text><text x="386" y="266">2026</text>
+          </g>
+          <path id="curveBg" d="M30 248 C150 246 230 236 280 200 C330 164 360 110 386 52" fill="none" stroke="#ffd36b" stroke-width="2" stroke-dasharray="5 5" opacity=".3"/>
+          <path id="curve" d="M30 248 C150 246 230 236 280 200 C330 164 360 110 386 52" fill="none" stroke="#ffd36b" stroke-width="3.2" stroke-linecap="round"/>
+          <g id="lifedots"></g>
+          <circle id="ring" cx="30" cy="248" r="10" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/>
+          <circle id="me" cx="30" cy="248" r="6" fill="#fff" stroke="#0d2b4e" stroke-width="2"/>
+          <rect x="8" y="8" width="150" height="40" rx="6" fill="#050b1a" opacity=".85"/>
+          <text id="rClock" x="16" y="26" fill="#fff" font-size="15" font-weight="800">1930</text>
+          <text id="rClock2" x="16" y="41" fill="#9cc3ec" font-size="9.5">press Play</text>
+          <rect id="badge" x="236" y="8" width="156" height="24" rx="12" fill="#3c4a5a"/>
+          <text id="badgeT" x="314" y="24" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">BORN IN OMAHA</text>
+          <text x="8" y="282" fill="#9cc3ec" font-size="8">The rising line is a drawing of a long climb, not real share prices.</text>
+          <text x="8" y="293" fill="#9cc3ec" font-size="8">Dots sit on their real years. Click a dot or press Play.</text>
+        </svg>
+        <div class="cap" id="rCap">Press Play to walk through his life, from Omaha in 1930 to Tuesday's announcement.</div>
+      </div>
+
+      <div class="panel">
+        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">Where it is
+          <span><button class="btn on" id="gOma">Omaha</button> <button class="btn" id="gNyc">New York</button></span></h3>
+        <canvas id="globe" style="width:100%;max-width:340px;aspect-ratio:1/1;display:block;margin:0 auto;cursor:grab" aria-label="Realistic globe showing Omaha, Nebraska and New York"></canvas>
+        <div class="legend" style="display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:#cfe0f5;margin-top:6px;justify-content:center">
+          <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffd36b;margin-right:5px;vertical-align:-1px"></i>Omaha: home and head office</span>
+          <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8fd3c2;margin-right:5px;vertical-align:-1px"></i>New York: where the shares trade</span>
+        </div>
+        <div class="cap" id="gcap">Real coastlines and today's real day and night line. Drag to spin, or press a button.</div>
+        <div class="gap" id="gap">
+          <div class="rail"></div><div class="fill" id="gapFill"></div>
+        </div>
+        <div class="cap" id="gapcap" style="min-height:34px">His age, from 0 to 96. Click a dot.</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">96</div><div class="l">his age; born in Omaha, Nebraska, on 30 August 1930</div></div>
+      <div class="stat"><div class="n">6 decades</div><div class="l">at the top of Berkshire Hathaway, which he took control of in 1965</div></div>
+      <div class="stat"><div class="n">74 days</div><div class="l">between stepping down as chairman in September and his death, Yahoo Finance reports</div></div>
+      <div class="stat"><div class="n">about 1%</div><div class="l">fall in Berkshire shares in after-hours trading, one report says; the handover was already done</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <h2>What is known, and what comes next</h2>
+    <p class="sub">Six steps. Green is done, blue is expected, purple is not known yet. Click any dot.</p>
+    <div class="card">
+      <div class="tl" id="tl"><div class="rail"></div></div>
+      <div class="tip" id="tltip">Click a dot to see what it means.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="two">
+      <div class="card">
+        <h2 style="font-size:18px">What is next</h2>
+        <p class="sub">Click one. Countdowns run from your clock; once a moment passes, this page cannot know what happened: check World Pulse.</p>
+        <div class="agenda" id="agenda"></div>
+        <div class="count" id="cd" style="margin-top:10px">--</div>
+        <div style="font-size:13px;color:var(--ink2)" id="cdw"></div>
+        <div class="tip" id="agtip"></div>
+      </div>
+      <div class="card rumour">
+        <span class="tag" style="background:#c62828">SOURCES ONLY, NOT CONFIRMED</span>
+        <h2 style="font-size:17px;margin-top:8px">A Russian cargo ship was attacked and sunk off Egypt</h2>
+        <p style="margin:4px 0 8px;font-size:14px;color:var(--ink2)">Reuters, quoting unnamed sources, says the Baltic Leader was probably hit by small boats and drones. All 15 crew were rescued. The sinking has not been independently confirmed, nobody has claimed it, and Russia, Ukraine and Egypt had not commented.</p>
+        <span class="tag" style="background:#c62828">IRAN'S OWN CLAIM</span>
+        <h2 style="font-size:17px;margin-top:8px">Four tankers caught fire on mines in the Strait of Hormuz in 24 hours</h2>
+        <p style="margin:4px 0 8px;font-size:14px;color:var(--ink2)">Iran's navy and Revolutionary Guard say so. A United States official told ABC News the claims are false. No maritime authority has confirmed any of them.</p>
+        <span class="tag" style="background:#c62828">AGGREGATOR SITES ONLY</span>
+        <h2 style="font-size:17px;margin-top:8px">A ransomware group is behind the UK benefits attack</h2>
+        <p style="margin:4px 0 8px;font-size:14px;color:var(--ink2)">The claim that a group called Rhysida did it did not appear in any major outlet or official statement in this scan. Officials say only that the attack was deliberate and that they believe it used artificial intelligence tools.</p>
+        <span class="tag" style="background:#c62828">LISTING ONLY</span>
+        <h2 style="font-size:17px;margin-top:8px">Starship Flight 16 on 10 December, from Florida</h2>
+        <p style="margin:4px 0 0;font-size:14px;color:var(--ink2)">SpaceX has announced no date and the Federal Aviation Administration has not cleared the flight. A fan-run wiki now says the site could be Florida or Texas. Neither is confirmed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The rest of the world today</h2>
+    <p class="sub">From this morning's scan (2 Dec, about 12:00 UTC, Coordinated Universal Time). Filter by topic, click a card for what changed.</p>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <h2>The week at a glance</h2>
+    <p class="sub">Each bar is one story, placed on the day it happened (Eastern). Faded bars: only the day is known. Hover a bar. <a href="timelines/World-Events-Timeline-Update-02Dec2026.svg">Open the full timeline picture</a>.</p>
+    <div class="card">
+      <div class="strip" id="strip"></div>
+      <div class="striptip" id="striptip">&nbsp;</div>
+    </div>
+  </section>
+
+  <footer>
+    <b>Key:</b> AI = artificial intelligence. AP = Associated Press. CBC = Canadian Broadcasting Corporation. DWP = Department for Work and Pensions (United Kingdom). IRGC = Islamic Revolutionary Guard Corps. NTSB = National Transportation Safety Board. USGS = United States Geological Survey. UK = United Kingdom. US = United States. km = kilometres. UTC = Coordinated Universal Time.<br>
+    <b>Sources:</b>
+    <ul>
+      <li><a href="https://www.businesswire.com/news/home/20261201817704/en/Berkshire-Hathaway-Announces-the-Passing-of-Warren-E.-Buffett-its-Chairman-Emeritus">Berkshire Hathaway (Business Wire): announcement of Warren Buffett's death</a></li>
+      <li><a href="https://abcnews.com/US/warren-buffett-legendary-investor-philanthropist-dies-age-96/story?id=138581758">ABC News: Warren Buffett dies at 96</a></li>
+      <li><a href="https://www.washingtonpost.com/obituaries/2026/12/01/warren-buffett-homespun-investor-who-built-vast-fortune-dies-96/">Washington Post: obituary</a></li>
+      <li><a href="https://www.cbc.ca/news/world/warren-buffet-dead-9.7444093">CBC News: legendary investor Warren Buffett dead at 96</a></li>
+      <li><a href="https://finance.yahoo.com/markets/stocks/articles/warren-buffett-passes-just-74-002244443.html">Yahoo Finance: 74 days after stepping down</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Warren_Buffett">Wikipedia: Warren Buffett (earlier life milestones)</a></li>
+      <li><a href="https://www.pbs.org/newshour/amp/politics/nvidias-jensen-huang-appears-for-questioning-on-capitol-hill">PBS NewsHour: Jensen Huang questioned on Capitol Hill</a></li>
+      <li><a href="https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-congress-senate-leadership-elections/">CBS News: Huang's House testimony draws criticism</a></li>
+      <li><a href="https://www.washingtonpost.com/politics/2026/12/01/china-space-weapon-test-pentagon-trump/d1187912-eddb-11f1-9a60-dca748881cec_story.html">Washington Post: Pentagon says China tested a space weapon</a></li>
+      <li><a href="https://www.france24.com/en/americas/20261202-pentagon-accuses-china-of-testing-a-space-based-weapon">France 24: Pentagon accuses China of testing a space-based weapon</a></li>
+      <li><a href="https://www.foxweather.com/live-news/rare-life-threatening-level-4-flood-threat-slams-southern-california-with-evacuations-underway">Fox Weather: rare top-level flood threat in Southern California</a></li>
+      <li><a href="https://www.yahoo.com/news/us/live/southern-california-storm-live-updates-los-angeles-braces-for-life-threatening-flash-floods-heavy-rains-and-winds-prompting-evacuation-warnings-150201295.html">Yahoo News: Southern California storm live updates</a></li>
+      <li><a href="https://www.upi.com/Top_News/World-News/2026/12/02/Kim-Jong-Un-Xi-Jinping-summit-China-North-Korea-Beijing/3151796201243">UPI: Xi and Kim agree to expand cooperation</a></li>
+      <li><a href="https://www.koreaherald.com/article/10957074">Korea Herald: Kim and Xi on jointly defending sovereignty</a></li>
+      <li><a href="https://www.nbcnews.com/world/ukraine/russia-fires-drones-ukraine-zelenskyy-warns-intense-attack-rcna612147">NBC News: Russia kills six in Ukraine; UK summons Russian diplomat</a></li>
+      <li><a href="https://meduza.io/en/feature/2026/12/01/russian-strikes-kill-5-injure-more-than-60-in-kyiv-and-damage-a-dnipro-bridge-in-cherkasy">Meduza: strikes kill five in Kyiv</a></li>
+      <li><a href="https://al-monitor.com/originals/2026/12/iran-says-tanker-catches-fire-after-hitting-sea-mine-strait-hormuz">Al-Monitor: Iran says tanker caught fire on a sea mine</a></li>
+      <li><a href="https://abcnews.com/International/live-updates/iran-live-updates-centcom-claims-strike-iranian-minelaying/?id=138525913">ABC News: Iran live updates</a></li>
+      <li><a href="https://www.opb.org/article/2026/12/01/sanctioned-russian-cargo-ship-said-to-have-sunk-off-the-coast-of-egypt-after-coming-under-attack/">Associated Press via OPB: Russian cargo ship said to have sunk off Egypt</a></li>
+      <li><a href="https://www.jta.org/2026/12/01/israel/eisenkot-and-bennett-reach-coalition-agreement-paving-way-for-minority-government">Jewish Telegraphic Agency: Eisenkot and Bennett reach a coalition agreement</a></li>
+      <li><a href="https://abcnews.com/Politics/senate-majority-leader-election-schumer-van-hollen-test/story?id=138536604">ABC News: Schumer elected Senate majority leader</a></li>
+      <li><a href="https://www.npr.org/2026/12/01/nx-s1-6060151/jeffrey-epstein-files-transparency-survivors">NPR: House passes the Epstein survivors bill</a></li>
+      <li><a href="https://www.cbc.ca/news/canada/livestory/cyberattack-canadian-federal-government-black-october-ai-assisted-9.7442930">CBC News: at least 125,000 files stolen from Global Affairs Canada</a></li>
+      <li><a href="https://www.yahoo.com/news/us/articles/no-date-dwp-back-online-152659617.html">The Independent via Yahoo News: no date for DWP to be back online</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/01/estonia-russia-border-ukraine-war-nato.html">CNBC: Estonia closes its road border with Russia</a></li>
+      <li><a href="https://news.futunn.com/en/post/1006160025/us-stocks-close-the-nasdaq-and-s-p-500-posted">Futu News: United States stocks close</a></li>
+      <li><a href="https://investor.anthropic.com/stock-quote/stock-quote/default.aspx">Anthropic investor site: stock quote</a></li>
+      <li><a href="https://finscans.com/news/2026/12/01/bitcoin-slips-below-61k-as-brent-crude-hits-9490-on-iran">FinScans: Bitcoin and Brent crude on Tuesday</a></li>
+      <li><a href="https://santamariatimes.com/news/local/military/vandenberg/spacex-set-to-launch-classified-national-security-mission-thursday-from-vandenberg/article_25e7ba65-fd62-41f3-bedd-892ebbba770f.html">Santa Maria Times: SpaceX classified launch from Vandenberg on Thursday</a></li>
+      <li><a href="https://starlust.org/profile/starship-flight-16/">Starlust: Starship Flight 16</a></li>
+      <li><a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson">United States Geological Survey: earthquake feed (nothing of magnitude 6 or more in the past day)</a></li>
+    </ul>
+    Facts checked 2 Dec 2026 about 12:00 UTC. The page works out times live from your clock, but it does not fetch news: once a countdown reaches zero it cannot know what happened.
+  </footer>
+</div>
+
+<script src="pulse/world-land.js"></script>
+<script src="pulse/globe.js"></script>
+<script>
+(function () {
+  var ET = 'America/New_York';
+  function fmt(ms, opts) { return new Date(ms).toLocaleString('en-US', Object.assign({ timeZone: ET }, opts)); }
+  function $(id) { return document.getElementById(id); }
+  var NS = 'http://www.w3.org/2000/svg';
+
+  // ---- hero left: replay of a life (1930 to 2026) ----
+  var COL = { early: '#3c4a5a', build: '#1f6fb5', big: '#2e7d32', give: '#6a3fb5', end: '#b3261e' };
+  var STEPS = [
+    { y: 1930, a: "age 0", b: ['early', 'BORN IN OMAHA'], c: "Warren Buffett is born in Omaha, Nebraska, on 30 August 1930, in the first year of the Great Depression. He lived in Omaha almost all his life." },
+    { y: 1941, a: "age 11", b: ['early', 'FIRST SHARES'], c: "He buys his first shares at the age of 11." },
+    { y: 1956, a: "age 25", b: ['build', 'OWN PARTNERSHIP'], c: "After studying under the investor Benjamin Graham, he starts his own investment partnership in Omaha with money from family and friends." },
+    { y: 1965, a: "age 34", b: ['build', 'TAKES BERKSHIRE'], c: "He takes control of Berkshire Hathaway, then a struggling textile maker in New England. He turns it into a holding company: a company whose business is owning other companies." },
+    { y: 1988, a: "age 58", b: ['big', 'BUYS COCA-COLA'], c: "Berkshire starts buying shares in Coca-Cola, one of his best known investments. His method: buy good businesses at fair prices and hold them for a very long time." },
+    { y: 2006, a: "age 75", b: ['give', 'GIVES IT AWAY'], c: "He pledges to give most of his fortune to charity, the largest such promise made up to then." },
+    { y: 2008, a: "age 78", b: ['big', 'THE CRISIS'], c: "In the financial crisis he puts billions into firms such as Goldman Sachs when few others would lend. People call him the Oracle of Omaha." },
+    { y: 2016, a: "age 85", b: ['big', 'BUYS APPLE'], c: "Berkshire begins buying Apple shares. It became the largest holding in its share portfolio." },
+    { y: 2023, a: "age 93", b: ['early', 'MUNGER DIES'], c: "Charlie Munger, his business partner for decades, dies at 99." },
+    { y: 2026, a: "age 95", b: ['build', 'HANDS OVER'], f: 0.985, c: "He hands the chief executive job to Greg Abel, then steps down as chairman in September 2026. His son Howard Buffett chairs the board." },
+    { y: 2026, a: "Tuesday 1 December, age 96", b: ['end', 'DIES AT 96'], f: 1, c: "Berkshire Hathaway announces that he died peacefully on Tuesday. No cause is given. The company and the family will honour his life at the next annual meeting." }
+  ];
+  var curve = $('curve'), LEN = 0;
+  try { LEN = curve.getTotalLength(); } catch (e) { LEN = 0; }
+  if (LEN) { curve.style.strokeDasharray = LEN; curve.style.transition = 'stroke-dashoffset 1.2s ease'; }
+  function frac(s) { return s.f != null ? s.f : (s.y - 1930) / 96; }
+  // point on the curve at a given x fraction (search along the path)
+  function ptAt(f) {
+    if (!LEN) return { x: 30 + 356 * f, y: 248 - 196 * f * f * f };
+    var want = 30 + 356 * f, lo = 0, hi = LEN, p = null;
+    for (var i = 0; i < 22; i++) { var mid = (lo + hi) / 2; p = curve.getPointAtLength(mid); if (p.x < want) lo = mid; else hi = mid; }
+    return { x: p.x, y: p.y, len: (lo + hi) / 2 };
+  }
+  var dotsG = $('lifedots'), rI = 0, rTimer = null;
+  STEPS.forEach(function (s, i) {
+    var p = ptAt(frac(s)), c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('r', 5); c.setAttribute('class', 'lifedot');
+    c.setAttribute('fill', COL[s.b[0]]); c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', '1.2');
+    c.addEventListener('click', function () { stopPlay(); rI = i; drawStep(); });
+    dotsG.appendChild(c); s.p = p;
+  });
+  function drawStep() {
+    var s = STEPS[rI];
+    $('rClock').textContent = s.y; $('rClock2').textContent = s.a;
+    $('badge').setAttribute('fill', COL[s.b[0]]); $('badgeT').textContent = s.b[1];
+    $('rCap').textContent = 'Step ' + (rI + 1) + ' of ' + STEPS.length + '. ' + s.c;
+    $('me').setAttribute('cx', s.p.x); $('me').setAttribute('cy', s.p.y);
+    $('ring').setAttribute('cx', s.p.x); $('ring').setAttribute('cy', s.p.y);
+    if (LEN && s.p.len != null) curve.style.strokeDashoffset = LEN - s.p.len;
+  }
+  function stopPlay() { if (rTimer) { clearInterval(rTimer); rTimer = null; } $('rPlay').innerHTML = '&#9654; Play'; }
+  $('rPlay').onclick = function () {
+    if (rTimer) { stopPlay(); return; }
+    if (rI >= STEPS.length - 1) rI = -1;
+    $('rPlay').innerHTML = '&#10074;&#10074; Pause';
+    rI++; drawStep();
+    rTimer = setInterval(function () { if (rI >= STEPS.length - 1) { stopPlay(); return; } rI++; drawStep(); }, 3800);
+  };
+  $('rNext').onclick = function () { stopPlay(); rI = Math.min(STEPS.length - 1, rI + 1); drawStep(); };
+  $('rPrev').onclick = function () { stopPlay(); rI = Math.max(0, rI - 1); drawStep(); };
+  drawStep();
+  $('rCap').textContent = "Press Play to walk through his life, from Omaha in 1930 to Tuesday's announcement. Earlier milestones are from his published biography.";
+
+  // ---- hero right: the globe ----
+  var gcap = $('gcap'), G = null;
+  var P = { Oma: { lat: 41.26, lon: -95.94, t: "Omaha, Nebraska. He was born here, lived in the same house for decades, and ran Berkshire Hathaway from a small head office here. The annual meeting, where he will be honoured, is held in Omaha." },
+            Nyc: { lat: 40.71, lon: -74.01, t: "New York, about 1,850 kilometres (1,150 miles) east of Omaha. Berkshire's shares trade on the New York Stock Exchange. Wednesday is the first full trading day since the news." } };
+  try {
+    G = WorldGlobe($('globe'), { lat: 38, lon: -92, spin: 0,
+      markers: [{ lat: P.Oma.lat, lon: P.Oma.lon, color: '#ffd36b', title: 'Omaha: home and head office', label: 'Omaha', key: 'Oma' },
+                { lat: P.Nyc.lat, lon: P.Nyc.lon, color: '#8fd3c2', title: 'New York: where the shares trade', key: 'Nyc' }],
+      onPick: function (m) { if (m && P[m.key]) show(m.key); } });
+  } catch (e) { gcap.textContent = "The globe could not load in this browser. Omaha is in the middle of the United States, about 1,850 kilometres west of New York."; }
+  function show(k) {
+    ['Oma', 'Nyc'].forEach(function (x) { $('g' + x).classList.toggle('on', x === k); });
+    gcap.textContent = P[k].t;
+    if (G && G.focus) { try { G.focus(P[k].lat, P[k].lon); } catch (e) {} }
+  }
+  ['Oma', 'Nyc'].forEach(function (k) { $('g' + k).onclick = function () { show(k); }; });
+
+  // ---- age line (0 to 96) ----
+  var GAP = [
+    { y: 0, col: '#8fd3c2', lab: 'born', lx: 4, d: "Age 0: born 30 August 1930 in Omaha, Nebraska." },
+    { y: 11, col: '#8fd3c2', lab: 'first shares', lx: 14, d: "Age 11: buys his first shares, in 1941." },
+    { y: 34, col: '#9cc3ec', lab: 'takes Berkshire', lx: 36, d: "Age 34: takes control of Berkshire Hathaway in 1965. He stayed at the top for six decades." },
+    { y: 75, col: '#b388ff', lab: 'charity pledge', lx: 74, d: "Age 75: pledges most of his fortune to charity, in 2006." },
+    { y: 96, col: '#ffd36b', lab: 'dies', lx: 97, d: "Age 96: dies on Tuesday 1 December 2026, 74 days after stepping down as chairman." }
+  ];
+  var gap = $('gap');
+  GAP.forEach(function (g) {
+    var x = g.y / 96 * 100;
+    var pt = document.createElement('div'); pt.className = 'pt'; pt.style.left = x + '%'; pt.style.background = g.col; gap.appendChild(pt);
+    var y1 = document.createElement('div'); y1.className = 'yl'; y1.style.left = Math.min(97, Math.max(3, x)) + '%'; y1.textContent = g.y; gap.appendChild(y1);
+    var y2 = document.createElement('div'); y2.className = 'yl b'; y2.style.left = g.lx + '%'; y2.textContent = g.lab; gap.appendChild(y2);
+    pt.onclick = function () { $('gapcap').textContent = g.d; };
+  });
+  setTimeout(function () { $('gapFill').style.width = '100%'; }, 80);
+
+  // ---- "What is known, and what comes next" ----
+  var TL = [
+    { k: 'now', name: 'Announcement', when: 'Done: Tuesday 1 December', d: "Berkshire Hathaway announced that Warren E. Buffett, its chairman emeritus (an honorary title for a former chairman), died peacefully on Tuesday at the age of 96. The reports checked do not give the hour." },
+    { k: 'open', name: 'Cause of death', when: 'Not given', d: "The company statement gave no cause, and no doctor, official or family member has named one in the reports checked. This page does not guess." },
+    { k: 'now', name: 'Who runs Berkshire', when: 'Done: settled before he died', d: "Nothing changes at the top. Greg Abel has been chief executive since Buffett handed over, and Howard Buffett became chairman of the board in September. One report says that is why the shares barely moved." },
+    { k: 'step', name: 'First trading day', when: 'Expected: Wednesday 2 December, 9:30 am Eastern', d: "The news came after Tuesday's close. Wednesday is the first full session for investors to react. One report had the shares down about 1 percent in after-hours trading. This page cannot know how the day went: check World Pulse." },
+    { k: 'open', name: 'His shares and fortune', when: 'Not in the reports checked', d: "He pledged long ago to give most of his fortune to charity. What happens now to his Berkshire shares, and on what timetable, was not covered in the reports checked for this scan." },
+    { k: 'step', name: 'Memorial', when: 'Expected: next annual meeting; date not announced', d: "Berkshire and the Buffett family say they will honour his life at the next Berkshire annual meeting. The meeting is usually held in Omaha in the spring. No date has been announced." }
+  ];
+  var tl = $('tl'), dots = [];
+  TL.forEach(function (s, i) {
+    var x = 5 + i * (90 / (TL.length - 1));
+    var dd = document.createElement('div'); dd.className = 'dot ' + s.k; dd.style.left = x + '%'; tl.appendChild(dd);
+    var lab = document.createElement('div'); lab.className = 'lab ' + (i % 2 ? 'down' : 'up'); lab.style.left = x + '%'; lab.textContent = s.name; tl.appendChild(lab);
+    dd.addEventListener('click', function () {
+      dots.forEach(function (o) { o.classList.remove('sel'); }); dd.classList.add('sel');
+      $('tltip').innerHTML = '<b>' + s.when + '</b> &middot; ' + s.d;
+    });
+    dots.push(dd);
+  });
+
+  // ---- what is next ----
+  var UP = [
+    { k: 'Wall Street opens', t: Date.UTC(2026, 11, 2, 14, 30), end: Date.UTC(2026, 11, 2, 21, 0), when: 'Wednesday 2 December, 9:30 am Eastern, the normal opening time.', d: "The first full trading day since Warren Buffett's death was announced. Berkshire Hathaway shares slipped about 1 percent after hours on Tuesday, one report says." },
+    { k: 'Kim heads home', t: Date.UTC(2026, 11, 3, 4, 0), end: Date.UTC(2026, 11, 3, 16, 0), when: 'Thursday 3 December; only the day is expected. A guide time.', d: "South Korea's spy agency expects Kim Jong Un to return from China on Thursday. His departure had not been reported when this scan ran." },
+    { k: 'Nvidia boss: Senate', t: Date.UTC(2026, 11, 3, 15, 0), end: Date.UTC(2026, 11, 3, 23, 0), when: 'Thursday 3 December; the hour is not announced. A guide time.', d: "A public hearing before the Senate Banking Committee, the first time Jensen Huang answers questions in the open." },
+    { k: 'Next SpaceX launch', t: Date.UTC(2026, 11, 3, 20, 16), end: Date.UTC(2026, 11, 3, 23, 0), when: 'Thursday 3 December, 12:16 pm Pacific, when the window opens. Launch times often move.', d: "A Falcon 9 from Vandenberg in California with a secret satellite for the National Reconnaissance Office. A second Falcon 9, with Canada's MDA CHORUS radar satellite, is listed for Friday from Florida." },
+    { k: 'Israel deadline', t: Date.UTC(2026, 11, 6, 22, 0), end: Date.UTC(2026, 11, 7, 12, 0), when: 'Sunday 6 December, end of the day in Israel.', d: "Gadi Eisenkot's 28 days to form a government run out. He has 48 of the 61 seats he needs. The president could extend the deadline to 20 December." },
+    { k: 'Starship Flight 16', t: Date.UTC(2026, 11, 10, 0, 0), end: Date.UTC(2026, 11, 31, 0, 0), when: 'No earlier than 10 December, per a Wikipedia listing. Not announced by SpaceX.', d: "SpaceX's sixteenth Starship test flight, with Ship 43 and Booster 23. The Federal Aviation Administration has not cleared it, and the launch site is not confirmed." }
+  ];
+  var selU = 0, agEl = $('agenda');
+  UP.forEach(function (u, i) {
+    var b = document.createElement('button'); b.className = 'ag' + (i === selU ? ' on' : ''); b.textContent = u.k;
+    b.onclick = function () { selU = i; agEl.querySelectorAll('.ag').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); tick(); };
+    agEl.appendChild(b);
+  });
+  function hms(ms) { var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400); return (d ? d + 'd ' : '') + String(Math.floor(s % 86400 / 3600)).padStart(2, '0') + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  function tick() {
+    var now = Date.now(), u = UP[selU], cd = $('cd');
+    $('clock').textContent = fmt(now, { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', second: '2-digit' }) + ' Eastern';
+    $('agtip').textContent = u.d;
+    $('cdw').textContent = 'Counting to ' + fmt(u.t, { year: 'numeric', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + ' Eastern. ' + u.when;
+    if (now < u.t) { cd.textContent = hms(u.t - now); cd.style.fontSize = '40px'; }
+    else if (now < u.end) { cd.textContent = 'Time has come: what happened is not on this page'; cd.style.fontSize = '20px'; }
+    else { cd.textContent = 'Passed: check World Pulse for the result'; cd.style.fontSize = '20px'; }
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---- stories grid ----
+  var CATS = {
+    space: ['#3949ab', 'Space'], tech: ['#1f6fb5', 'Tech and science'], mil: ['#b3261e', 'Iran and military'], war: ['#6b6b6b', 'Wars and spying'],
+    money: ['#6a3fb5', 'Money'], health: ['#c77700', 'Health'], acc: ['#00796b', 'Accidents and weather'], world: ['#0d2b4e', 'World politics']
+  };
+  var STATUS = { upd: ['#1f6fb5', 'UPDATED'], neu: ['#2e7d32', 'NEW'], un: ['#c62828', 'UNPROVEN'], same: ['#8a96a3', 'NO CHANGE'], res: ['#ef6c00', 'RESULT'] };
+  var STORIES = [
+    { c: 'money', s: 'neu', h: "Warren Buffett dies at 96", p: "The headline: Berkshire Hathaway announced it on Tuesday.", more: ["He died peacefully, the company said. No cause was given.", "He stepped down as chairman in September, 74 days earlier. Greg Abel is chief executive; Howard Buffett chairs the board.", "He will be honoured at the next Berkshire annual meeting."] },
+    { c: 'money', s: 'res', h: "Nvidia's Jensen Huang questioned for nearly 12 hours", p: "Result: the closed-door House interview went ahead.", more: ["Two committees took part; the Intelligence Committee was left out.", "Lawmakers asked about his reported relationship with a businesswoman suspected of spying for China, and a 25 million dollar gift to the White House ballroom. Several said they were sceptical of his answers.", "A transcript may come as soon as Wednesday. The public Senate hearing is on Thursday."] },
+    { c: 'space', s: 'neu', h: "Pentagon: China tested a weapon in space", p: "Few details; Reuters says it was in late October.", more: ["The Pentagon says the test shows China is building weapons that threaten United States security.", "Reuters, quoting unnamed sources: a weapon in low Earth orbit that can hit a satellite with a missile or projectile.", "China says it opposes an arms race in space. President Trump said the United States tests weapons in space too."] },
+    { c: 'acc', s: 'neu', h: "Southern California: rare top-level flood threat", p: "Evacuations below burned hillsides in Los Angeles.", more: ["The National Weather Service put the Los Angeles area at its highest flood risk level.", "Los Angeles declared a local emergency; about 215 properties were ordered to evacuate.", "One report: 10.11 inches of rain in Thousand Oaks by 4 pm. At least one person is presumed dead in Baja California, Mexico."] },
+    { c: 'world', s: 'upd', h: "Kim and Xi: tea, lunch and talk of defending sovereignty together", p: "Day two of the state visit in Beijing.", more: ["Xi said the talks produced new and important common understandings.", "North Korea's state news agency: the two agreed to jointly defend sovereignty and security.", "No signed agreement published. His departure, expected Thursday, had not been reported."] },
+    { c: 'war', s: 'upd', h: "Kyiv attack toll rises; British ambassador's residence damaged", p: "Six killed across Ukraine, NBC News reports.", more: ["Officials count four ballistic missiles, 36 cruise missiles and nearly 100 drones.", "Britain summoned Russia's senior diplomat in London. Damage was minor, nobody hurt.", "Russia says it shot down 161 Ukrainian drones overnight."] },
+    { c: 'war', s: 'un', h: "Russian cargo ship believed sunk off Egypt", p: "Sources say small boats and drones attacked it.", more: ["The Baltic Leader's 15 crew were rescued and landed at Port Said.", "The sinking is not independently confirmed and nobody has claimed it.", "Its owner is under United States and European Union sanctions over claims it carried Russian weapons."] },
+    { c: 'mil', s: 'upd', h: "Hormuz: Iran claims more tankers on mines; oil jumps 4.8 percent", p: "The United States calls the claims false.", more: ["Iran's navy says a tanker caught fire early Wednesday; the Guard claims four in 24 hours.", "Brent crude closed at 94.79 dollars, the highest since 16 November.", "The Wall Street Journal: Iran moved about 1 billion dollars of fuel past the blockade."] },
+    { c: 'world', s: 'upd', h: "Israel: Eisenkot signs Bennett, reaches 48 seats", p: "Still 13 short of a majority.", more: ["Naftali Bennett would be finance minister, Yair Lapid foreign minister.", "No deal with the ultra-Orthodox party; a minority government looks likely.", "Deadline 6 December; it could be extended to 20 December."] },
+    { c: 'world', s: 'neu', h: "Schumer stays leader of Senate Democrats", p: "He beat Chris Van Hollen 38 to 12.", more: ["He will be majority leader in the Congress that starts in January.", "It was the first contested vote for the job in more than 30 years.", "Van Hollen conceded."] },
+    { c: 'world', s: 'neu', h: "US House votes 419 to 4 for a second Epstein files law", p: "It now goes to the Senate.", more: ["Victims, state attorneys general and members of Congress could sue over withheld records.", "The Justice Department calls the bill deeply flawed.", "It follows last year's first Epstein files law."] },
+    { c: 'tech', s: 'upd', h: "Canada: about 125,000 documents hit in the break-in", p: "About 4,600 people or organisations told.", more: ["The export controls system held military and commercial information, CBC News reports.", "The minister would not say if personal data was taken.", "Artificial intelligence tools may have been used; not confirmed for this breach."] },
+    { c: 'tech', s: 'upd', h: "UK benefits portals down a sixth day", p: "The government admits it has no date.", more: ["Staff systems are back; the public still cannot sign in.", "1,500 extra phone staff took more than 200,000 calls by Tuesday.", "Payments continue. The ransomware group claim is still unproven."] },
+    { c: 'war', s: 'upd', h: "Estonia's border closure with Russia takes effect", p: "At least six months; freight rail stays open.", more: ["Russia denies the sabotage and warned of a growing risk of open war.", "Estonia says other countries may follow.", "Leaders in the border city of Narva oppose the closure."] },
+    { c: 'money', s: 'upd', h: "Wall Street up a third day; Anthropic at 110.76 dollars", p: "Chip makers led Tuesday's gains.", more: ["Standard and Poor's 500 up 0.81 percent to 7,404.20; Nasdaq up 1.31 percent; Dow up 0.22 percent.", "The Philadelphia Semiconductor Index jumped 4.71 percent.", "Anthropic rose 4.05 percent, about 50 percent above its 25 November low."] },
+    { c: 'money', s: 'upd', h: "Bitcoin starts December near 60,300 dollars", p: "Touched 61,428, then slipped.", more: ["Up about 2.5 percent on Tuesday.", "The 10-year United States bond rate rose above 5 percent as oil jumped.", "No Wednesday price found in this scan."] },
+    { c: 'world', s: 'upd', h: "Spain: Vox says talks with Feijoo start soon", p: "A government is expected in mid-January.", more: ["The People's Party wants a deal for the full term.", "The two parties are reported to hold 186 seats; 176 are needed.", "Details are from smaller outlets; treat as provisional."] },
+    { c: 'space', s: 'upd', h: "SpaceX: secret satellite launch on Thursday; Starship still undated", p: "Falcon 9 from Vandenberg, 12:16 pm Pacific.", more: ["The payload is for the National Reconnaissance Office, the United States spy satellite agency.", "Another Falcon 9 is listed for Friday from Florida.", "Starship Flight 16: no date from SpaceX, not yet cleared, launch site not confirmed."] },
+    { c: 'health', s: 'same', h: "Ebola in Congo: no newer count", p: "Still 12,366 cases and 6,082 deaths.", more: ["The vaccine trial that began Monday continues.", "The World Health Organization's latest bulletin found only runs to 17 November.", "World Pulse keeps checking."] },
+    { c: 'acc', s: 'same', h: "Quakes, the Learjet report, Sarkozy, Albania: nothing new", p: "No earthquake of magnitude 6 or more in the past day.", more: ["Aftershocks up to magnitude 5.1 continue in Alaska's Aleutian Islands.", "Still no first report on the Florida Learjet crash.", "No new report on Sarkozy's appeal, the Albania protests or the Chiapas earthquake."] }
+  ];
+  var chips = $('chips'), grid = $('grid'), active = 'all';
+  function chip(key, label, col) {
+    var b = document.createElement('button'); b.className = 'chip' + (key === 'all' ? ' on' : '');
+    b.innerHTML = (col ? '<i style="background:' + col + '"></i>' : '') + label;
+    b.onclick = function () { active = key; chips.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('on'); }); b.classList.add('on'); render(); };
+    chips.appendChild(b);
+  }
+  chip('all', 'All');
+  Object.keys(CATS).forEach(function (k) { chip(k, CATS[k][1], CATS[k][0]); });
+  function render() {
+    grid.innerHTML = '';
+    STORIES.filter(function (s) { return active === 'all' || s.c === active; }).forEach(function (s, i) {
+      var e = document.createElement('div'); e.className = 'story'; e.style.borderLeftColor = CATS[s.c][0];
+      e.innerHTML = '<div class="meta"><span class="cat" style="color:' + CATS[s.c][0] + '">' + CATS[s.c][1] + '</span>' +
+        '<span class="tag" style="background:' + STATUS[s.s][0] + '">' + STATUS[s.s][1] + '</span></div>' +
+        '<h4>' + s.h + '</h4><p>' + s.p + '</p><div class="more"><ul><li>' + s.more.join('</li><li>') + '</li></ul></div>' +
+        '<div class="hint">Click for details</div>';
+      e.onclick = function () { e.classList.toggle('open'); e.querySelector('.hint').textContent = e.classList.contains('open') ? 'Click to close' : 'Click for details'; };
+      grid.appendChild(e);
+      setTimeout(function () { e.classList.add('in'); }, 60 * i);
+    });
+  }
+  render();
+
+  var tick2 = $('ticker'), tt = STORIES.map(function (s) { return '<b>&#9679;</b>' + s.h; }).join('');
+  tick2.innerHTML = tt + tt;
+
+  // ---- week strip (Eastern days, 27 Nov to 2 Dec; day 31 means 1 Dec, day 32 means 2 Dec) ----
+  var strip = $('strip'), D0 = 27, D1 = 33, rowY = 22;
+  for (var dd2 = D0; dd2 <= D1; dd2++) {
+    var dv = document.createElement('div'); dv.className = 'day'; dv.style.left = ((dd2 - D0) / (D1 - D0) * 100) + '%';
+    var dt = new Date(Date.UTC(2026, 10, dd2));
+    dv.textContent = dd2 < D1 ? dt.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }) + ' ' + dt.getUTCDate() : ''; strip.appendChild(dv);
+  }
+  var row = 0, items = [
+    { c: 'money', h: "Warren Buffett's death is announced (hour not given)", d: [31, 16, 31, 21, 1] },
+    { c: 'money', h: "Jensen Huang questioned in the House for nearly 12 hours", d: [31, 9, 31, 21, 1] },
+    { c: 'space', h: "Pentagon says China tested a weapon in space", d: [31, 10, 31, 18, 1] },
+    { c: 'acc', h: "Southern California storm and flood emergency", d: [31, 6, 32, 7, 1] },
+    { c: 'world', h: "Kim and Xi: day two in Beijing", d: [31, 20, 32, 3, 1] },
+    { c: 'world', h: "Kim Jong Un arrives in Beijing and meets Xi", d: [30, 7, 31, 6, 1] },
+    { c: 'war', h: "Russia strikes Kyiv with missiles and drones", d: [31, 0, 31, 3, 1] },
+    { c: 'war', h: "Estonia's road border with Russia closes", d: [30, 17, 31, 5, 1] },
+    { c: 'war', h: "Russian cargo ship reported sunk off Egypt (not confirmed)", d: [31, 6, 31, 14, 1] },
+    { c: 'mil', h: "Iran claims more tankers hit mines in Hormuz (United States says false)", d: [31, 12, 32, 2, 1] },
+    { c: 'money', h: "Wall Street's Tuesday session: a third day of gains", d: [31, 9.5, 31, 16, 0] },
+    { c: 'world', h: "Eisenkot signs a coalition deal with Bennett", d: [31, 4, 31, 12, 1] },
+    { c: 'world', h: "Schumer wins the Senate Democratic leadership vote", d: [31, 9, 31, 13, 1] },
+    { c: 'world', h: "House passes the second Epstein files bill, 419 to 4", d: [31, 14, 31, 19, 1] },
+    { c: 'tech', h: "Canada says about 125,000 documents were hit", d: [31, 10, 31, 17, 1] },
+    { c: 'tech', h: "UK benefits department offline after a cyberattack (still down)", d: [26, 17, 32, 7, 1] },
+    { c: 'acc', h: "Magnitude 6.8 quake, Chiapas, Mexico", d: [30, 8.6, 30, 9.1, 0] },
+    { c: 'acc', h: "Magnitude 7.4 quake in the Aleutians; tsunami alert for about two hours", d: [29, 22.1, 30, 0.2, 0] },
+    { c: 'world', h: "Spain votes; conservatives win", d: [29, 3, 29, 17, 1] },
+    { c: 'acc', h: "Magnitude 6.7 quake off Russia's Kamchatka", d: [28, 8.25, 28, 9, 0] }];
+  items.sort(function (a, b) { return (a.d[0] * 24 + a.d[1]) - (b.d[0] * 24 + b.d[1]); });
+  items.forEach(function (s) {
+    var a = ((s.d[0] - D0) * 24 + s.d[1]) / ((D1 - D0) * 24) * 100, b = ((s.d[2] - D0) * 24 + s.d[3]) / ((D1 - D0) * 24) * 100;
+    a = Math.max(0, a);
+    var ev = document.createElement('div'); ev.className = 'ev' + (s.d[4] ? ' approx' : '');
+    ev.style.left = a + '%'; ev.style.width = Math.max(0.8, b - a) + '%'; ev.style.top = (rowY + row * 13) + 'px'; ev.style.background = CATS[s.c][0];
+    ev.onmouseenter = function () { $('striptip').innerHTML = '<b style="color:' + CATS[s.c][0] + '">' + CATS[s.c][1] + ':</b> ' + s.h + (s.d[4] ? ' <i>(only the day is known)</i>' : ''); };
+    strip.appendChild(ev); row++;
+  });
+  strip.style.height = (rowY + row * 13 + 30) + 'px';
+})();
+</script>
+<style id="theme-toggle-style">/* theme-toggle-v3 */
+html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }
+html.dark body { background: #ffffff; }
+html.dark img, html.dark video, html.dark picture, html.dark canvas { filter: invert(1) hue-rotate(180deg); }
+#theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 2147483000; padding: 6px 12px;
+  border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; color: #1e3a8a;
+  font: 600 12px 'Segoe UI', Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#theme-toggle:hover { background: #eef3ff; }
+@media print { #theme-toggle { display: none; } }
+</style>
+<button id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
+<script id="theme-toggle-script">
+(function () {
+  var root = document.documentElement, key = 'theme:' + location.pathname;
+  var btn = document.getElementById('theme-toggle');
+  function set(dark) {
+    root.classList.toggle('dark', dark);
+    if (btn) { btn.textContent = dark ? 'Light' : 'Dark'; }
+  }
+  var h = /theme=(dark|light)/.exec(location.hash || '');
+  if (h) { set(h[1] === 'dark'); try { localStorage.setItem(key, h[1]); } catch (e) {} }
+  else { try { set(localStorage.getItem(key) === 'dark'); } catch (e) { set(false); } }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      set(dark);
+      try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>
