@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Desk 3 Dec</title>
+<style>
+  :root {
+    --ink: #13202f; --ink2: #3c4a5a; --muted: #6b7887; --line: #dbe2ea; --bg: #f6f8fb; --card: #ffffff;
+    --blue: #1f6fb5; --red: #b3261e; --grey: #6b6b6b; --purple: #6a3fb5; --amber: #c77700; --teal: #00796b;
+    --green: #2e7d32; --navy: #0d2b4e; --sky: #e8f1fb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", Arial, Helvetica, sans-serif; line-height: 1.45; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+  .mast { background: var(--navy); color: #fff; padding: 18px 0 14px; }
+  .mast .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .brand { font-size: 28px; font-weight: 800; letter-spacing: .5px; }
+  .brand small { font-size: 13px; font-weight: 500; opacity: .75; margin-left: 10px; letter-spacing: 0; }
+  .clock { font-size: 13px; opacity: .9; font-variant-numeric: tabular-nums; }
+  .ticker { background: #0a2240; color: #cfe0f5; font-size: 13px; overflow: hidden; white-space: nowrap; border-top: 1px solid #1d3b60; }
+  .ticker span { display: inline-block; padding: 7px 0; animation: tick 80s linear infinite; }
+  .ticker b { color: #fff; margin: 0 6px 0 28px; }
+  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .hero { background: linear-gradient(180deg, #050b1a 0%, #0d2b4e 60%, #163d6b 100%); color: #fff; padding: 26px 0 30px; }
+  .kicker { display: inline-block; background: #ff5252; color: #fff; font-weight: 800; font-size: 12px; letter-spacing: 1px; padding: 3px 9px; border-radius: 4px; }
+  .hero h1 { font-size: 34px; margin: 10px 0 6px; line-height: 1.15; }
+  .hero p.dek { font-size: 16px; opacity: .92; margin: 0 0 18px; max-width: 860px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 26px; } }
+  .panel { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 14px; }
+  .panel h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #9cc3ec; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+  @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat { background: rgba(255,255,255,.08); border-radius: 10px; padding: 10px; }
+  .stat .n { font-size: 22px; font-weight: 800; }
+  .stat .l { font-size: 11.5px; opacity: .85; }
+  .btn { cursor: pointer; border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fff; border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 600; }
+  .btn.on { background: #fff; color: var(--navy); }
+  .cap { font-size: 13px; min-height: 40px; margin-top: 8px; background: rgba(255,255,255,.08); border-radius: 8px; padding: 8px 10px; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+
+  .scalebar { margin-top: 10px; }
+  .sbrow { display: grid; grid-template-columns: 170px 1fr 86px; align-items: center; gap: 8px; font-size: 12.5px; margin-bottom: 7px; }
+  .sbrow .trk { height: 16px; background: rgba(255,255,255,.08); border-radius: 5px; overflow: hidden; }
+  .sbrow .fil { height: 100%; width: 0; border-radius: 5px; transition: width 1.3s cubic-bezier(.2,.8,.2,1); }
+  .sbrow .v { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+
+  section { padding: 26px 0 6px; }
+  h2 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+
+  .tl { position: relative; height: 120px; margin: 10px 8px 0; }
+  .tl .rail { position: absolute; left: 0; right: 0; top: 54px; height: 8px; background: #e3e9f0; border-radius: 4px; }
+  .tl .dot { position: absolute; top: 49px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #aab6c3; cursor: pointer; }
+  .tl .dot.now { background: var(--green); } .tl .dot.step { background: var(--blue); } .tl .dot.open { background: var(--purple); }
+  .tl .dot.next { background: #ffb300; animation: pulse 1.6s infinite; }
+  .tl .dot.sel { transform: scale(1.3); }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,179,0,.6); } 100% { box-shadow: 0 0 0 12px rgba(255,179,0,0); } }
+  .tl .lab { position: absolute; font-size: 11px; color: var(--ink2); transform: translateX(-50%); white-space: nowrap; }
+  .tl .lab.up { top: 18px; } .tl .lab.down { top: 76px; }
+  .tip { margin-top: 12px; background: var(--sky); border-left: 4px solid var(--blue); padding: 10px 12px; border-radius: 6px; font-size: 14px; min-height: 44px; }
+  @media (max-width: 640px) { .tl .lab { font-size: 9.5px; } }
+
+  .count { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 1px; color: var(--navy); }
+  .agenda { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .ag { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+  .ag.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .rumour { border: 2px dashed #c62828; background: #fff6f5; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .5px; padding: 2px 8px; border-radius: 999px; color: #fff; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+  .chip { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; color: var(--ink2); }
+  .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .story { background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--blue); border-radius: 10px; padding: 14px; cursor: pointer; transition: transform .2s, box-shadow .2s; opacity: 0; transform: translateY(12px); }
+  .story.in { opacity: 1; transform: none; }
+  .story:hover { box-shadow: 0 6px 18px rgba(16,40,70,.12); transform: translateY(-2px); }
+  .story h4 { margin: 6px 0 4px; font-size: 16px; }
+  .story p { margin: 0; font-size: 13.5px; color: var(--ink2); }
+  .story .more { max-height: 0; overflow: hidden; transition: max-height .4s; font-size: 13px; color: var(--ink2); }
+  .story.open .more { max-height: 360px; }
+  .story .more ul { margin: 8px 0 4px; padding-left: 18px; }
+  .story .meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .story .cat { font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+  .story .hint { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+
+  .strip { position: relative; height: 210px; }
+  .strip .day { position: absolute; top: 0; bottom: 22px; border-left: 1px solid var(--line); font-size: 11.5px; color: var(--muted); padding-left: 4px; }
+  .strip .ev { position: absolute; height: 12px; border-radius: 6px; cursor: pointer; }
+  .strip .ev.approx { opacity: .45; }
+  .strip .ev:hover { outline: 2px solid var(--ink); }
+  .striptip { font-size: 13px; color: var(--ink2); min-height: 20px; }
+
+  footer { margin: 34px 0 0; padding: 18px 0 30px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  footer ul { padding-left: 18px; margin: 6px 0; columns: 2; }
+  @media (max-width: 700px) { footer ul { columns: 1; } }
+
+  /* hero visual */
+  .lifedot { cursor: pointer; }
+  .gap { position: relative; height: 62px; margin: 14px 6px 0; }
+  .gap .rail { position: absolute; left: 0; right: 0; top: 26px; height: 8px; background: rgba(255,255,255,.1); border-radius: 4px; }
+  .gap .fill { position: absolute; left: 0; top: 26px; height: 8px; width: 0; background: linear-gradient(90deg,#8fd3c2,#ffd36b); border-radius: 4px; transition: width 1.6s cubic-bezier(.2,.8,.2,1); }
+  .gap .pt { position: absolute; top: 20px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; border: 3px solid #fff; cursor: pointer; }
+  .gap .yl { position: absolute; top: 0; font-size: 11.5px; font-weight: 700; transform: translateX(-50%); white-space: nowrap; color: #cfe0f5; }
+  .gap .yl.b { top: 46px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="mast">
+  <div class="wrap">
+    <div class="brand">World Desk <small>Howard's personal news, checked against the sources &middot; <a href="World-Pulse.html" style="color:#ffd36b">World Pulse home</a></small></div>
+    <div class="clock" id="clock">loading clock</div>
+  </div>
+</div>
+<div class="ticker"><span id="ticker"></span></div>
+
+<!-- HERO: UKRAINE DAYLIGHT STRIKES -->
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker">HEADLINE &middot; WAR</span>
+    <h1>Russia strikes Ukraine in daylight: at least 21 dead, and a drone burns cars at the German embassy in Kyiv</h1>
+    <p class="dek">Russia hit Ukrainian cities with missiles and drones during the day on Wednesday, not at night as it usually does. A missile struck a crowded bus station in Kharkiv. In Kyiv a drone came down beside the German embassy and the National Opera building was damaged. Reuters counts at least 21 dead across the country; Agence France-Presse counts at least 24. Russia then repeated its call for foreign diplomats to leave Kyiv. Overnight, Ukraine sent hundreds of drones at Russia, and on Thursday another strike on Kyiv killed four people, the mayor said.</p>
+
+    <div class="hero-grid">
+      <div class="panel">
+        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">Replay three days
+          <span><button class="btn on" id="rPlay">&#9654; Play</button> <button class="btn" id="rPrev">Back</button> <button class="btn" id="rNext">Next</button></span></h3>
+        <svg viewBox="0 0 400 300" id="warmap" aria-label="A simple map of Ukraine with dots for Kyiv, Kharkiv, Odesa and Moscow that light up step by step" style="width:100%;max-width:440px;display:block;margin:2px auto 0">
+          <rect x="0" y="0" width="400" height="300" fill="#0b1f38"/>
+          <path d="M150 232 C190 222 250 226 300 246 L400 262 L400 300 L120 300 Z" fill="#12355e" opacity=".8"/>
+          <text x="262" y="284" fill="#7fb0dd" font-size="10" font-style="italic">Black Sea</text>
+          <polygon id="uaShape" points="" fill="#1d3b60" stroke="#5d8fc4" stroke-width="1.2" stroke-linejoin="round"/>
+          <text x="96" y="150" fill="#7fb0dd" font-size="11" letter-spacing="2">UKRAINE</text>
+          <text x="330" y="96" fill="#7fb0dd" font-size="11" letter-spacing="2">RUSSIA</text>
+          <g id="arrows"></g>
+          <g id="cities"></g>
+          <rect x="8" y="8" width="176" height="40" rx="6" fill="#050b1a" opacity=".85"/>
+          <text id="rClock" x="16" y="26" fill="#fff" font-size="14" font-weight="800">Tue 1 Dec</text>
+          <text id="rClock2" x="16" y="41" fill="#9cc3ec" font-size="9.5">press Play</text>
+          <rect id="badge" x="196" y="6" width="196" height="20" rx="10" fill="#3c4a5a"/>
+          <text id="badgeT" x="294" y="20" fill="#fff" font-size="10.5" font-weight="800" text-anchor="middle">NIGHT ATTACK ON KYIV</text>
+          <text x="8" y="293" fill="#9cc3ec" font-size="8">Rough outline drawn from a few border points. Dots sit on real latitude and longitude.</text>
+        </svg>
+        <div class="cap" id="rCap">Press Play to step through the three days.</div>
+      </div>
+
+      <div class="panel">
+        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">Where it is
+          <span><button class="btn on" id="gKyi">Kyiv</button> <button class="btn" id="gKha">Kharkiv</button> <button class="btn" id="gSea">Black Sea</button> <button class="btn" id="gMos">Moscow</button></span></h3>
+        <canvas id="globe" style="width:100%;max-width:300px;aspect-ratio:1/1;display:block;margin:0 auto;cursor:grab" aria-label="Realistic globe showing Kyiv, Kharkiv, the Black Sea off Odesa and Moscow"></canvas>
+        <div class="cap" id="gcap">Real coastlines and today's real day and night line. Drag to spin, or press a button.</div>
+        <div style="font-size:11.5px;color:#9cc3ec;letter-spacing:1px;text-transform:uppercase;margin:12px 0 4px;font-weight:700">Wednesday's dead, by who is counting (click a bar)</div>
+        <div id="tolls"></div>
+        <div class="cap" id="tollcap" style="min-height:34px">The counts differ because they were taken at different hours by different offices. None is final.</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">21 to 24</div><div class="l">people killed across Ukraine on Wednesday; Reuters says at least 21, Agence France-Presse at least 24</div></div>
+      <div class="stat"><div class="n">6</div><div class="l">killed when a missile hit a crowded bus station in Kharkiv; at least 13 wounded</div></div>
+      <div class="stat"><div class="n">918</div><div class="l">Ukrainian drones Russia says it shot down overnight into Thursday. Russia's own figure, not confirmed</div></div>
+      <div class="stat"><div class="n">4</div><div class="l">more people killed in Kyiv by a strike on Thursday, the city's mayor said</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <h2>What is known, and what is not</h2>
+    <p class="sub">Six points. Green is confirmed, blue is expected, purple is not known yet. Click any dot.</p>
+    <div class="card">
+      <div class="tl" id="tl"><div class="rail"></div></div>
+      <div class="tip" id="tltip">Click a dot to see what it means.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="two">
+      <div class="card">
+        <h2 style="font-size:18px">What is next</h2>
+        <p class="sub">Click one. Countdowns run from your clock; once a moment passes, this page cannot know what happened: check World Pulse.</p>
+        <div class="agenda" id="agenda"></div>
+        <div class="count" id="cd" style="margin-top:10px">--</div>
+        <div style="font-size:13px;color:var(--ink2)" id="cdw"></div>
+        <div class="tip" id="agtip"></div>
+      </div>
+      <div class="card rumour">
+        <span class="tag" style="background:#c62828">RUSSIA'S OWN CLAIMS</span>
+        <h2 style="font-size:17px;margin-top:8px">918 Ukrainian drones shot down; two cargo ships hit near Odesa</h2>
+        <p style="margin:4px 0 8px;font-size:14px;color:var(--ink2)">Both come from Russia's defence ministry. It says the ships carried military equipment. Neither claim was confirmed by anyone else in this scan. Al Jazeera carried a figure of 852 drones for the night before.</p>
+        <span class="tag" style="background:#c62828">IRAN'S OWN CLAIM</span>
+        <h2 style="font-size:17px;margin-top:8px">Another tanker exploded on a mine in the Strait of Hormuz on Thursday</h2>
+        <p style="margin:4px 0 8px;font-size:14px;color:var(--ink2)">Iran's Revolutionary Guard says so and names no ship. Separately, a British navy office did report a gas tanker hit by an unknown projectile on Wednesday; a link between the two is not established.</p>
+        <span class="tag" style="background:#c62828">SMALLER SITES ONLY</span>
+        <h2 style="font-size:17px;margin-top:8px">Accenture and Foxconn hit by ransomware gangs</h2>
+        <p style="margin:4px 0 8px;font-size:14px;color:var(--ink2)">Technology news sites say both firms confirmed a security incident. The data sizes and a 15 million dollar demand are the gangs' own claims. No major outlet or company statement was found in this scan.</p>
+        <span class="tag" style="background:#c62828">ONE OUTLET</span>
+        <h2 style="font-size:17px;margin-top:8px">Afghanistan school blast: 11 children dead, says the United Nations</h2>
+        <p style="margin:4px 0 8px;font-size:14px;color:var(--ink2)">Only one outlet carrying that figure was found. The Afghan interior ministry's count is 10 dead and 110 hurt.</p>
+        <span class="tag" style="background:#c62828">LISTINGS DISAGREE</span>
+        <h2 style="font-size:17px;margin-top:8px">SpaceX launch days</h2>
+        <p style="margin:4px 0 0;font-size:14px;color:var(--ink2)">The secret NROL-132 satellite launch is listed for Thursday by one site and Friday by others. Starship Flight 16 still has no date from SpaceX and no clearance from the Federal Aviation Administration. The sunk Russian cargo ship off Egypt is still unconfirmed by any government.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The rest of the world today</h2>
+    <p class="sub">From this morning's scan (3 Dec, about 12:00 UTC, Coordinated Universal Time). Filter by topic, click a card for what changed.</p>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <h2>The week at a glance</h2>
+    <p class="sub">Each bar is one story, placed on the day it happened (Eastern). Faded bars: only the day is known. Hover a bar. <a href="timelines/World-Events-Timeline-Update-03Dec2026.svg">Open the full timeline picture</a>.</p>
+    <div class="card">
+      <div class="strip" id="strip"></div>
+      <div class="striptip" id="striptip">&nbsp;</div>
+    </div>
+  </section>
+
+  <footer>
+    <b>Key:</b> AFP = Agence France-Presse (French news agency). AR-15 = a type of semi-automatic rifle. CDC = Centers for Disease Control and Prevention. DWP = Department for Work and Pensions (United Kingdom). NROL = National Reconnaissance Office Launch. NTSB = National Transportation Safety Board. UK = United Kingdom. US = United States. USGS = United States Geological Survey. km = kilometres. UTC = Coordinated Universal Time.<br>
+    <b>Sources:</b>
+    <ul>
+      <li><a href="https://www.cbc.ca/news/world/russia-attack-kharkiv-bus-station-9.7444459">CBC News: daytime strikes across Ukraine leave 21 dead</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/2/russia-says-more-than-850-drones-shot-down-in-massive-ukrainian-attack">Al Jazeera: Russian attacks across Ukraine kill at least 24</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/03/russia-ukraine-war-kyiv-germany-embassy-uk.html">CNBC: Russia urges foreign diplomats to leave Kyiv</a></li>
+      <li><a href="https://www.france24.com/en/europe/20261203-ukraine-launches-hundreds-of-drones-at-russia-as-moscow-hits-black-sea-ships">France 24: Russian strike kills four in Kyiv as Ukraine launches a mass drone attack</a></li>
+      <li><a href="https://www.pbs.org/newshour/amp/world/russian-attacks-in-the-cities-of-kyiv-and-kharkiv-kill-a-total-of-14-people-ukrainian-officials-say">PBS NewsHour: attacks on Kyiv and Kharkiv</a></li>
+      <li><a href="https://kvia.com/news/us-world/cnn-world/2026/12/02/german-embassy-and-ukrainian-opera-center-damaged-in-russian-attacks-on-kyiv/">CNN via KVIA: German embassy and opera damaged</a></li>
+      <li><a href="https://www.koreaherald.com/article/10957577">Korea Herald: Kim apparently heads home by train</a></li>
+      <li><a href="https://www.aa.com.tr/en/asia-pacific/kim-leaves-china-after-wrapping-up-1st-state-visit-report/4146116">Anadolu Agency: Kim leaves China</a></li>
+      <li><a href="https://www.yahoo.com/news/world/articles/irans-revolutionary-guards-tanker-hit-105648452.html">Reuters via Yahoo News: Iran's Guards say a tanker hit a sea mine</a></li>
+      <li><a href="https://www.cbsnews.com/live-updates/iran-war-trump-no-need-peace-deal-strait-of-hormuz-attacks-continue/">CBS News: Trump says the United States no longer needs a deal with Iran</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/3/four-hurt-in-saudi-arabia-as-debris-from-houthi-missile-hits-riyadh-tower">Al Jazeera: four hurt as missile debris hits a Riyadh tower</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html">CNBC: Jensen Huang testimony live updates</a></li>
+      <li><a href="https://www.nbcnews.com/business/corporations/jensen-huang-senate-testimony-nvidia-saga-rcna612539">NBC News: Jensen Huang set to testify again</a></li>
+      <li><a href="https://www.civilserviceworld.com/news/article/universal-credit-services-restored-following-dwp-cyberattack">Civil Service World: Universal Credit services restored</a></li>
+      <li><a href="https://abcnews.com/US/house-vote-2nd-epstein-files-transparency-bill-seeking/story?id=138559138">ABC News: Senate passes second Epstein files bill</a></li>
+      <li><a href="https://www.cbsnews.com/news/supreme-court-ar-15-semiautomatic-weapons-bans-connecticut-cook-county/">CBS News: Supreme Court closely split over AR-15 bans</a></li>
+      <li><a href="https://abcnews.com/Politics/supreme-court-appears-strike-bans-ar-15-assault/story?id=138606992">ABC News: conservative majority appears likely to strike the bans</a></li>
+      <li><a href="https://www.esa.int/media/about-us/directorates/science/gaia/the-milky-way-in-full-colour-from-gaia-s-data-release-4">European Space Agency: the Milky Way from Gaia's fourth data release</a></li>
+      <li><a href="https://www.axios.com/2026/12/03/china-space-weapons-test-reaction">Axios: China's reported space weapon test puzzles analysts</a></li>
+      <li><a href="https://weather.com/2026/12/02/news/weather/southern-california-storm-flooding-mudslides-missing">The Weather Channel: one person missing after the Southern California storm</a></li>
+      <li><a href="https://www.malaymail.com/news/world/2026/12/03/israels-eisenkot-gets-boost-in-bid-to-oust-netanyahu-as-six-lawmakers-break-with-ally-bennett/245808">AFP via Malay Mail: six lawmakers break with Bennett</a></li>
+      <li><a href="https://www.yahoo.com/news/world/articles/spanish-far-begin-talks-form-104508546.html">AFP via Yahoo News: Spanish right and far right begin talks</a></li>
+      <li><a href="https://www.cidrap.umn.edu/measles/wisconsin-baby-dies-congenital-measles-cdc-now-tallies-12-us-deaths">CIDRAP: Wisconsin baby dies of congenital measles</a></li>
+      <li><a href="https://investinglive.com/stocks/us-stocks-close-mixed-as-dow-rises-and-nasdaq-slips/">investingLive: United States stocks close mixed</a></li>
+      <li><a href="https://investor.anthropic.com/stock-quote/stock-quote/default.aspx">Anthropic investor site: stock quote</a></li>
+      <li><a href="https://www.forbes.com/sites/siladityaray/2026/12/02/berkshire-hathaway-shares-fall-in-premarket-after-warren-buffetts-death/">Forbes: Berkshire shares after Warren Buffett's death</a></li>
+      <li><a href="https://www.marineinsight.com/russian-cargo-ship-baltic-leader-presumed-sunk-egypt-baltic-leader-armed-attack/">Marine Insight: Russian cargo ship presumed sunk off Egypt</a></li>
+      <li><a href="https://mlq.ai/news/foxconn-and-accenture-confirm-breaches-after-ransomware-gangs-post-claims/">MLQ.ai: Foxconn and Accenture after ransomware claims</a></li>
+      <li><a href="https://www.nationpress.com/all/un-kunar-school-blast-killed-11-children">Nation Press: United Nations figure for the Kunar school blast</a></li>
+      <li><a href="https://tribune.net.ph/2026/12/01/landslide-kills-4">Daily Tribune: landslide kills four in the Philippines</a></li>
+      <li><a href="https://www.edhat.com/news/vandenberg-space-force-base-falcon-9-nrol-132-launch/">Edhat: NROL-132 launch from Vandenberg</a></li>
+      <li><a href="https://starlust.org/profile/starship-flight-16/">Starlust: Starship Flight 16</a></li>
+      <li><a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson">United States Geological Survey: earthquake feed (nothing of magnitude 6 or more in the past day)</a></li>
+    </ul>
+    Facts checked 3 Dec 2026 about 12:00 UTC. The page works out times live from your clock, but it does not fetch news: once a countdown reaches zero it cannot know what happened.
+  </footer>
+</div>
+
+<script src="pulse/world-land.js"></script>
+<script src="pulse/globe.js"></script>
+<script>
+(function () {
+  var ET = 'America/New_York';
+  function fmt(ms, opts) { return new Date(ms).toLocaleString('en-US', Object.assign({ timeZone: ET }, opts)); }
+  function $(id) { return document.getElementById(id); }
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+  // ---- hero left: step-by-step map ----
+  function px(lon) { return 20 + (lon - 22) / 19 * 360; }
+  function py(lat) { return 20 + (56.5 - lat) / 13 * 250; }
+  var BORDER = [[22.1, 48.4], [24.0, 50.9], [23.6, 51.5], [27.5, 51.6], [30.6, 51.3], [31.8, 52.1], [33.8, 52.4], [35.6, 50.4], [38.0, 49.9], [40.1, 49.6], [39.8, 47.9], [38.2, 47.1], [36.6, 46.6], [35.0, 46.1], [33.6, 46.1], [32.0, 46.3], [30.8, 46.5], [29.6, 45.4], [28.2, 45.5], [29.1, 46.4], [30.0, 46.5], [29.2, 47.9], [26.6, 48.3], [24.9, 47.7], [22.9, 48.0]];
+  $('uaShape').setAttribute('points', BORDER.map(function (p) { return px(p[0]).toFixed(1) + ',' + py(p[1]).toFixed(1); }).join(' '));
+  var CITY = {
+    kyiv: { lat: 50.45, lon: 30.52, name: 'Kyiv', dx: -10, dy: -10, anchor: 'end' },
+    kharkiv: { lat: 49.99, lon: 36.23, name: 'Kharkiv', dx: 0, dy: -11, anchor: 'middle' },
+    sea: { lat: 45.7, lon: 30.9, name: 'off Odesa', dx: 10, dy: 4, anchor: 'start' },
+    moscow: { lat: 55.75, lon: 37.62, name: 'Moscow', dx: -10, dy: 4, anchor: 'end' },
+    crimea: { lat: 45.2, lon: 34.2, name: 'Crimea', dx: 10, dy: 4, anchor: 'start' }
+  };
+  var cg = $('cities'), ag = $('arrows');
+  Object.keys(CITY).forEach(function (k) {
+    var c = CITY[k]; c.x = px(c.lon); c.y = py(c.lat);
+    c.ring = el('circle', { cx: c.x, cy: c.y, r: 6, fill: 'none', stroke: '#ff8a80', 'stroke-width': 2, opacity: 0 }, cg);
+    el('animate', { attributeName: 'r', values: '6;20;6', dur: '1.6s', repeatCount: 'indefinite' }, c.ring);
+    c.dot = el('circle', { cx: c.x, cy: c.y, r: 5, fill: '#5d8fc4', stroke: '#fff', 'stroke-width': 1.2, 'class': 'lifedot' }, cg);
+    var t = el('text', { x: c.x + c.dx, y: c.y + c.dy, fill: '#fff', 'font-size': 10, 'font-weight': 700, 'text-anchor': c.anchor }, cg);
+    t.textContent = c.name;
+  });
+  var ARROW = {
+    north: el('line', { x1: CITY.moscow.x - 14, y1: CITY.moscow.y + 22, x2: CITY.kyiv.x + 14, y2: CITY.kyiv.y - 12, stroke: '#ff8a80', 'stroke-width': 2, 'stroke-dasharray': '6 5', opacity: 0 }, ag),
+    drones: el('line', { x1: CITY.kharkiv.x - 20, y1: CITY.kharkiv.y - 26, x2: CITY.moscow.x - 4, y2: CITY.moscow.y + 16, stroke: '#ffd36b', 'stroke-width': 2, 'stroke-dasharray': '3 5', opacity: 0 }, ag),
+    drones2: el('line', { x1: CITY.sea.x + 26, y1: CITY.sea.y - 22, x2: CITY.crimea.x - 6, y2: CITY.crimea.y - 8, stroke: '#ffd36b', 'stroke-width': 2, 'stroke-dasharray': '3 5', opacity: 0 }, ag)
+  };
+  var COL = { strike: '#b3261e', count: '#6b6b6b', words: '#6a3fb5', claim: '#c77700' };
+  var STEPS = [
+    { t: 'Tue 1 Dec', a: 'before dawn in Kyiv', b: ['strike', 'NIGHT ATTACK ON KYIV'], on: ['kyiv'], c: "Where this run began. Russia hit Kyiv overnight with missiles and drones. NBC News counted six dead across Ukraine. Fragments damaged the British ambassador's residence; nobody there was hurt." },
+    { t: 'Wed 2 Dec', a: 'daytime, hour not given', b: ['strike', 'BUS STATION HIT'], on: ['kharkiv'], c: "A missile hit a crowded bus station in Kharkiv, Ukraine's second city. Six people were killed and at least 13 wounded. The regional governor said 13 buses and 23 other vehicles were damaged." },
+    { t: 'Wed 2 Dec', a: 'daytime, hour not given', b: ['strike', 'EMBASSY AND OPERA'], on: ['kyiv'], c: "In Kyiv a drone came down right beside the German embassy and burned cars at its entrance. The National Opera building, more than 100 years old, was damaged; CNN reports a member of its orchestra was killed. Counts for the city run from eight to 10 dead." },
+    { t: 'Wed 2 Dec', a: 'by evening', b: ['count', '21 TO 24 DEAD'], on: ['kyiv', 'kharkiv'], c: "The toll for the whole country: at least 21, Reuters reports; at least 24, says Agence France-Presse. President Volodymyr Zelensky called it a despicable act of Russian terror and asked for more air defence." },
+    { t: 'Wed 2 Dec', a: 'after the strikes', b: ['words', 'MOSCOW: LEAVE KYIV'], on: ['moscow', 'kyiv'], ar: ['north'], c: "Russia's foreign ministry repeated its call for foreign governments to move their diplomats out of Kyiv. Germany's foreign minister said the strike showed the ruthlessness of President Vladimir Putin's approach. No embassy was reported leaving in this scan." },
+    { t: 'Wed night', a: 'into Thursday 3 Dec', b: ['claim', '918 DRONES, RUSSIA SAYS'], on: ['moscow', 'crimea'], ar: ['drones', 'drones2'], c: "Ukraine struck back with drones. Russia's defence ministry says it shot down 918 of them over more than 20 regions and Crimea. That is Russia's own number. The yellow lines show the direction only, not real flight paths." },
+    { t: 'Thu 3 Dec', a: 'hour not given', b: ['claim', '2 SHIPS HIT, RUSSIA SAYS'], on: ['sea'], c: "Russia says it struck two cargo ships in the Black Sea south and south-west of Odesa and claims they carried military equipment for Ukraine. Nobody else has confirmed the strike or the cargo." },
+    { t: 'Thu 3 Dec', a: 'hour not given', b: ['strike', 'FOUR MORE DEAD IN KYIV'], on: ['kyiv'], c: "Another Russian strike on Kyiv killed four people, Mayor Vitali Klitschko said. President Zelensky said drones had been over Kyiv and the region throughout the day." }
+  ];
+  var rI = 0, rTimer = null;
+  function drawStep() {
+    var s = STEPS[rI];
+    $('rClock').textContent = s.t; $('rClock2').textContent = s.a;
+    $('badge').setAttribute('fill', COL[s.b[0]]); $('badgeT').textContent = s.b[1];
+    $('rCap').textContent = 'Step ' + (rI + 1) + ' of ' + STEPS.length + '. ' + s.c;
+    Object.keys(CITY).forEach(function (k) {
+      var on = s.on.indexOf(k) >= 0;
+      CITY[k].ring.setAttribute('opacity', on ? 0.9 : 0);
+      CITY[k].dot.setAttribute('fill', on ? '#ff5252' : '#5d8fc4');
+      CITY[k].dot.setAttribute('r', on ? 6.5 : 5);
+    });
+    Object.keys(ARROW).forEach(function (k) { ARROW[k].setAttribute('opacity', (s.ar || []).indexOf(k) >= 0 ? 0.9 : 0); });
+  }
+  function stopPlay() { if (rTimer) { clearInterval(rTimer); rTimer = null; } $('rPlay').innerHTML = '&#9654; Play'; }
+  $('rPlay').onclick = function () {
+    if (rTimer) { stopPlay(); return; }
+    if (rI >= STEPS.length - 1) rI = -1;
+    $('rPlay').innerHTML = '&#10074;&#10074; Pause';
+    rI++; drawStep();
+    rTimer = setInterval(function () { if (rI >= STEPS.length - 1) { stopPlay(); return; } rI++; drawStep(); }, 4200);
+  };
+  $('rNext').onclick = function () { stopPlay(); rI = Math.min(STEPS.length - 1, rI + 1); drawStep(); };
+  $('rPrev').onclick = function () { stopPlay(); rI = Math.max(0, rI - 1); drawStep(); };
+  Object.keys(CITY).forEach(function (k) {
+    CITY[k].dot.addEventListener('click', function () {
+      stopPlay();
+      for (var i = STEPS.length - 1; i >= 0; i--) { if (STEPS[i].on.indexOf(k) >= 0) { rI = i; break; } }
+      drawStep();
+    });
+  });
+  drawStep();
+  $('rCap').textContent = 'Press Play to step through the three days, or click a dot. Kyiv is 7 hours ahead of Eastern time.';
+
+  // ---- hero right: the globe ----
+  var gcap = $('gcap'), G = null;
+  var P = { Kyi: { lat: 50.45, lon: 30.52, t: "Kyiv, Ukraine's capital. Hit on Tuesday night, in daylight on Wednesday and again on Thursday. The German embassy and the National Opera are both in the city centre." },
+            Kha: { lat: 49.99, lon: 36.23, t: "Kharkiv, Ukraine's second city, about 410 kilometres (255 miles) east of Kyiv and about 30 kilometres from the Russian border. The bus station strike here killed six." },
+            Sea: { lat: 45.7, lon: 30.9, t: "The Black Sea off Odesa, Ukraine's main port. Russia says it hit two cargo ships here. Not confirmed by anyone else." },
+            Mos: { lat: 55.75, lon: 37.62, t: "Moscow, about 750 kilometres (470 miles) north-east of Kyiv. Russia says Ukraine's drones were shot down over more than 20 of its regions." } };
+  var KEYS = ['Kyi', 'Kha', 'Sea', 'Mos'];
+  try {
+    G = WorldGlobe($('globe'), { lat: 49, lon: 33, spin: 0,
+      markers: [{ lat: P.Kyi.lat, lon: P.Kyi.lon, color: '#ff5252', title: 'Kyiv: embassy and opera damaged', label: 'Kyiv', key: 'Kyi' },
+                { lat: P.Kha.lat, lon: P.Kha.lon, color: '#ffd36b', title: 'Kharkiv: bus station hit', key: 'Kha' },
+                { lat: P.Sea.lat, lon: P.Sea.lon, color: '#8fd3c2', title: 'Black Sea: Russia says it hit two ships', key: 'Sea' },
+                { lat: P.Mos.lat, lon: P.Mos.lon, color: '#b388ff', title: 'Moscow', key: 'Mos' }],
+      onPick: function (m) { if (m && P[m.key]) show(m.key); } });
+  } catch (e) { gcap.textContent = "The globe could not load in this browser. Kyiv is in northern Ukraine; Kharkiv is about 410 kilometres to its east, near the Russian border."; }
+  function show(k) {
+    KEYS.forEach(function (x) { $('g' + x).classList.toggle('on', x === k); });
+    gcap.textContent = P[k].t;
+    if (G && G.focus) { try { G.focus(P[k].lat, P[k].lon); } catch (e) {} }
+  }
+  KEYS.forEach(function (k) { $('g' + k).onclick = function () { show(k); }; });
+
+  // ---- toll bars ----
+  var TOLLS = [
+    { n: 24, who: 'All Ukraine: Agence France-Presse', col: '#ff5252', d: "At least 24 across Ukraine, including 10 in Kyiv and six in Kharkiv. Agence France-Presse figure, carried by Al Jazeera." },
+    { n: 21, who: 'All Ukraine: Reuters', col: '#ff8a80', d: "At least 21 across Ukraine. Reuters figure, carried by CBC News and others." },
+    { n: 10, who: 'Kyiv: emergency service', col: '#ffd36b', d: "Kyiv's emergency service said 10 were killed in the city." },
+    { n: 9, who: 'Kyiv: the mayor', col: '#ffd36b', d: "Mayor Vitali Klitschko said nine dead and 59 injured in Kyiv." },
+    { n: 8, who: 'Kyiv: President Zelensky', col: '#ffd36b', d: "President Zelensky said strikes through the day killed eight in Kyiv and wounded dozens." },
+    { n: 6, who: 'Kharkiv: bus station', col: '#8fd3c2', d: "Six killed at the Kharkiv bus station, with at least 13 wounded. This number is the same in every report checked." }
+  ];
+  var tollsEl = $('tolls');
+  TOLLS.forEach(function (t, i) {
+    var row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:8px;margin:3px 0;cursor:pointer;font-size:11.5px;color:#cfe0f5';
+    row.innerHTML = '<span style="flex:0 0 150px;text-align:right">' + t.who + '</span>' +
+      '<span style="flex:1;background:rgba(255,255,255,.1);border-radius:4px;height:12px;overflow:hidden"><i style="display:block;height:12px;width:0;background:' + t.col + ';border-radius:4px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)"></i></span>' +
+      '<b style="flex:0 0 22px;color:#fff">' + t.n + '</b>';
+    row.onclick = function () { $('tollcap').textContent = t.d; };
+    tollsEl.appendChild(row);
+    setTimeout(function () { row.querySelector('i').style.width = (t.n / 24 * 100) + '%'; }, 120 + i * 90);
+  });
+
+  // ---- "What is known, and what is not" ----
+  var TL = [
+    { k: 'now', name: 'The strikes', when: 'Confirmed: Wednesday 2 December, in daylight', d: "Ukrainian officials and several news agencies report missile and drone strikes on Kyiv, Kharkiv and other places during the day. The reports checked do not give exact hours." },
+    { k: 'open', name: 'Final toll', when: 'Not settled: 21 to 24', d: "Reuters says at least 21 dead, Agence France-Presse at least 24. Counts for Kyiv alone run from eight to 10. Tolls often change as rescue work ends." },
+    { k: 'now', name: 'Embassy and opera', when: 'Confirmed by Germany and Ukraine', d: "Germany's foreign ministry said a drone came down in the direct vicinity of its embassy. Photographs show burnt-out cars at the entrance. The National Opera building was damaged. No embassy staff were reported hurt." },
+    { k: 'open', name: 'How many missiles', when: 'Not found in this scan', d: "Ukraine's air force normally publishes how many missiles and drones Russia launched. No count for Wednesday's daytime attack was found in the reports checked." },
+    { k: 'open', name: "Russia's claims", when: 'Not confirmed', d: "Russia says it shot down 918 Ukrainian drones overnight into Thursday and hit two cargo ships carrying military equipment near Odesa. Both are its own statements." },
+    { k: 'step', name: 'Diplomats in Kyiv', when: 'Watching: no embassy reported leaving', d: "Russia has again told foreign governments to move their diplomats out of Kyiv. Germany says it will keep supporting Ukraine. Whether any country pulls staff out is the thing to watch. This page cannot know: check World Pulse." }
+  ];
+  var tl = $('tl'), dots = [];
+  TL.forEach(function (s, i) {
+    var x = 5 + i * (90 / (TL.length - 1));
+    var dd = document.createElement('div'); dd.className = 'dot ' + s.k; dd.style.left = x + '%'; tl.appendChild(dd);
+    var lab = document.createElement('div'); lab.className = 'lab ' + (i % 2 ? 'down' : 'up'); lab.style.left = x + '%'; lab.textContent = s.name; tl.appendChild(lab);
+    dd.addEventListener('click', function () {
+      dots.forEach(function (o) { o.classList.remove('sel'); }); dd.classList.add('sel');
+      $('tltip').innerHTML = '<b>' + s.when + '</b> &middot; ' + s.d;
+    });
+    dots.push(dd);
+  });
+
+  // ---- what is next ----
+  var UP = [
+    { k: 'Nvidia boss: Senate', t: Date.UTC(2026, 11, 3, 15, 0), end: Date.UTC(2026, 11, 3, 23, 0), when: 'Thursday 3 December, 10 am Eastern.', d: "Jensen Huang answers questions in public for the first time, before the Senate Banking Committee. He is the only witness. Senators are expected to ask about Nvidia chips reaching China." },
+    { k: 'Secret satellite launch', t: Date.UTC(2026, 11, 3, 20, 16), end: Date.UTC(2026, 11, 5, 0, 0), when: 'Thursday 3 December, 12:16 pm Pacific, by one listing. Others say Friday at 12:02 pm Pacific.', d: "A SpaceX Falcon 9 from Vandenberg in California with the NROL-132 satellite for the National Reconnaissance Office, the United States spy satellite agency. Listings disagree on the day." },
+    { k: 'Israel deadline', t: Date.UTC(2026, 11, 6, 22, 0), end: Date.UTC(2026, 11, 7, 12, 0), when: 'Sunday 6 December, end of the day in Israel.', d: "Gadi Eisenkot's 28 days to form a government run out. His bloc is counted at 48 of the 61 seats he needs. Six lawmakers have just broken with Naftali Bennett to talk to him directly. The president could extend the deadline to about 20 December." },
+    { k: 'Starship Flight 16', t: Date.UTC(2026, 11, 10, 0, 0), end: Date.UTC(2026, 11, 31, 0, 0), when: 'No earlier than 10 December, per a Wikipedia listing. Not announced by SpaceX.', d: "SpaceX's sixteenth Starship test flight, with Ship 43 and Booster 23. The Federal Aviation Administration has not cleared it. Other listings say only December, and that it could slip into early 2027." }
+  ];
+  var selU = 0, agEl = $('agenda');
+  UP.forEach(function (u, i) {
+    var b = document.createElement('button'); b.className = 'ag' + (i === selU ? ' on' : ''); b.textContent = u.k;
+    b.onclick = function () { selU = i; agEl.querySelectorAll('.ag').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); tick(); };
+    agEl.appendChild(b);
+  });
+  function hms(ms) { var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400); return (d ? d + 'd ' : '') + String(Math.floor(s % 86400 / 3600)).padStart(2, '0') + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  function tick() {
+    var now = Date.now(), u = UP[selU], cd = $('cd');
+    $('clock').textContent = fmt(now, { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', second: '2-digit' }) + ' Eastern';
+    $('agtip').textContent = u.d;
+    $('cdw').textContent = 'Counting to ' + fmt(u.t, { year: 'numeric', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + ' Eastern. ' + u.when;
+    if (now < u.t) { cd.textContent = hms(u.t - now); cd.style.fontSize = '40px'; }
+    else if (now < u.end) { cd.textContent = 'Time has come: what happened is not on this page'; cd.style.fontSize = '20px'; }
+    else { cd.textContent = 'Passed: check World Pulse for the result'; cd.style.fontSize = '20px'; }
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---- stories grid ----
+  var CATS = {
+    space: ['#3949ab', 'Space'], tech: ['#1f6fb5', 'Tech and science'], mil: ['#b3261e', 'Iran and military'], war: ['#6b6b6b', 'Wars and spying'],
+    money: ['#6a3fb5', 'Money'], health: ['#c77700', 'Health'], acc: ['#00796b', 'Accidents and weather'], world: ['#0d2b4e', 'World politics']
+  };
+  var STATUS = { upd: ['#1f6fb5', 'UPDATED'], neu: ['#2e7d32', 'NEW'], un: ['#c62828', 'UNPROVEN'], same: ['#8a96a3', 'NO CHANGE'], res: ['#ef6c00', 'RESULT'] };
+  var STORIES = [
+    { c: 'war', s: 'upd', h: "Russia strikes Ukraine in daylight; at least 21 dead", p: "The headline: a bus station, the German embassy, the opera.", more: ["Reuters: at least 21 dead. Agence France-Presse: at least 24.", "Russia again told foreign diplomats to leave Kyiv.", "Thursday: four more killed in Kyiv, the mayor said. Russia claims it shot down 918 Ukrainian drones overnight."] },
+    { c: 'world', s: 'res', h: "Kim Jong Un leaves Beijing", p: "Result: he left by train on Wednesday afternoon.", more: ["North Korea's state news agency says he went first to the port city of Tianjin.", "South Korean media believe he is heading home; his arrival is not confirmed.", "He told Xi Jinping that China is his top foreign policy priority. Xi pledged more trade and cross-border building projects."] },
+    { c: 'tech', s: 'upd', h: "UK: Universal Credit website is back after a week", p: "Other benefit services are still offline.", more: ["The department warns access may come and go at first.", "State pension, disability benefit and death-reporting services are still down.", "Payments continue as normal."] },
+    { c: 'world', s: 'upd', h: "Senate sends the second Epstein files bill to Trump", p: "Passed without a recorded vote on Wednesday.", more: ["The House passed it 419 to 4 the day before.", "It lets victims, state attorneys general and members of Congress sue over withheld records.", "The White House did not say whether he will sign it."] },
+    { c: 'world', s: 'neu', h: "US Supreme Court weighs bans on AR-15 rifles", p: "Outlets disagree on which way the court leaned.", more: ["The cases come from Cook County, Illinois, and Connecticut.", "ABC News and the Washington Post: the bans look likely to fall. CBS News: closely split.", "Two justices floated a middle path: no outright bans, heavy limits allowed. Ruling by the summer."] },
+    { c: 'money', s: 'upd', h: "Nvidia's Jensen Huang faces the Senate in public today", p: "10 am Eastern, after this scan.", more: ["He is the only witness before the Senate Banking Committee.", "His written remarks say he did not believe a company called MegaSpeed was diverting chips to China.", "Nvidia shares fell about 3.2 percent on Wednesday."] },
+    { c: 'mil', s: 'upd', h: "Hormuz: a gas tanker is hit; Trump says no deal is needed", p: "Iran claims another tanker exploded on a mine.", more: ["A British navy office reported a gas tanker hit by an unknown projectile on Wednesday.", "Iran's claim of a tanker on a mine on Thursday is not confirmed by anyone else.", "Trump: the United States no longer needs an agreement, and the blockade stays. Brent crude is near 95 to 96 dollars."] },
+    { c: 'mil', s: 'upd', h: "Missile debris hits a Riyadh office tower; four hurt", p: "Saudi Arabia shot down a Houthi missile over the capital.", more: ["The injured are two Saudis and two Egyptians, the Civil Defense said.", "On Wednesday the coalition reported shooting down drones and missiles aimed at Riyadh, the west and Jazan.", "The Houthis say Saudi jets made 124 strikes on Yemen on Wednesday; their own count."] },
+    { c: 'space', s: 'neu', h: "Gaia telescope: biggest map of the Milky Way released", p: "About 2.8 billion stars and other objects.", more: ["The European Space Agency published the fourth data release on Wednesday.", "Early finds include 23 dormant black holes and several thousand possible planets.", "The telescope stopped observing in 2025; one more release is planned."] },
+    { c: 'space', s: 'upd', h: "China space weapon: embassy says it is not aware of a test", p: "Analysts are puzzled that nobody saw it.", more: ["Reuters' sources: launched months ago, tested in late October, no debris.", "One astronomer called it not a game changer.", "What exactly was tested is still unclear."] },
+    { c: 'acc', s: 'upd', h: "Southern California storm: one man presumed dead", p: "A debris flow hit a home in Ventura County.", more: ["Firefighters there rescued nearly 200 people in 13 incidents.", "The governor declared a state of emergency for Los Angeles and Ventura counties.", "The heavy rain has moved on; soaked hillsides can still slide."] },
+    { c: 'world', s: 'upd', h: "Israel: six lawmakers break with Bennett to deal with Eisenkot", p: "Deadline on Sunday.", more: ["Bennett had ruled out a minority government leaning on an Arab party. He says he is staying.", "No deal yet with the ultra-Orthodox party over army service.", "The bloc is still counted at 48 of 61 seats."] },
+    { c: 'world', s: 'upd', h: "Spain: Feijoo and the Vox leader meet for the first time", p: "Small teams will negotiate a programme.", more: ["They met at a Madrid hotel on Wednesday.", "The People's Party says talks are at an early stage.", "They disagree on how much power the regions should keep."] },
+    { c: 'health', s: 'upd', h: "Measles: Wisconsin baby dies; national count of deaths doubles to 12", p: "The baby was infected before birth.", more: ["It is Wisconsin's fourth measles death in its outbreak.", "The Centers for Disease Control and Prevention count rose from six to 12; states report 15.", "Wisconsin has 1,143 cases; the country had 6,039 on 24 November."] },
+    { c: 'money', s: 'upd', h: "Wall Street mixed; Dow up, Nasdaq down", p: "Nvidia weighed on technology shares.", more: ["Dow up 0.63 percent to 51,262.14; Standard and Poor's 500 down 0.04 percent to 7,401.26; Nasdaq down 0.45 percent to 24,689.01.", "Anthropic rose 0.92 percent to 111.78 dollars, a fifth day of gains.", "Berkshire Hathaway shares closed up 0.4 percent on the first day after Warren Buffett's death, one report says."] },
+    { c: 'money', s: 'upd', h: "Bitcoin slips back under 60,000 dollars", p: "One report: lowest close since 20 November.", more: ["Closes reported: 58,857 dollars by one source, about 59,444 by another.", "The 10-year United States bond rate is about 5.08 percent.", "No funeral has been announced for Warren Buffett; a memorial comes at the next annual meeting."] },
+    { c: 'acc', s: 'neu', h: "Philippines: landslide buries a house, four killed", p: "A three-month-old baby is among the dead.", more: ["It happened on Tuesday on the island province of Catanduanes.", "Heavy rain came from a weather front, not a typhoon.", "Two outlets report it."] },
+    { c: 'tech', s: 'un', h: "Accenture and Foxconn reported hit by ransomware", p: "Found on smaller technology sites only.", more: ["Both are said to have confirmed a security incident.", "Gangs claim 35 and 12 gigabytes of data and a 15 million dollar demand.", "No major outlet or company statement found in this scan."] },
+    { c: 'acc', s: 'un', h: "Afghanistan school blast: United Nations says 11 children died", p: "One outlet only; the ministry count is 10.", more: ["The United Nations figure also has more than 150 injured.", "Officials said the blast seemed to start in a nearby store of mining explosives.", "It happened on 28 November near Asadabad."] },
+    { c: 'space', s: 'same', h: "SpaceX: launch listings disagree; Starship still undated", p: "Secret satellite: Thursday or Friday.", more: ["One site says Thursday 12:16 pm Pacific, others Friday 12:02 pm.", "A second Falcon 9 with a Canadian radar satellite is listed for Friday.", "Starship Flight 16: no date from SpaceX and no clearance yet."] },
+    { c: 'health', s: 'same', h: "Ebola, the Learjet report, Estonia, Canada, Sarkozy: nothing new", p: "No earthquake of magnitude 6 or more in the past day.", more: ["Ebola in Congo: still 12,366 cases and 6,082 deaths logged.", "Still no first report on the Florida Learjet crash.", "The largest quake was a magnitude 5.7 aftershock in Alaska's Aleutian Islands."] }
+  ];
+  var chips = $('chips'), grid = $('grid'), active = 'all';
+  function chip(key, label, col) {
+    var b = document.createElement('button'); b.className = 'chip' + (key === 'all' ? ' on' : '');
+    b.innerHTML = (col ? '<i style="background:' + col + '"></i>' : '') + label;
+    b.onclick = function () { active = key; chips.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('on'); }); b.classList.add('on'); render(); };
+    chips.appendChild(b);
+  }
+  chip('all', 'All');
+  Object.keys(CATS).forEach(function (k) { chip(k, CATS[k][1], CATS[k][0]); });
+  function render() {
+    grid.innerHTML = '';
+    STORIES.filter(function (s) { return active === 'all' || s.c === active; }).forEach(function (s, i) {
+      var e = document.createElement('div'); e.className = 'story'; e.style.borderLeftColor = CATS[s.c][0];
+      e.innerHTML = '<div class="meta"><span class="cat" style="color:' + CATS[s.c][0] + '">' + CATS[s.c][1] + '</span>' +
+        '<span class="tag" style="background:' + STATUS[s.s][0] + '">' + STATUS[s.s][1] + '</span></div>' +
+        '<h4>' + s.h + '</h4><p>' + s.p + '</p><div class="more"><ul><li>' + s.more.join('</li><li>') + '</li></ul></div>' +
+        '<div class="hint">Click for details</div>';
+      e.onclick = function () { e.classList.toggle('open'); e.querySelector('.hint').textContent = e.classList.contains('open') ? 'Click to close' : 'Click for details'; };
+      grid.appendChild(e);
+      setTimeout(function () { e.classList.add('in'); }, 60 * i);
+    });
+  }
+  render();
+
+  var tick2 = $('ticker'), tt = STORIES.map(function (s) { return '<b>&#9679;</b>' + s.h; }).join('');
+  tick2.innerHTML = tt + tt;
+
+  // ---- week strip (Eastern days, 28 Nov to 3 Dec; day 31 means 1 Dec, 32 means 2 Dec, 33 means 3 Dec) ----
+  var strip = $('strip'), D0 = 28, D1 = 34, rowY = 22;
+  for (var dd2 = D0; dd2 <= D1; dd2++) {
+    var dv = document.createElement('div'); dv.className = 'day'; dv.style.left = ((dd2 - D0) / (D1 - D0) * 100) + '%';
+    var dt = new Date(Date.UTC(2026, 10, dd2));
+    dv.textContent = dd2 < D1 ? dt.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }) + ' ' + dt.getUTCDate() : ''; strip.appendChild(dv);
+  }
+  var row = 0, items = [
+    { c: 'war', h: "Russia's daylight strikes on Kyiv and Kharkiv", d: [32, 1, 32, 11, 1] },
+    { c: 'war', h: "Ukraine's drones over Russia (Russia says 918 shot down)", d: [32, 15, 32, 23, 1] },
+    { c: 'war', h: "Another strike on Kyiv kills four", d: [33, 0, 33, 6, 1] },
+    { c: 'war', h: "Russia strikes Kyiv overnight", d: [31, 0, 31, 3, 1] },
+    { c: 'world', h: "Kim Jong Un's state visit to China; he left Beijing on Wednesday", d: [30, 7, 32, 4, 1] },
+    { c: 'tech', h: "UK benefits department offline after a cyberattack; Universal Credit back on Wednesday", d: [28, 0, 32, 8, 1] },
+    { c: 'world', h: "Senate passes the second Epstein files bill", d: [32, 12, 32, 18, 1] },
+    { c: 'world', h: "House passes the second Epstein files bill, 419 to 4", d: [31, 14, 31, 19, 1] },
+    { c: 'world', h: "Supreme Court hears the AR-15 ban cases", d: [32, 10, 32, 13, 1] },
+    { c: 'space', h: "Gaia's fourth data release is published", d: [32, 5, 32, 9, 1] },
+    { c: 'money', h: "Wall Street's Wednesday session: mixed", d: [32, 9.5, 32, 16, 0] },
+    { c: 'mil', h: "Houthi drones and missiles shot down over Saudi Arabia", d: [32, 3, 32, 16, 1] },
+    { c: 'mil', h: "Missile debris hits a Riyadh tower, four hurt", d: [33, 0, 33, 5, 1] },
+    { c: 'mil', h: "Hormuz: gas tanker hit; Iran claims more tankers on mines", d: [31, 12, 33, 5, 1] },
+    { c: 'world', h: "Feijoo and the Vox leader meet in Madrid", d: [32, 5, 32, 11, 1] },
+    { c: 'world', h: "Six lawmakers break with Bennett in Israel", d: [32, 12, 33, 4, 1] },
+    { c: 'acc', h: "Southern California storm and flood emergency", d: [31, 6, 32, 12, 1] },
+    { c: 'acc', h: "Philippines landslide kills four", d: [31, 0, 31, 8, 1] },
+    { c: 'money', h: "Warren Buffett's death is announced (hour not given)", d: [31, 16, 31, 21, 1] },
+    { c: 'money', h: "Jensen Huang questioned in the House for nearly 12 hours", d: [31, 9, 31, 21, 1] },
+    { c: 'acc', h: "Magnitude 6.8 quake, Chiapas, Mexico", d: [30, 8.6, 30, 9.1, 0] },
+    { c: 'acc', h: "Magnitude 7.4 quake in the Aleutians; tsunami alert for about two hours", d: [29, 22.1, 30, 0.2, 0] },
+    { c: 'world', h: "Spain votes; conservatives win", d: [29, 3, 29, 17, 1] },
+    { c: 'acc', h: "Magnitude 6.7 quake off Russia's Kamchatka", d: [28, 8.25, 28, 9, 0] }];
+  items.sort(function (a, b) { return (a.d[0] * 24 + a.d[1]) - (b.d[0] * 24 + b.d[1]); });
+  items.forEach(function (s) {
+    var a = ((s.d[0] - D0) * 24 + s.d[1]) / ((D1 - D0) * 24) * 100, b = ((s.d[2] - D0) * 24 + s.d[3]) / ((D1 - D0) * 24) * 100;
+    a = Math.max(0, a);
+    var ev = document.createElement('div'); ev.className = 'ev' + (s.d[4] ? ' approx' : '');
+    ev.style.left = a + '%'; ev.style.width = Math.max(0.8, b - a) + '%'; ev.style.top = (rowY + row * 13) + 'px'; ev.style.background = CATS[s.c][0];
+    ev.onmouseenter = function () { $('striptip').innerHTML = '<b style="color:' + CATS[s.c][0] + '">' + CATS[s.c][1] + ':</b> ' + s.h + (s.d[4] ? ' <i>(only the day is known)</i>' : ''); };
+    strip.appendChild(ev); row++;
+  });
+  strip.style.height = (rowY + row * 13 + 30) + 'px';
+})();
+</script>
+<style id="theme-toggle-style">/* theme-toggle-v3 */
+html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }
+html.dark body { background: #ffffff; }
+html.dark img, html.dark video, html.dark picture, html.dark canvas { filter: invert(1) hue-rotate(180deg); }
+#theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 2147483000; padding: 6px 12px;
+  border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; color: #1e3a8a;
+  font: 600 12px 'Segoe UI', Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#theme-toggle:hover { background: #eef3ff; }
+@media print { #theme-toggle { display: none; } }
+</style>
+<button id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
+<script id="theme-toggle-script">
+(function () {
+  var root = document.documentElement, key = 'theme:' + location.pathname;
+  var btn = document.getElementById('theme-toggle');
+  function set(dark) {
+    root.classList.toggle('dark', dark);
+    if (btn) { btn.textContent = dark ? 'Light' : 'Dark'; }
+  }
+  var h = /theme=(dark|light)/.exec(location.hash || '');
+  if (h) { set(h[1] === 'dark'); try { localStorage.setItem(key, h[1]); } catch (e) {} }
+  else { try { set(localStorage.getItem(key) === 'dark'); } catch (e) { set(false); } }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      set(dark);
+      try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>
