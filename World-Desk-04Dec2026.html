@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Desk 4 Dec</title>
+<style>
+  :root {
+    --ink: #13202f; --ink2: #3c4a5a; --muted: #6b7887; --line: #dbe2ea; --bg: #f6f8fb; --card: #ffffff;
+    --blue: #1f6fb5; --red: #b3261e; --grey: #6b6b6b; --purple: #6a3fb5; --amber: #c77700; --teal: #00796b;
+    --green: #2e7d32; --navy: #0d2b4e; --sky: #e8f1fb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", Arial, Helvetica, sans-serif; line-height: 1.45; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+  .mast { background: var(--navy); color: #fff; padding: 18px 0 14px; }
+  .mast .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .brand { font-size: 28px; font-weight: 800; letter-spacing: .5px; }
+  .brand small { font-size: 13px; font-weight: 500; opacity: .75; margin-left: 10px; letter-spacing: 0; }
+  .clock { font-size: 13px; opacity: .9; font-variant-numeric: tabular-nums; }
+  .ticker { background: #0a2240; color: #cfe0f5; font-size: 13px; overflow: hidden; white-space: nowrap; border-top: 1px solid #1d3b60; }
+  .ticker span { display: inline-block; padding: 7px 0; animation: tick 80s linear infinite; }
+  .ticker b { color: #fff; margin: 0 6px 0 28px; }
+  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .hero { background: linear-gradient(180deg, #050b1a 0%, #0d2b4e 60%, #163d6b 100%); color: #fff; padding: 26px 0 30px; }
+  .kicker { display: inline-block; background: #ff5252; color: #fff; font-weight: 800; font-size: 12px; letter-spacing: 1px; padding: 3px 9px; border-radius: 4px; }
+  .hero h1 { font-size: 34px; margin: 10px 0 6px; line-height: 1.15; }
+  .hero p.dek { font-size: 16px; opacity: .92; margin: 0 0 18px; max-width: 860px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 26px; } }
+  .panel { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 14px; }
+  .panel h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #9cc3ec; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+  @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat { background: rgba(255,255,255,.08); border-radius: 10px; padding: 10px; }
+  .stat .n { font-size: 22px; font-weight: 800; }
+  .stat .l { font-size: 11.5px; opacity: .85; }
+  .btn { cursor: pointer; border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fff; border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 600; }
+  .btn.on { background: #fff; color: var(--navy); }
+  .cap { font-size: 13px; min-height: 40px; margin-top: 8px; background: rgba(255,255,255,.08); border-radius: 8px; padding: 8px 10px; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+
+  .scalebar { margin-top: 10px; }
+  .sbrow { display: grid; grid-template-columns: 170px 1fr 86px; align-items: center; gap: 8px; font-size: 12.5px; margin-bottom: 7px; }
+  .sbrow .trk { height: 16px; background: rgba(255,255,255,.08); border-radius: 5px; overflow: hidden; }
+  .sbrow .fil { height: 100%; width: 0; border-radius: 5px; transition: width 1.3s cubic-bezier(.2,.8,.2,1); }
+  .sbrow .v { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+
+  section { padding: 26px 0 6px; }
+  h2 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+
+  .tl { position: relative; height: 120px; margin: 10px 8px 0; }
+  .tl .rail { position: absolute; left: 0; right: 0; top: 54px; height: 8px; background: #e3e9f0; border-radius: 4px; }
+  .tl .dot { position: absolute; top: 49px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #aab6c3; cursor: pointer; }
+  .tl .dot.now { background: var(--green); } .tl .dot.step { background: var(--blue); } .tl .dot.open { background: var(--purple); }
+  .tl .dot.next { background: #ffb300; animation: pulse 1.6s infinite; }
+  .tl .dot.sel { transform: scale(1.3); }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,179,0,.6); } 100% { box-shadow: 0 0 0 12px rgba(255,179,0,0); } }
+  .tl .lab { position: absolute; font-size: 11px; color: var(--ink2); transform: translateX(-50%); white-space: nowrap; }
+  .tl .lab.up { top: 18px; } .tl .lab.down { top: 76px; }
+  .tip { margin-top: 12px; background: var(--sky); border-left: 4px solid var(--blue); padding: 10px 12px; border-radius: 6px; font-size: 14px; min-height: 44px; }
+  @media (max-width: 640px) { .tl .lab { font-size: 9.5px; } }
+
+  .count { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 1px; color: var(--navy); }
+  .agenda { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .ag { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+  .ag.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .rumour { border: 2px dashed #c62828; background: #fff6f5; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .5px; padding: 2px 8px; border-radius: 999px; color: #fff; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+  .chip { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; color: var(--ink2); }
+  .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .story { background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--blue); border-radius: 10px; padding: 14px; cursor: pointer; transition: transform .2s, box-shadow .2s; opacity: 0; transform: translateY(12px); }
+  .story.in { opacity: 1; transform: none; }
+  .story:hover { box-shadow: 0 6px 18px rgba(16,40,70,.12); transform: translateY(-2px); }
+  .story h4 { margin: 6px 0 4px; font-size: 16px; }
+  .story p { margin: 0; font-size: 13.5px; color: var(--ink2); }
+  .story .more { max-height: 0; overflow: hidden; transition: max-height .4s; font-size: 13px; color: var(--ink2); }
+  .story.open .more { max-height: 360px; }
+  .story .more ul { margin: 8px 0 4px; padding-left: 18px; }
+  .story .meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .story .cat { font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+  .story .hint { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+
+  .strip { position: relative; height: 210px; }
+  .strip .day { position: absolute; top: 0; bottom: 22px; border-left: 1px solid var(--line); font-size: 11.5px; color: var(--muted); padding-left: 4px; }
+  .strip .ev { position: absolute; height: 12px; border-radius: 6px; cursor: pointer; }
+  .strip .ev.approx { opacity: .45; }
+  .strip .ev:hover { outline: 2px solid var(--ink); }
+  .striptip { font-size: 13px; color: var(--ink2); min-height: 20px; }
+
+  footer { margin: 34px 0 0; padding: 18px 0 30px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  footer ul { padding-left: 18px; margin: 6px 0; columns: 2; }
+  @media (max-width: 700px) { footer ul { columns: 1; } }
+
+  /* hero visual */
+  .lifedot { cursor: pointer; }
+  .gap { position: relative; height: 62px; margin: 14px 6px 0; }
+  .gap .rail { position: absolute; left: 0; right: 0; top: 26px; height: 8px; background: rgba(255,255,255,.1); border-radius: 4px; }
+  .gap .fill { position: absolute; left: 0; top: 26px; height: 8px; width: 0; background: linear-gradient(90deg,#8fd3c2,#ffd36b); border-radius: 4px; transition: width 1.6s cubic-bezier(.2,.8,.2,1); }
+  .gap .pt { position: absolute; top: 20px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; border: 3px solid #fff; cursor: pointer; }
+  .gap .yl { position: absolute; top: 0; font-size: 11.5px; font-weight: 700; transform: translateX(-50%); white-space: nowrap; color: #cfe0f5; }
+  .gap .yl.b { top: 46px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="mast">
+  <div class="wrap">
+    <div class="brand">World Desk <small>Howard's personal news, checked against the sources &middot; <a href="World-Pulse.html" style="color:#ffd36b">World Pulse home</a></small></div>
+    <div class="clock" id="clock">loading clock</div>
+  </div>
+</div>
+<div class="ticker"><span id="ticker"></span></div>
+
+<!-- HERO: THE ENCRYPTION SCARE -->
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker">HEADLINE &middot; TECH AND MONEY</span>
+    <h1>United States agencies say AI has found weaknesses in some of today's encryption. Bitcoin drops about 12 percent; security shares jump</h1>
+    <p class="dek">Encryption is the maths that scrambles data so only the right person can read it. On Wednesday three United States government offices said American artificial intelligence (AI) companies had told them of discoveries that affect the security of some encryption in use today. They also said there is no immediate and widespread threat, and they did not say which kinds are affected. On Thursday the markets reacted anyway: Bitcoin, which relies on that kind of maths, fell from above 59,000 dollars to nearly 51,000, and shares of companies that sell security software had one of their best days.</p>
+
+    <div class="hero-grid">
+      <div class="panel">
+        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">Replay the scare
+          <span><button class="btn on" id="rPlay">&#9654; Play</button> <button class="btn" id="rPrev">Back</button> <button class="btn" id="rNext">Next</button></span></h3>
+        <svg viewBox="0 0 400 300" id="movers" aria-label="Bars that grow step by step: Bitcoin and crypto shares fall to the left, security shares rise to the right" style="width:100%;max-width:460px;display:block;margin:2px auto 0">
+          <rect x="0" y="0" width="400" height="300" fill="#0b1f38"/>
+          <rect x="8" y="8" width="176" height="40" rx="6" fill="#050b1a" opacity=".85"/>
+          <text id="rClock" x="16" y="26" fill="#fff" font-size="14" font-weight="800">Wed 2 Dec</text>
+          <text id="rClock2" x="16" y="41" fill="#9cc3ec" font-size="9.5">press Play</text>
+          <rect id="badge" x="196" y="6" width="196" height="20" rx="10" fill="#3c4a5a"/>
+          <text id="badgeT" x="294" y="20" fill="#fff" font-size="10.5" font-weight="800" text-anchor="middle">THE WARNING</text>
+          <text x="100" y="66" fill="#ff8a80" font-size="10" font-weight="700" text-anchor="middle" letter-spacing="1">FELL</text>
+          <text x="300" y="66" fill="#8fd3c2" font-size="10" font-weight="700" text-anchor="middle" letter-spacing="1">ROSE</text>
+          <line x1="200" y1="58" x2="200" y2="276" stroke="#5d8fc4" stroke-width="1"/>
+          <g id="bars"></g>
+          <text x="8" y="293" fill="#9cc3ec" font-size="8">Thursday's moves in percent. Bar length is to scale. Click a bar. Sources: Associated Press, CNBC.</text>
+        </svg>
+        <div class="cap" id="rCap">Press Play to step through Wednesday to Friday.</div>
+      </div>
+
+      <div class="panel">
+        <h3>Which locks are in question? (click one)</h3>
+        <svg viewBox="0 0 400 118" id="locks" aria-label="Seven padlocks: five on the agency's check list, one not on it, one replacement" style="width:100%;display:block"></svg>
+        <div class="cap" id="lockcap">The government statement names no method. The five amber locks are the kinds the National Security Agency told system owners to go and look for. That is a check list, not a list of broken locks.</div>
+        <div style="font-size:11.5px;color:#9cc3ec;letter-spacing:1px;text-transform:uppercase;margin:14px 0 0;font-weight:700">Bitcoin's slide in dollars (click a point)</div>
+        <div class="gap" id="gap"><div class="rail"></div><div class="fill" id="gapfill"></div></div>
+        <div class="cap" id="gapcap" style="min-height:34px">The scale runs from 62,000 dollars on the left to 50,000 on the right. Early this year Bitcoin was roughly 97,000, far off the left edge.</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">about 12%</div><div class="l">Bitcoin's fall on Thursday, from above 59,000 dollars to nearly 51,000, the Associated Press reports</div></div>
+      <div class="stat"><div class="n">3 + 8</div><div class="l">three government offices gave the warning; eight technology companies backed it</div></div>
+      <div class="stat"><div class="n">+14.6%</div><div class="l">Palo Alto Networks, a security company, on Thursday. Cloudflare rose 12.5 percent</div></div>
+      <div class="stat"><div class="n">+0.06%</div><div class="l">the Standard and Poor's 500 by the close, after an early fall of about 0.8 percent</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <div class="two">
+      <div>
+        <h2>What is known, and what is not</h2>
+        <p class="sub">Six points. Green is confirmed, blue is expected, purple is not known yet. Click any dot.</p>
+        <div class="card">
+          <div class="tl" id="tl"><div class="rail"></div></div>
+          <div class="tip" id="tltip">Click a dot to see what it means.</div>
+        </div>
+      </div>
+      <div>
+        <h2>Where today's stories are</h2>
+        <p class="sub">Drag the globe to spin it, or press a button.</p>
+        <div class="card" style="background:#0d2b4e;border-color:#0d2b4e;color:#fff">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px" id="gbtns"></div>
+          <canvas id="globe" style="width:100%;max-width:280px;aspect-ratio:1/1;display:block;margin:0 auto;cursor:grab" aria-label="Realistic globe with a dot for each of today's main stories"></canvas>
+          <div class="cap" id="gcap">Real coastlines and today's real day and night line.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="two">
+      <div class="card">
+        <h2 style="font-size:18px">What is next</h2>
+        <p class="sub">Click one. Countdowns run from your clock; once a moment passes, this page cannot know what happened: check World Pulse.</p>
+        <div class="agenda" id="agenda"></div>
+        <div class="count" id="cd" style="margin-top:10px">--</div>
+        <div style="font-size:13px;color:var(--ink2)" id="cdw"></div>
+        <div class="tip" id="agtip"></div>
+      </div>
+      <div class="card rumour">
+        <span class="tag" style="background:#c62828">SECURITY WRITERS' READING</span>
+        <h2 style="font-size:17px;margin-top:8px">Which encryption is weakened</h2>
+        <p style="margin:4px 0 8px;font-size:14px;color:var(--ink2)">One cryptographer says a common family called 256-bit elliptic curves is likely broken or much weaker than thought. He worked that out from the agency's check list. No agency or company has said so.</p>
+        <span class="tag" style="background:#c62828">IRAN'S OWN CLAIM</span>
+        <h2 style="font-size:17px;margin-top:8px">Three more tankers hit mines in the Strait of Hormuz overnight</h2>
+        <p style="margin:4px 0 8px;font-size:14px;color:var(--ink2)">Iran's Revolutionary Guard navy said so on Friday. No ship was named and no maritime authority has confirmed it.</p>
+        <span class="tag" style="background:#c62828">ACCOUNTS CONFLICT</span>
+        <h2 style="font-size:17px;margin-top:8px">Four Syrian officers killed at a Saudi naval base</h2>
+        <p style="margin:4px 0 8px;font-size:14px;color:var(--ink2)">Officials told the Associated Press it was a Houthi strike. Syria's defence ministry and Saudi defence officials called it an accident during an exercise. The Houthis had not claimed it.</p>
+        <span class="tag" style="background:#c62828">COUNTS DIFFER</span>
+        <h2 style="font-size:17px;margin-top:8px">Mauritania boat: 50, 100 or 224</h2>
+        <p style="margin:4px 0 8px;font-size:14px;color:var(--ink2)">The United Nations migration agency says at least 100 dead. A local Senegalese official says 224 missing of 395 on board; some outlets print that as 224 dead.</p>
+        <span class="tag" style="background:#c62828">STILL UNCONFIRMED</span>
+        <h2 style="font-size:17px;margin-top:8px">Older items</h2>
+        <p style="margin:4px 0 0;font-size:14px;color:var(--ink2)">The Russian cargo ship Baltic Leader is presumed sunk off Egypt; no government has confirmed an attack. The Accenture and Foxconn ransomware reports are still on technology sites only. Starship Flight 16 has no date from SpaceX.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The rest of the world today</h2>
+    <p class="sub">From this morning's scan (4 Dec, about 12:00 UTC, Coordinated Universal Time). Filter by topic, click a card for what changed.</p>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <h2>The week at a glance</h2>
+    <p class="sub">Each bar is one story, placed on the day it happened (Eastern). Faded bars: only the day is known. Hover a bar. <a href="timelines/World-Events-Timeline-Update-04Dec2026.svg">Open the full timeline picture</a>.</p>
+    <div class="card">
+      <div class="strip" id="strip"></div>
+      <div class="striptip" id="striptip">&nbsp;</div>
+    </div>
+  </section>
+
+  <footer>
+    <b>Key:</b> AI = artificial intelligence. AP = Associated Press. AR-15 = a type of semi-automatic rifle. CDC = Centers for Disease Control and Prevention. DWP = Department for Work and Pensions (United Kingdom). IBM = International Business Machines. NASA = National Aeronautics and Space Administration. NROL = National Reconnaissance Office Launch. NSA = National Security Agency. NTSB = National Transportation Safety Board. RSA = an older encryption method named after its inventors, Rivest, Shamir and Adleman. UK = United Kingdom. US = United States. USGS = United States Geological Survey. UTC = Coordinated Universal Time.<br>
+    <b>Sources:</b>
+    <ul>
+      <li><a href="https://www.wcvb.com/article/bitcoin-drops-us-stocks-slip-ai-threats-encryption/74601910">Associated Press via WCVB: Bitcoin drops after a warning about AI threats to encryption</a></li>
+      <li><a href="https://www.secureworld.io/industry-news/post-quantum-cryptography-nsa-ai-warning">SecureWorld: decoding the National Security Agency's AI warning</a></li>
+      <li><a href="https://www.newsnationnow.com/business/your-money/bitcoin-crypto-market-encryption-concerns/">NewsNation: crypto market falls over encryption concerns</a></li>
+      <li><a href="https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212014343.html">Associated Press via Yahoo Finance: how the stock indexes fared on Thursday</a></li>
+      <li><a href="https://fortune.com/article/price-of-bitcoin-12-04-2026/">Fortune: price of Bitcoin on 4 December</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/03/anthropic-will-join-the-nasdaq-100-on-dec-21.html">CNBC: Anthropic to join the Nasdaq-100</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/03/jensen-huang-senate-testimony-takeaways.html">CNBC: Jensen Huang hearing takeaways</a></li>
+      <li><a href="http://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-senate-banking-china-ai-chips/">CBS News: Jensen Huang faces sceptical senators</a></li>
+      <li><a href="https://www.ms.now/liveblog/jensen-huang-hearing-senate-nvidia-live-updates">MS NOW: Jensen Huang Senate hearing</a></li>
+      <li><a href="https://www.france24.com/en/europe/20261203-ukraine-launches-hundreds-of-drones-at-russia-as-moscow-hits-black-sea-ships">France 24: Russian strike kills 10 in Kyiv</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/3/four-killed-in-russian-attack-on-kyiv-shopping-centre">Al Jazeera: four killed at a Kyiv shopping centre</a></li>
+      <li><a href="https://www.wsbtv.com/news/world/iran-says-3-tankers/R34ADC7ZIU5X7HEK6TDCQ2VRWI/">Associated Press via WSB-TV: Iran says three tankers struck mines</a></li>
+      <li><a href="https://tribune.com.pk/story/2643862/saudi-led-coalition-intercepts-houthi-cruise-missile-over-riyadh-vows-firm-response">Anadolu Agency via Express Tribune: cruise missile shot down over Riyadh</a></li>
+      <li><a href="https://www.nbcnews.com/world/saudi-arabia/navy-commander-4-syrian-officers-killed-houthi-attack-saudi-arabia-off-rcna612676">Associated Press via NBC News: four Syrian officers killed in Saudi Arabia</a></li>
+      <li><a href="https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261204/n-korean-leader-returns-home-after-state-visit-to-china-kcna">Korea Times: Kim Jong Un returns home</a></li>
+      <li><a href="https://www.jpost.com/israel-news/politics-and-diplomacy/article-916969">Jerusalem Post: Eisenkot's party and the ultra-Orthodox party near a deal</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/3/venezuelan-opposition-figure-edmundo-gonzalez-returns-from-exile">Al Jazeera: Edmundo Gonzalez returns from exile</a></li>
+      <li><a href="https://www.france24.com/en/africa/20261202-at-least-100-dead-as-migrant-boat-attempts-crossing-to-europe-from-senegal">France 24: at least 100 dead as a migrant boat capsizes</a></li>
+      <li><a href="https://www.washingtonpost.com/world/2026/12/01/hezbollah-lebanon-weapons-cabinet-protests-israel/9c910dee-edae-11f1-9a60-dca748881cec_story.html">Washington Post: soldier killed during Hezbollah supporters' protests</a></li>
+      <li><a href="https://www.aljazeera.com/video/newsfeed/2026/12/4/clashes-in-beirut-as-hezbollah-protests-enter-third-day">Al Jazeera: clashes in Beirut, third day</a></li>
+      <li><a href="https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/">NASA: Europa Clipper completes its Earth flyby</a></li>
+      <li><a href="https://www.spacex.com/launches/nrol132">SpaceX: NROL-132 mission page</a></li>
+      <li><a href="https://spacecoastdaily.com/2026/12/spacex-set-for-mda-space-mda-chorus-mission-rocket-launch-from-cape-canaveral-on-friday-december-4/">Space Coast Daily: MDA CHORUS launch on Friday</a></li>
+      <li><a href="https://starlust.org/profile/starship-flight-16/">Starlust: Starship Flight 16</a></li>
+      <li><a href="https://www.timesargus.com/news/world/ebola-death-toll-in-congo-exceeds-6-000-as-health-workers-endure-attacks/article_4582c175-dbe9-5959-8410-38f863882b24.html">Associated Press via Times Argus: Ebola deaths in Congo pass 6,000</a></li>
+      <li><a href="https://www.canada.ca/en/global-affairs/news/2026/12/update-on-the-global-affairs-canada-cyber-security-breach.html">Government of Canada: update on the cyber security breach</a></li>
+      <li><a href="https://www.opb.org/article/2026/12/01/sanctioned-russian-cargo-ship-said-to-have-sunk-off-the-coast-of-egypt-after-coming-under-attack/">Associated Press via OPB: Russian cargo ship said to have sunk off Egypt</a></li>
+      <li><a href="https://www.washingtonexaminer.com/news/white-house/4821660/white-house-jeffrey-epstein-bill-thomas-massie-says-shouldnt-take-long-house-can-override-veto/">Washington Examiner: Trump has not said if he will sign the Epstein bill</a></li>
+      <li><a href="https://www.fxstreet.com/news/us-nonfarm-payrolls-expected-to-rise-in-november-202612040930">FXStreet: November jobs report preview</a></li>
+      <li><a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson">United States Geological Survey: earthquake feed (nothing of magnitude 6 or more in the past day)</a></li>
+    </ul>
+    Facts checked 4 Dec 2026 about 12:00 UTC. The page works out times live from your clock, but it does not fetch news: once a countdown reaches zero it cannot know what happened.
+  </footer>
+</div>
+
+<script src="pulse/world-land.js"></script>
+<script src="pulse/globe.js"></script>
+<script>
+(function () {
+  var ET = 'America/New_York';
+  function fmt(ms, opts) { return new Date(ms).toLocaleString('en-US', Object.assign({ timeZone: ET }, opts)); }
+  function $(id) { return document.getElementById(id); }
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+  // ---- hero left: movers replay ----
+  var BARS = [
+    { n: 'Bitcoin', v: -12, lab: 'about 12% down', step: 2, d: "Bitcoin fell from more than 59,000 dollars on Wednesday afternoon to nearly 51,000 at one point on Thursday, the Associated Press reports. It later pulled back toward 53,000." },
+    { n: 'Strategy', v: -14.7, lab: '14.7% down', step: 3, d: "Strategy is a company that says it owns about 4 percent of all Bitcoin. Its shares fell 14.7 percent." },
+    { n: 'Coinbase', v: -9.8, lab: '9.8% down', step: 3, d: "Coinbase runs a large exchange where people buy and sell Bitcoin and other digital coins. Its shares fell 9.8 percent." },
+    { n: 'Palo Alto Networks', v: 14.6, lab: '14.6% up', step: 4, d: "Palo Alto Networks sells security software. Investors bet that companies will now spend more on protecting data. Up 14.6 percent." },
+    { n: 'Cloudflare', v: 12.5, lab: '12.5% up', step: 4, d: "Cloudflare protects and speeds up websites, and was one of the eight companies that backed the warning. Up 12.5 percent. Its chief executive said: do not underestimate it." },
+    { n: 'IBM', v: 6.2, lab: '6.2% up', step: 4, d: "International Business Machines (IBM) rose 6.2 percent after a bank's note about its quantum computing work." },
+    { n: 'Anthropic', v: 8, lab: '8% up', step: 6, d: "Anthropic, one of the AI companies that backed the warning, rose 8 percent to a record 121.04 dollars. CNBC ties the day to news that it joins the Nasdaq-100 index on 21 December." },
+    { n: 'S&P 500', v: 0.06, lab: '0.06% up', step: 5, d: "The Standard and Poor's 500, the main measure of United States shares, was down about 0.8 percent early and closed up 0.06 percent at 7,405.98. The wider market shrugged it off." }
+  ];
+  var bg = $('bars');
+  BARS.forEach(function (b, i) {
+    var y = 76 + i * 25, w = Math.max(2, Math.abs(b.v) * 8), neg = b.v < 0;
+    b.g = el('g', { opacity: 0.12, 'class': 'lifedot' }, bg);
+    b.r = el('rect', { x: neg ? 200 : 200, y: y, width: 0, height: 15, rx: 3, fill: neg ? '#ff5252' : '#40c9a2' }, b.g);
+    b.x = neg ? 200 - w : 200; b.w = w;
+    var t1 = el('text', { x: neg ? 206 : 194, y: y + 11.5, fill: '#fff', 'font-size': 10.5, 'font-weight': 700, 'text-anchor': neg ? 'start' : 'end' }, b.g); t1.textContent = b.n;
+    var t2 = el('text', { x: neg ? 200 - w - 5 : 200 + w + 5, y: y + 11.5, fill: neg ? '#ff8a80' : '#8fd3c2', 'font-size': 9.5, 'font-weight': 700, 'text-anchor': neg ? 'end' : 'start' }, b.g); t2.textContent = b.lab;
+    if (!neg && w < 10) { t2.setAttribute('x', 212); }
+    b.g.addEventListener('click', function () { stopPlay(); $('rCap').textContent = b.n + ': ' + b.d; });
+  });
+  var COL = { gov: '#1f6fb5', fall: '#b3261e', rise: '#00796b', calm: '#6b6b6b', now: '#c77700' };
+  var STEPS = [
+    { t: 'Wed 2 Dec', a: 'hour not given', b: ['gov', 'THE WARNING'], c: "Three United States government offices, the National Security Agency, the Cybersecurity and Infrastructure Security Agency and the Office of the National Cyber Director, say AI companies have told them of discoveries that affect the security of some encryption in use today. They add that there is no immediate and widespread threat. They name no method and no company." },
+    { t: 'Wed 2 Dec', a: 'same day', b: ['gov', '8 COMPANIES AGREE'], c: "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle back the guidance and say everyone should move to newer encryption as soon as possible. The Associated Press says Anthropic had described a new theoretical method earlier in the week." },
+    { t: 'Thu 3 Dec', a: 'through the day', b: ['fall', 'BITCOIN FALLS'], c: "Bitcoin drops from more than 59,000 dollars to nearly 51,000, about 12 percent. Bitcoin proves who owns each coin with the kind of maths the warning is about. Analysts quoted in the coverage say nobody can break it in practice today." },
+    { t: 'Thu 3 Dec', a: 'stock market hours', b: ['fall', 'CRYPTO SHARES FALL'], c: "Shares tied to Bitcoin follow it down: Strategy falls 14.7 percent and Coinbase 9.8 percent." },
+    { t: 'Thu 3 Dec', a: 'stock market hours', b: ['rise', 'SECURITY SHARES JUMP'], c: "Investors expect a wave of spending on new protection. Palo Alto Networks rises 14.6 percent, Cloudflare 12.5 percent and IBM 6.2 percent." },
+    { t: 'Thu 3 Dec', a: '4 pm Eastern, the close', b: ['calm', 'THE MARKET SHRUGS'], c: "At 10:15 am the Standard and Poor's 500 was down 0.5 percent. By the close it was up 0.06 percent. The Nasdaq rose 0.34 percent; the Dow slipped 0.20 percent, ending seven days of gains." },
+    { t: 'Thu 3 Dec', a: '4 pm Eastern, the close', b: ['rise', 'ANTHROPIC AT A RECORD'], c: "Anthropic closes up 8 percent at 121.04 dollars after Nasdaq says it will join the Nasdaq-100 index on 21 December." },
+    { t: 'Fri 4 Dec', a: 'about 6 am Eastern', b: ['now', 'BITCOIN NEAR 51,100'], c: "Early on Friday Bitcoin is near 51,100 to 51,200 dollars, Fortune and CoinDesk show. That is where this page's knowledge stops." }
+  ];
+  var rI = 0, rTimer = null;
+  function drawStep() {
+    var s = STEPS[rI];
+    $('rClock').textContent = s.t; $('rClock2').textContent = s.a;
+    $('badge').setAttribute('fill', COL[s.b[0]]); $('badgeT').textContent = s.b[1];
+    $('rCap').textContent = 'Step ' + (rI + 1) + ' of ' + STEPS.length + '. ' + s.c;
+    BARS.forEach(function (b) {
+      var on = rI >= b.step;
+      b.g.setAttribute('opacity', on ? 1 : 0.12);
+      b.r.setAttribute('x', on ? b.x : 200); b.r.setAttribute('width', on ? b.w : 0);
+    });
+  }
+  function stopPlay() { if (rTimer) { clearInterval(rTimer); rTimer = null; } $('rPlay').innerHTML = '&#9654; Play'; }
+  $('rPlay').onclick = function () {
+    if (rTimer) { stopPlay(); return; }
+    if (rI >= STEPS.length - 1) rI = -1;
+    $('rPlay').innerHTML = '&#10074;&#10074; Pause';
+    rI++; drawStep();
+    rTimer = setInterval(function () { if (rI >= STEPS.length - 1) { stopPlay(); return; } rI++; drawStep(); }, 4200);
+  };
+  $('rNext').onclick = function () { stopPlay(); rI = Math.min(STEPS.length - 1, rI + 1); drawStep(); };
+  $('rPrev').onclick = function () { stopPlay(); rI = Math.max(0, rI - 1); drawStep(); };
+  BARS.forEach(function (b) { b.r.style.transition = 'x .9s cubic-bezier(.2,.8,.2,1), width .9s cubic-bezier(.2,.8,.2,1)'; });
+  rI = STEPS.length - 1; drawStep();
+  $('rClock').textContent = 'Thu 3 Dec'; $('rClock2').textContent = 'the whole day at a glance';
+  $('badge').setAttribute('fill', '#3c4a5a'); $('badgeT').textContent = 'PRESS PLAY';
+  $('rCap').textContent = 'This is how Thursday ended. Press Play to watch it build from the warning on Wednesday, or click a bar.';
+
+  // ---- hero right: the locks ----
+  var LOCKS = [
+    { n: 'DSA', col: '#ffb300', g: 'On the check list', d: "DSA, the Digital Signature Algorithm: an older way to sign data so others can prove it came from you. On the agency's look-for list." },
+    { n: 'Curves', col: '#ffb300', g: 'On the check list', d: "Elliptic curve methods other than two large ones (called P-384 and P-521). Elliptic curves protect a huge share of web traffic, phone apps and Bitcoin. This is the group security writers think the discovery is about. That is their reading, not confirmed." },
+    { n: 'EdDSA', col: '#ffb300', g: 'On the check list', d: "EdDSA: a newer, fast signing method, also built on elliptic curves. Widely used to log in to servers and sign software." },
+    { n: 'Old DH', col: '#ffb300', g: 'On the check list', d: "Older Diffie-Hellman groups: a way two computers agree on a secret key over an open line. Only the older, out-of-date settings are listed." },
+    { n: 'Pairing', col: '#ffb300', g: 'On the check list', d: "Pairing-based methods: a specialist family used in some privacy tools and digital coins." },
+    { n: 'RSA', col: '#8a96a3', g: 'Not on the list', d: "RSA, one of the oldest and best known methods, is not on the agency's look-for list, SecureWorld notes. Nobody official has said what that means." },
+    { n: 'New', col: '#40c9a2', g: 'The replacement', d: "Post-quantum cryptography: newer methods built on different maths, first designed to resist future quantum computers. The agencies and the eight companies say: move to these, and sooner than planned." }
+  ];
+  var ls = $('locks'), lockEls = [];
+  LOCKS.forEach(function (L, i) {
+    var x = 4 + i * 54 + (i >= 5 ? 8 : 0) + (i >= 6 ? 8 : 0), g = el('g', { 'class': 'lifedot' }, ls);
+    el('path', { d: 'M' + (x + 10) + ' 46 V34 a12 12 0 0 1 24 0 V46', fill: 'none', stroke: L.col, 'stroke-width': 5, 'stroke-linecap': 'round' }, g);
+    var body = el('rect', { x: x, y: 44, width: 44, height: 38, rx: 6, fill: L.col, stroke: '#fff', 'stroke-width': 0 }, g);
+    el('circle', { cx: x + 22, cy: 60, r: 4.5, fill: '#0b1f38' }, g);
+    el('rect', { x: x + 20, y: 60, width: 4, height: 11, rx: 1.5, fill: '#0b1f38' }, g);
+    var t = el('text', { x: x + 22, y: 98, fill: '#fff', 'font-size': 10.5, 'font-weight': 700, 'text-anchor': 'middle' }, g); t.textContent = L.n;
+    if (i < 5) { var q = el('text', { x: x + 40, y: 26, fill: '#ffd36b', 'font-size': 15, 'font-weight': 800, 'text-anchor': 'middle' }, g); q.textContent = '?'; }
+    g.addEventListener('click', function () {
+      lockEls.forEach(function (o) { o.setAttribute('stroke-width', 0); }); body.setAttribute('stroke-width', 3);
+      $('lockcap').innerHTML = '<b>' + L.g + '.</b> ' + L.d;
+    });
+    lockEls.push(body);
+  });
+  var cap1 = el('text', { x: 134, y: 114, fill: '#ffd36b', 'font-size': 9.5, 'text-anchor': 'middle' }, ls); cap1.textContent = "on the agency's look-for list";
+  var cap2 = el('text', { x: 304, y: 114, fill: '#9cc3ec', 'font-size': 9.5, 'text-anchor': 'middle' }, ls); cap2.textContent = 'not listed';
+  var cap3 = el('text', { x: 366, y: 114, fill: '#8fd3c2', 'font-size': 9.5, 'text-anchor': 'middle' }, ls); cap3.textContent = 'move here';
+
+  // ---- Bitcoin slide ----
+  var GP = [
+    { v: 59000, y: 'Wed afternoon', l: '59,000', col: '#ffd36b', d: "More than 59,000 dollars on Wednesday afternoon, before the market took in the warning. Early this year it was roughly 97,000, far off the left of this scale." },
+    { v: 53000, y: 'Thu, later', l: '53,000', col: '#ffb300', d: "After touching its low on Thursday it pulled back toward 53,000 dollars." },
+    { v: 51000, y: 'Thu low', l: '51,000', col: '#ff5252', d: "Nearly 51,000 dollars at one point on Thursday: back where it was two years ago, the Associated Press says. Early on Friday it was near 51,100 to 51,200." }
+  ];
+  var gap = $('gap');
+  function gx(v) { return (62000 - v) / 12000 * 100; }
+  GP.forEach(function (p) {
+    var pt = document.createElement('div'); pt.className = 'pt'; pt.style.left = gx(p.v) + '%'; pt.style.background = p.col; gap.appendChild(pt);
+    var a = document.createElement('div'); a.className = 'yl'; a.style.left = gx(p.v) + '%'; a.textContent = p.l; gap.appendChild(a);
+    var b2 = document.createElement('div'); b2.className = 'yl b'; b2.style.left = gx(p.v) + '%'; b2.textContent = p.y; gap.appendChild(b2);
+    pt.onclick = function () { $('gapcap').textContent = p.d; };
+  });
+  setTimeout(function () { $('gapfill').style.width = gx(51000) + '%'; }, 300);
+
+  // ---- "What is known, and what is not" ----
+  var TL = [
+    { k: 'now', name: 'The statement', when: 'Confirmed: Wednesday 2 December', d: "Three United States government offices issued it together. It says AI companies disclosed discoveries that affect the security of some encryption in use today, and that there is no immediate and widespread threat." },
+    { k: 'open', name: 'Which encryption', when: 'Not said', d: "The statement names no method. A separate National Security Agency advisory lists kinds to look for. Security writers read that list as pointing at some elliptic curve methods. Nobody official has confirmed it." },
+    { k: 'open', name: 'Who found it, and how', when: 'Not said', d: "The companies that made the discoveries are not named, and no technical detail has been published. The Associated Press says Anthropic described a new theoretical method earlier in the week." },
+    { k: 'now', name: 'The market moves', when: 'Confirmed: Thursday 3 December', d: "Bitcoin fell about 12 percent to nearly 51,000 dollars. Palo Alto Networks rose 14.6 percent and Cloudflare 12.5 percent. The main share index ended almost flat." },
+    { k: 'open', name: 'How near is the danger', when: 'Experts differ', d: "Britain's cyber security centre says the discovery is new and valid but the risk is not immediate. Mozilla, maker of the Firefox browser, calls it an immediate but narrow threat to high-value targets of well-funded governments. Others say: no need to panic, but moving takes years, so start now." },
+    { k: 'step', name: 'The switch-over', when: 'Expected: sooner than planned', d: "Agencies and companies want systems moved to newer methods called post-quantum cryptography. For ordinary people that mostly means software updates to phones, browsers and banking apps over the coming months and years. Dates are not set. This page cannot know: check World Pulse." }
+  ];
+  var tl = $('tl'), dots = [];
+  TL.forEach(function (s, i) {
+    var x = 6 + i * (88 / (TL.length - 1));
+    var dd = document.createElement('div'); dd.className = 'dot ' + s.k; dd.style.left = x + '%'; tl.appendChild(dd);
+    var lab = document.createElement('div'); lab.className = 'lab ' + (i % 2 ? 'down' : 'up'); lab.style.left = x + '%'; lab.textContent = s.name; tl.appendChild(lab);
+    dd.addEventListener('click', function () {
+      dots.forEach(function (o) { o.classList.remove('sel'); }); dd.classList.add('sel');
+      $('tltip').innerHTML = '<b>' + s.when + '</b> &middot; ' + s.d;
+    });
+    dots.push(dd);
+  });
+
+  // ---- the globe ----
+  var gcap = $('gcap'), G = null;
+  var P = {
+    Kyiv: { lat: 50.45, lon: 30.52, col: '#ff5252', t: "Kyiv, Ukraine. A third day of heavy Russian strikes on Thursday; the mayor said at least 10 people were killed." },
+    Hormuz: { lat: 26.4, lon: 56.4, col: '#ffd36b', t: "The Strait of Hormuz, between Iran and Oman. Iran says three more tankers hit mines overnight. Not confirmed by anyone else." },
+    Riyadh: { lat: 24.71, lon: 46.68, col: '#ffb300', t: "Riyadh, Saudi Arabia. A Houthi cruise missile was shot down over the region early on Friday, the second day running." },
+    Beirut: { lat: 33.89, lon: 35.5, col: '#b388ff', t: "Beirut, Lebanon. Hezbollah supporters have clashed with the army for three days over a seized truckload of explosives." },
+    Caracas: { lat: 10.6, lon: -66.99, col: '#8fd3c2', t: "Caracas, Venezuela. Opposition figure Edmundo Gonzalez flew home late on Thursday after about 27 months in exile in Spain." },
+    Mauritania: { lat: 20.93, lon: -17.03, col: '#40e0c0', t: "Off Nouadhibou, Mauritania. A migrant boat from Senegal capsized; the United Nations migration agency says at least 100 died." },
+    Pyongyang: { lat: 39.02, lon: 125.75, col: '#8ab4f8', t: "Pyongyang, North Korea. Kim Jong Un arrived home by train on Friday after his state visit to China." },
+    Washington: { lat: 38.9, lon: -77.04, col: '#4fc3ff', t: "Washington. The encryption warning came from here on Wednesday, and Nvidia's Jensen Huang faced the Senate here on Thursday." }
+  };
+  var KEYS = Object.keys(P), gb = $('gbtns');
+  try {
+    G = WorldGlobe($('globe'), { lat: 30, lon: 20, spin: 0,
+      markers: KEYS.map(function (k) { return { lat: P[k].lat, lon: P[k].lon, color: P[k].col, title: k, key: k }; }),
+      onPick: function (m) { if (m && P[m.key]) show(m.key); } });
+  } catch (e) { gcap.textContent = "The globe could not load in this browser. Use the buttons to read where each story is."; }
+  function show(k) {
+    KEYS.forEach(function (x) { $('g_' + x).classList.toggle('on', x === k); });
+    gcap.textContent = P[k].t;
+    if (G && G.focus) { try { G.focus(P[k].lat, P[k].lon); } catch (e) {} }
+  }
+  KEYS.forEach(function (k) {
+    var b = document.createElement('button'); b.className = 'btn'; b.id = 'g_' + k; b.textContent = k; b.onclick = function () { show(k); }; gb.appendChild(b);
+  });
+
+  // ---- what is next ----
+  var UP = [
+    { k: 'Rocket: Florida', t: Date.UTC(2026, 11, 4, 12, 55), end: Date.UTC(2026, 11, 4, 18, 0), when: 'Friday 4 December, 7:55 am Eastern, a 29-minute window.', d: "A SpaceX Falcon 9 from Cape Canaveral with Canada's MDA CHORUS radar satellites and three smaller satellites. The booster returns to land, so people in central Florida may hear a sonic boom. Backup: Saturday." },
+    { k: 'Jobs report', t: Date.UTC(2026, 11, 4, 13, 30), end: Date.UTC(2026, 11, 4, 21, 0), when: 'Friday 4 December, 8:30 am Eastern.', d: "The United States government's count of jobs added in November. Forecasts are for about 86,000 to 90,000, down from 165,000 in October. It matters for the Federal Reserve's interest rate decision on 9 December." },
+    { k: 'Rocket: California', t: Date.UTC(2026, 11, 4, 20, 2), end: Date.UTC(2026, 11, 5, 6, 0), when: 'Friday 4 December, 12:02 pm Pacific (3:02 pm Eastern), a three-hour window.', d: "A SpaceX Falcon 9 from Vandenberg with the secret NROL-132 satellite for the National Reconnaissance Office, the United States spy satellite agency. It did not fly on Thursday. Backup: Saturday." },
+    { k: 'Israel deadline', t: Date.UTC(2026, 11, 6, 22, 0), end: Date.UTC(2026, 11, 7, 12, 0), when: 'Sunday 6 December, end of the day in Israel.', d: "Gadi Eisenkot's 28 days to form a government run out. His negotiators have an outline deal with an ultra-Orthodox party, but its rabbis must approve it. He may ask the president for up to two more weeks." },
+    { k: 'Starship Flight 16', t: Date.UTC(2026, 11, 10, 0, 0), end: Date.UTC(2026, 11, 31, 0, 0), when: 'No earlier than 10 December, per a listing. Not announced by SpaceX.', d: "SpaceX's sixteenth Starship test flight, with Ship 43 and Booster 23. The Federal Aviation Administration has not cleared it. One estimate says 20 to 31 December is more realistic." },
+    { k: 'Lutnick hearing', t: Date.UTC(2026, 11, 17, 15, 0), end: Date.UTC(2026, 11, 18, 0, 0), when: 'Thursday 17 December. The hour is not announced; 10 am Eastern is used here as a placeholder.', d: "Commerce Secretary Howard Lutnick is due before the Senate Banking Committee about Nvidia chips reaching China. The committee has voted to let its chairman subpoena him if he does not come." }
+  ];
+  var selU = 0, agEl = $('agenda');
+  for (var ui = 0; ui < UP.length; ui++) { if (Date.now() < UP[ui].t) { selU = ui; break; } }
+  UP.forEach(function (u, i) {
+    var b = document.createElement('button'); b.className = 'ag' + (i === selU ? ' on' : ''); b.textContent = u.k;
+    b.onclick = function () { selU = i; agEl.querySelectorAll('.ag').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); tick(); };
+    agEl.appendChild(b);
+  });
+  function hms(ms) { var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400); return (d ? d + 'd ' : '') + String(Math.floor(s % 86400 / 3600)).padStart(2, '0') + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  function tick() {
+    var now = Date.now(), u = UP[selU], cd = $('cd');
+    $('clock').textContent = fmt(now, { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', second: '2-digit' }) + ' Eastern';
+    $('agtip').textContent = u.d;
+    $('cdw').textContent = 'Counting to ' + fmt(u.t, { year: 'numeric', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + ' Eastern. ' + u.when;
+    if (now < u.t) { cd.textContent = hms(u.t - now); cd.style.fontSize = '40px'; }
+    else if (now < u.end) { cd.textContent = 'Time has come: what happened is not on this page'; cd.style.fontSize = '20px'; }
+    else { cd.textContent = 'Passed: check World Pulse for the result'; cd.style.fontSize = '20px'; }
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---- stories grid ----
+  var CATS = {
+    space: ['#3949ab', 'Space'], tech: ['#1f6fb5', 'Tech and science'], mil: ['#b3261e', 'Iran and military'], war: ['#6b6b6b', 'Wars and spying'],
+    money: ['#6a3fb5', 'Money'], health: ['#c77700', 'Health'], acc: ['#00796b', 'Accidents and weather'], world: ['#0d2b4e', 'World politics']
+  };
+  var STATUS = { upd: ['#1f6fb5', 'UPDATED'], neu: ['#2e7d32', 'NEW'], un: ['#c62828', 'UNPROVEN'], same: ['#8a96a3', 'NO CHANGE'], res: ['#ef6c00', 'RESULT'] };
+  var STORIES = [
+    { c: 'tech', s: 'neu', h: "Agencies warn that AI has found weaknesses in some encryption", p: "The headline. No immediate and widespread threat, they say.", more: ["Three United States government offices issued it on Wednesday.", "Eight technology companies backed it and urged moving to newer methods as soon as possible.", "Which methods are affected has not been said."] },
+    { c: 'money', s: 'upd', h: "Bitcoin drops about 12 percent to nearly 51,000 dollars", p: "Back where it was two years ago.", more: ["From more than 59,000 dollars on Wednesday afternoon, the Associated Press reports.", "Strategy fell 14.7 percent and Coinbase 9.8 percent.", "Early on Friday: about 51,100 to 51,200 dollars."] },
+    { c: 'money', s: 'res', h: "Jensen Huang grilled by the Senate for three hours", p: "Result: the public hearing went ahead on Thursday.", more: ["He said he believes computers with Nvidia chips are being smuggled into China.", "He admitted a relationship with Alice Huang, an executive suspected of spying for China, and denied giving her free access to his devices.", "The committee can now subpoena Commerce Secretary Howard Lutnick if he skips a hearing on 17 December."] },
+    { c: 'war', s: 'upd', h: "Third day of strikes on Kyiv: at least 10 dead on Thursday", p: "Four died at a shopping centre, the mayor said.", more: ["A United Nations spokesperson called the week's attacks some of the most intense since 2022.", "Germany summoned Russia's ambassador and will send more IRIS-T air defence missiles.", "Reports say Friday is a day of mourning in Kyiv."] },
+    { c: 'world', s: 'upd', h: "Kim Jong Un is home from China", p: "He arrived by train on Friday, state media say.", more: ["He left Tianjin on Thursday after touring a dairy factory and the port.", "It was his seventh trip to China and the first named a state visit.", "North Korea's news agency called it a historic event."] },
+    { c: 'mil', s: 'upd', h: "Iran claims three more tankers hit mines in Hormuz", p: "Not confirmed by anyone else.", more: ["The Revolutionary Guard navy said it happened overnight into Friday.", "Reports of the statement: two north of Khasab in Oman, one near the Musandam Peninsula.", "A senior Iranian official says the strait stays closed until seven conditions are met."] },
+    { c: 'mil', s: 'upd', h: "Riyadh: another missile shot down; Syrian officers killed", p: "Accounts of the officers' deaths conflict.", more: ["The coalition shot down a Houthi cruise missile over the Riyadh region early on Friday. No damage reported.", "Four Syrian officers, among them the navy commander, died at a Saudi naval base.", "Officials told the Associated Press it was a Houthi strike; Syria and Saudi officials call it a training accident."] },
+    { c: 'world', s: 'neu', h: "Venezuela: Edmundo Gonzalez returns from exile", p: "He flew in from Madrid late on Thursday.", more: ["He left in September 2024 after an arrest warrant was issued.", "Opposition leader Maria Corina Machado met him at the airport.", "The country is run by an interim leader, Delcy Rodriguez."] },
+    { c: 'acc', s: 'neu', h: "Migrant boat capsizes off Mauritania; at least 100 dead", p: "The counts differ widely.", more: ["The boat left Bargny in Senegal on 19 November for Spain's Canary Islands.", "The United Nations migration agency: at least 100 dead, numbers still being checked.", "A local official: 395 on board, 224 missing."] },
+    { c: 'world', s: 'neu', h: "Beirut: Hezbollah supporters clash with the army, third day", p: "It began over a seized truckload of explosives.", more: ["The cabinet sent the case to the court for national security crimes.", "A soldier was killed by a car on Tuesday, the Washington Post reports.", "By Thursday the army used armoured vehicles to reopen the airport road."] },
+    { c: 'space', s: 'neu', h: "NASA's Europa Clipper swings past Earth", p: "2,006 miles up, at 3:14 pm Eastern on Thursday.", more: ["Earth's gravity gave it a free push toward Jupiter.", "NASA says the craft is healthy; instruments were tested during the pass.", "It reaches Jupiter's ocean moon Europa in 2030."] },
+    { c: 'space', s: 'res', h: "SpaceX: secret satellite did not fly Thursday; two launches today", p: "Florida at 7:55 am, California at 3:02 pm Eastern.", more: ["Result: NROL-132 is now targeted for Friday, SpaceX's own page shows.", "The Florida flight carries Canada's MDA CHORUS radar satellites.", "Starship Flight 16: still no date from SpaceX and no clearance."] },
+    { c: 'money', s: 'upd', h: "Wall Street ends almost flat; security shares soar", p: "Dow's seven-day run ends.", more: ["Standard and Poor's 500 up 0.06 percent to 7,405.98; Nasdaq up 0.34 percent to 24,773.02; Dow down 0.20 percent to 51,156.87.", "Palo Alto Networks up 14.6 percent, Cloudflare up 12.5 percent.", "The November jobs report is due at 8:30 am Eastern today."] },
+    { c: 'money', s: 'upd', h: "Anthropic jumps 8 percent; joins the Nasdaq-100 on 21 December", p: "Record close of 121.04 dollars.", more: ["A sixth day of gains.", "Funds that copy the index will have to buy the shares.", "One report: a ban on early investors selling ends on 15 December."] },
+    { c: 'world', s: 'upd', h: "Israel: outline deal with the ultra-Orthodox party", p: "Its rabbis still have to say yes.", more: ["Negotiators agreed on Thursday on an outline for drafting religious students.", "A party source says the rabbis refused twice before at this stage.", "Deadline is Sunday; Eisenkot may ask for up to two more weeks."] },
+    { c: 'health', s: 'upd', h: "Ebola in Congo: more than 6,000 dead, says the World Health Organization", p: "Seven provinces, 69 health zones.", more: ["A brief quotes government figures of 12,254 cases and 6,025 deaths; earlier figures logged here were a little higher.", "The response team was moved for a time because of fighting in Ituri.", "First doses of a trial vaccine for this strain have been given."] },
+    { c: 'tech', s: 'upd', h: "Canada takes its army recruitment site offline as a precaution", p: "A check found no data taken, one site reports.", more: ["The export controls break-in is still the only confirmed serious one.", "About 125,000 documents and about 4,600 people or organisations were affected.", "Nobody has been named as responsible."] },
+    { c: 'war', s: 'upd', h: "Russian cargo ship off Egypt: the attack is now dated 11 November", p: "Presumed sunk; still no government comment.", more: ["The 15 crew were landed at Port Said the next day, the rescue ship's insurer says.", "The owner is under Western sanctions.", "Nobody has claimed an attack."] },
+    { c: 'tech', s: 'un', h: "Accenture and Foxconn ransomware reports", p: "Still on technology sites only.", more: ["Accenture is quoted as investigating, with no evidence of widespread impact.", "Foxconn is quoted as saying servers were broken into and fixed.", "Data sizes and the ransom figure are the gangs' own claims."] },
+    { c: 'world', s: 'same', h: "Epstein files bill: not signed, not vetoed", p: "The White House says it will review it.", more: ["The president has 10 days, not counting Sundays, once it arrives.", "The Supreme Court ruling on AR-15 bans is expected by the end of June 2027.", "Spain: talks continue in private; a vote on a new prime minister is aimed at mid-January."] },
+    { c: 'health', s: 'same', h: "Measles, the Learjet report, Estonia, the benefits website: nothing new", p: "No earthquake of magnitude 6 or more in the past day.", more: ["Measles: still 6,039 cases as of 24 November and 12 deaths this year.", "Still no first report on the Florida Learjet crash.", "United Kingdom: state pension and disability benefit online services still have no return date."] }
+  ];
+  var chips = $('chips'), grid = $('grid'), active = 'all';
+  function chip(key, label, col) {
+    var b = document.createElement('button'); b.className = 'chip' + (key === 'all' ? ' on' : '');
+    b.innerHTML = (col ? '<i style="background:' + col + '"></i>' : '') + label;
+    b.onclick = function () { active = key; chips.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('on'); }); b.classList.add('on'); render(); };
+    chips.appendChild(b);
+  }
+  chip('all', 'All');
+  Object.keys(CATS).forEach(function (k) { chip(k, CATS[k][1], CATS[k][0]); });
+  function render() {
+    grid.innerHTML = '';
+    STORIES.filter(function (s) { return active === 'all' || s.c === active; }).forEach(function (s, i) {
+      var e = document.createElement('div'); e.className = 'story'; e.style.borderLeftColor = CATS[s.c][0];
+      e.innerHTML = '<div class="meta"><span class="cat" style="color:' + CATS[s.c][0] + '">' + CATS[s.c][1] + '</span>' +
+        '<span class="tag" style="background:' + STATUS[s.s][0] + '">' + STATUS[s.s][1] + '</span></div>' +
+        '<h4>' + s.h + '</h4><p>' + s.p + '</p><div class="more"><ul><li>' + s.more.join('</li><li>') + '</li></ul></div>' +
+        '<div class="hint">Click for details</div>';
+      e.onclick = function () { e.classList.toggle('open'); e.querySelector('.hint').textContent = e.classList.contains('open') ? 'Click to close' : 'Click for details'; };
+      grid.appendChild(e);
+      setTimeout(function () { e.classList.add('in'); }, 60 * i);
+    });
+  }
+  render();
+
+  var tick2 = $('ticker'), tt = STORIES.map(function (s) { return '<b>&#9679;</b>' + s.h; }).join('');
+  tick2.innerHTML = tt + tt;
+
+  // ---- week strip (Eastern days, 29 Nov to 4 Dec; day 31 means 1 Dec, 32 means 2 Dec, 33 means 3 Dec, 34 means 4 Dec) ----
+  var strip = $('strip'), D0 = 29, D1 = 35, rowY = 22;
+  for (var dd2 = D0; dd2 <= D1; dd2++) {
+    var dv = document.createElement('div'); dv.className = 'day'; dv.style.left = ((dd2 - D0) / (D1 - D0) * 100) + '%';
+    var dt = new Date(Date.UTC(2026, 10, dd2));
+    dv.textContent = dd2 < D1 ? dt.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }) + ' ' + dt.getUTCDate() : ''; strip.appendChild(dv);
+  }
+  var row = 0, items = [
+    { c: 'tech', h: "Agencies issue the encryption warning", d: [32, 9, 32, 17, 1] },
+    { c: 'money', h: "Bitcoin falls about 12 percent", d: [33, 0, 33, 16, 1] },
+    { c: 'money', h: "Wall Street's Thursday session: early fall, flat close", d: [33, 9.5, 33, 16, 0] },
+    { c: 'money', h: "Jensen Huang before the Senate, about three hours", d: [33, 10, 33, 13, 1] },
+    { c: 'war', h: "Third day of strikes on Kyiv; at least 10 dead", d: [33, 0, 33, 12, 1] },
+    { c: 'war', h: "Russia's daylight strikes on Kyiv and Kharkiv", d: [32, 1, 32, 11, 1] },
+    { c: 'war', h: "Russia strikes Kyiv overnight", d: [31, 0, 31, 3, 1] },
+    { c: 'world', h: "Kim Jong Un leaves Beijing, tours Tianjin, arrives home", d: [32, 4, 33, 20, 1] },
+    { c: 'mil', h: "Iran claims three tankers on mines overnight", d: [33, 14, 34, 3, 1] },
+    { c: 'mil', h: "Houthi cruise missile shot down over the Riyadh region", d: [33, 17, 33, 22, 1] },
+    { c: 'mil', h: "Four Syrian officers killed at a Saudi naval base", d: [33, 0, 33, 12, 1] },
+    { c: 'world', h: "Edmundo Gonzalez lands in Venezuela", d: [33, 18, 33, 23, 1] },
+    { c: 'acc', h: "Migrant boat capsizes off Mauritania", d: [31, 0, 31, 12, 1] },
+    { c: 'world', h: "Beirut: Hezbollah supporters clash with the army", d: [31, 6, 33, 18, 1] },
+    { c: 'space', h: "Europa Clipper flies past Earth, 3:14 pm Eastern", d: [33, 15.1, 33, 15.6, 0] },
+    { c: 'space', h: "Two SpaceX launches planned for Friday", d: [34, 7.9, 34, 15.5, 1] },
+    { c: 'world', h: "Israel: outline deal with the ultra-Orthodox party", d: [33, 0, 33, 10, 1] },
+    { c: 'world', h: "Senate passes the second Epstein files bill", d: [32, 12, 32, 18, 1] },
+    { c: 'world', h: "Supreme Court hears the AR-15 ban cases", d: [32, 10, 32, 13, 1] },
+    { c: 'tech', h: "UK: Universal Credit website back after a week", d: [32, 3, 32, 10, 1] },
+    { c: 'money', h: "Warren Buffett's death is announced (hour not given)", d: [31, 16, 31, 21, 1] },
+    { c: 'acc', h: "Southern California storm and flood emergency", d: [31, 6, 32, 12, 1] },
+    { c: 'acc', h: "Magnitude 6.8 quake, Chiapas, Mexico", d: [30, 8.6, 30, 9.1, 0] },
+    { c: 'acc', h: "Magnitude 7.4 quake in the Aleutians; tsunami alert for about two hours", d: [29, 22.1, 30, 0.2, 0] },
+    { c: 'world', h: "Spain votes; conservatives win", d: [29, 3, 29, 17, 1] }];
+  items.sort(function (a, b) { return (a.d[0] * 24 + a.d[1]) - (b.d[0] * 24 + b.d[1]); });
+  items.forEach(function (s) {
+    var a = ((s.d[0] - D0) * 24 + s.d[1]) / ((D1 - D0) * 24) * 100, b = ((s.d[2] - D0) * 24 + s.d[3]) / ((D1 - D0) * 24) * 100;
+    a = Math.max(0, a);
+    var ev = document.createElement('div'); ev.className = 'ev' + (s.d[4] ? ' approx' : '');
+    ev.style.left = a + '%'; ev.style.width = Math.max(0.8, b - a) + '%'; ev.style.top = (rowY + row * 13) + 'px'; ev.style.background = CATS[s.c][0];
+    ev.onmouseenter = function () { $('striptip').innerHTML = '<b style="color:' + CATS[s.c][0] + '">' + CATS[s.c][1] + ':</b> ' + s.h + (s.d[4] ? ' <i>(only the day is known)</i>' : ''); };
+    strip.appendChild(ev); row++;
+  });
+  strip.style.height = (rowY + row * 13 + 30) + 'px';
+})();
+</script>
+<style id="theme-toggle-style">/* theme-toggle-v3 */
+html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }
+html.dark body { background: #ffffff; }
+html.dark img, html.dark video, html.dark picture, html.dark canvas { filter: invert(1) hue-rotate(180deg); }
+#theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 2147483000; padding: 6px 12px;
+  border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; color: #1e3a8a;
+  font: 600 12px 'Segoe UI', Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#theme-toggle:hover { background: #eef3ff; }
+@media print { #theme-toggle { display: none; } }
+</style>
+<button id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
+<script id="theme-toggle-script">
+(function () {
+  var root = document.documentElement, key = 'theme:' + location.pathname;
+  var btn = document.getElementById('theme-toggle');
+  function set(dark) {
+    root.classList.toggle('dark', dark);
+    if (btn) { btn.textContent = dark ? 'Light' : 'Dark'; }
+  }
+  var h = /theme=(dark|light)/.exec(location.hash || '');
+  if (h) { set(h[1] === 'dark'); try { localStorage.setItem(key, h[1]); } catch (e) {} }
+  else { try { set(localStorage.getItem(key) === 'dark'); } catch (e) { set(false); } }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      set(dark);
+      try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>

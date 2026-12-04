@@ -1,6 +1,6 @@
 {
  "about": "World Pulse data. One entry per running story (thread), each with a dated log of updates. Add to it, never rewrite history: new facts go in as a new update. Run build_pulse.py after editing.",
- "updated_utc": "2026-12-03T12:05:00Z",
+ "updated_utc": "2026-12-04T12:00:00Z",
  "categories": {
   "space": {
    "label": "Space",
@@ -1176,6 +1176,26 @@
        "https://tradingeconomics.com/commodity/brent-crude-oil"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "Thu 3 Dec, night, to Fri 4 Dec",
+     "tag": "UPDATED",
+     "text": "Iran's Revolutionary Guard navy said on Friday that three more tankers hit mines overnight while trying to pass through the strait, causing fires and explosions. Reports of its statement say two were north of the Omani port of Khasab and one near the Musandam Peninsula, and that two other tankers sailing with them turned back into the Persian Gulf. No ship was named and no maritime authority has confirmed any of it. These are Iran's own claims, like the others this week. A senior Iranian official, Mohsen Rezaei, said the strait stays closed until all seven of Iran's conditions are met.",
+     "src": [
+      [
+       "Associated Press via WSB-TV",
+       "https://www.wsbtv.com/news/world/iran-says-3-tankers/R34ADC7ZIU5X7HEK6TDCQ2VRWI/"
+      ],
+      [
+       "TRT World",
+       "https://www.trtworld.com/article/ad744398ba11"
+      ],
+      [
+       "CBS News",
+       "https://www.cbsnews.com/live-updates/iran-war-trump-no-need-peace-deal-strait-of-hormuz-attacks-continue/"
+      ]
+     ]
     }
    ]
   },
@@ -1672,6 +1692,26 @@
        "https://www.pbs.org/newshour/amp/world/russian-attacks-in-the-cities-of-kyiv-and-kharkiv-kill-a-total-of-14-people-ukrainian-officials-say"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "Thu 3 Dec to Fri 4 Dec",
+     "tag": "UPDATED",
+     "text": "A third day of heavy strikes on Kyiv. Mayor Vitali Klitschko said at least 10 people were killed in the city on Thursday, France 24 reports; four of them died when a shopping centre in the Obolon district was hit. Other outlets carried lower counts earlier in the day. A United Nations spokesperson called this week's attacks some of the most intense on Kyiv since the invasion began in 2022. Germany summoned Russia's ambassador over the drone that came down beside its embassy and said it will send more IRIS-T air defence missiles. Russia said it had not been shown proof that its forces hit the embassy. Reports say Kyiv's mayor declared Friday a day of mourning.",
+     "src": [
+      [
+       "France 24",
+       "https://www.france24.com/en/europe/20261203-ukraine-launches-hundreds-of-drones-at-russia-as-moscow-hits-black-sea-ships"
+      ],
+      [
+       "Al Jazeera",
+       "https://www.aljazeera.com/news/2026/12/3/four-killed-in-russian-attack-on-kyiv-shopping-centre"
+      ],
+      [
+       "NBC News",
+       "https://www.nbcnews.com/world/ukraine/russia-attacks-kyiv-daylight-strikes-ukraine-war-putin-zelenskyy-drone-rcna612572"
+      ]
+     ]
     }
    ]
   },
@@ -1735,9 +1775,9 @@
   },
   {
    "id": "bitcoin-markets",
-   "title": "Bitcoin slides as bond rates jump",
+   "title": "Bitcoin slides: bond rates, then an encryption scare",
    "cat": "money",
-   "status": "watching",
+   "status": "developing",
    "place": "Markets (New York)",
    "lat": 40.71,
    "lon": -74.0,
@@ -2072,6 +2112,26 @@
       [
        "TalkMarkets",
        "https://talkmarkets.com/article/yields-above-5-and-96-oil-split-the-market-in-two-092948"
+      ]
+     ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "Thu 3 Dec to Fri 4 Dec, 6 am Eastern",
+     "tag": "UPDATED",
+     "text": "Bitcoin had its sharpest fall in this story so far. It dropped from more than 59,000 dollars on Wednesday afternoon to nearly 51,000 dollars at one point on Thursday, about 12 percent, the Associated Press reports, then pulled back toward 53,000. Reports tie the fall to the government warning that AI has found weaknesses in some encryption (see that story). The price is back where it was two years ago and far below the roughly 97,000 dollars of early this year. Shares tied to it fell too: Coinbase lost 9.8 percent and Strategy, a company that holds a large amount of Bitcoin, lost 14.7 percent. Early on Friday it was near 51,100 to 51,200 dollars. Several analysts quoted in the coverage say nobody can break Bitcoin's protection in practice today.",
+     "src": [
+      [
+       "Associated Press via WCVB",
+       "https://www.wcvb.com/article/bitcoin-drops-us-stocks-slip-ai-threats-encryption/74601910"
+      ],
+      [
+       "Fortune",
+       "https://fortune.com/article/price-of-bitcoin-12-04-2026/"
+      ],
+      [
+       "CoinDesk",
+       "https://www.coindesk.com/price/1"
       ]
      ]
     }
@@ -2442,11 +2502,31 @@
        "https://www.democracynow.org/2026/12/2/headlines"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "Thu 3 Dec, about three hours",
+     "tag": "RESULT",
+     "text": "The public hearing went ahead before the Senate Banking Committee and lasted about three hours. Senators of both parties pressed Jensen Huang hard. He said he believes computers containing Nvidia chips are being smuggled into China and blamed a very complicated supply chain. He admitted a relationship, from the second half of 2024 until early 2026, with Alice Huang, an executive of the company MegaSpeed who is suspected of spying for China, and denied giving her unsupervised access to his phone and computer. The chairman, Tim Scott, cut him off during his opening statement and called selling advanced chips to China a colossal mistake. Elizabeth Warren, the top Democrat, accused him of lying to Congress, MS NOW reports, and said the hearing was only a first step. Huang said he had learned painful lessons and that Nvidia will create a chief compliance officer and a national security team. At the end the committee voted without dissent to let its chairman subpoena Commerce Secretary Howard Lutnick if he does not appear at a hearing on 17 December.",
+     "src": [
+      [
+       "CNBC",
+       "https://www.cnbc.com/2026/12/03/jensen-huang-senate-testimony-takeaways.html"
+      ],
+      [
+       "CBS News",
+       "http://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-senate-banking-china-ai-chips/"
+      ],
+      [
+       "MS NOW",
+       "https://www.ms.now/liveblog/jensen-huang-hearing-senate-nvidia-live-updates"
+      ]
+     ]
     }
    ],
    "next": {
-    "what": "Jensen Huang before the Senate Banking Committee in public (10 am Eastern)",
-    "utc": "2026-12-03T15:00:00Z"
+    "what": "Commerce Secretary Howard Lutnick due before the Senate Banking Committee; it can subpoena him if he does not come (hour not announced)",
+    "utc": "2026-12-17T15:00:00Z"
    }
   },
   {
@@ -2782,6 +2862,26 @@
      "when": "checked Thu 3 Dec",
      "tag": "NO CHANGE",
      "text": "No newer count was found today. The latest figures logged here are still 12,366 cases and 6,082 deaths."
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "reports of Wed 2 Dec and Thu 3 Dec",
+     "tag": "UPDATED",
+     "text": "The World Health Organization says more than 6,000 people have died and that the outbreak has reached seven provinces and 69 health zones, with Ituri province the centre. A news brief on Thursday quotes Congolese government figures of 12,254 cases and 6,025 deaths, a little lower than the 12,366 cases and 6,082 deaths logged here earlier; the sources do not agree and neither figure was checked against a World Health Organization bulletin in this scan. The same brief says the organization moved its response team for a time because of fighting in Ituri, and that the first doses of a trial vaccine against this strain, called Bundibugyo, have been given there.",
+     "src": [
+      [
+       "Associated Press via Times Argus",
+       "https://www.timesargus.com/news/world/ebola-death-toll-in-congo-exceeds-6-000-as-health-workers-endure-attacks/article_4582c175-dbe9-5959-8410-38f863882b24.html"
+      ],
+      [
+       "Rio Times",
+       "https://riotimesonline.com/africa-intelligence-brief-thursday-december-3-2026"
+      ],
+      [
+       "World Health Organization",
+       "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON619"
+      ]
+     ]
     }
    ]
   },
@@ -3450,6 +3550,12 @@
      "when": null,
      "tag": "NO CHANGE",
      "text": "No change."
+    },
+    {
+     "ed": "2026-12-04",
+     "when": null,
+     "tag": "NO CHANGE",
+     "text": "No change."
     }
    ]
   },
@@ -3735,6 +3841,26 @@
        "https://www.arabnews.com/saudi-arabia/saudi-air-defenses-intercept-houthi-drone-targeting-riyadh-ballistic-missile-targeting-jazan-3014898"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "Thu 3 Dec to early Fri 4 Dec",
+     "tag": "UPDATED",
+     "text": "A second day running: the Saudi-led coalition said early on Friday that it shot down a Houthi cruise missile over the Riyadh region, with no casualties or damage reported, and promised a firm response. France 24 says Thursday's debris hit, in the Al-Olaya district, was the first reported strike on central Riyadh in the war. The Houthis said they aimed at King Khalid International Airport and another sensitive site. Separately, four Syrian officers, among them Syria's navy commander, Major General Mohammad al-Saud, were killed at a Saudi naval base. Accounts conflict: officials told the Associated Press it was a Houthi strike, while Syria's defence ministry and Saudi defence officials called it an accident during a joint exercise. The Houthis had not claimed it.",
+     "src": [
+      [
+       "Anadolu Agency via Express Tribune",
+       "https://tribune.com.pk/story/2643862/saudi-led-coalition-intercepts-houthi-cruise-missile-over-riyadh-vows-firm-response"
+      ],
+      [
+       "France 24",
+       "https://www.france24.com/en/middle-east/20261203-houthi-rebels-strike-central-riyadh-for-first-time-in-years-long-war"
+      ],
+      [
+       "Associated Press via NBC News",
+       "https://www.nbcnews.com/world/saudi-arabia/navy-commander-4-syrian-officers-killed-houthi-attack-saudi-arabia-off-rcna612676"
+      ]
+     ]
     }
    ]
   },
@@ -4002,6 +4128,12 @@
        "https://www.upi.com/Top_News/US/2026/12/02/Wisconsin-congenital-measles-death/2231796188408/"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "checked Fri 4 Dec",
+     "tag": "NO CHANGE",
+     "text": "No newer national count found. The Centers for Disease Control and Prevention figure is still 6,039 cases as of 24 November, with 12 deaths this year."
     }
    ]
   },
@@ -4477,8 +4609,32 @@
        "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-investors-mourn-warren-buffett-090503924.html"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "Thu 3 Dec, close at 4 pm Eastern",
+     "tag": "UPDATED",
+     "text": "Shares fell early on the encryption warning, then recovered. The Standard and Poor's 500 closed up 0.06 percent at 7,405.98 after being down about 0.8 percent. The Nasdaq rose 0.34 percent to 24,773.02. The Dow slipped 0.20 percent to 51,156.87, ending a seven-day run of gains. Security companies jumped: Palo Alto Networks rose 14.6 percent and Cloudflare 12.5 percent. Salesforce fell 4.93 percent after a weak sales forecast. The November jobs report is due at 8:30 am Eastern on Friday; forecasts are for about 86,000 to 90,000 new jobs. The Federal Reserve decides on interest rates on 9 December.",
+     "src": [
+      [
+       "Associated Press via Yahoo Finance",
+       "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212014343.html"
+      ],
+      [
+       "Associated Press via WCVB",
+       "https://www.wcvb.com/article/bitcoin-drops-us-stocks-slip-ai-threats-encryption/74601910"
+      ],
+      [
+       "FXStreet",
+       "https://www.fxstreet.com/news/us-nonfarm-payrolls-expected-to-rise-in-november-202612040930"
+      ]
+     ]
     }
-   ]
+   ],
+   "next": {
+    "what": "United States jobs report for November (8:30 am Eastern); forecasts are for about 86,000 to 90,000 new jobs",
+    "utc": "2026-12-04T13:30:00Z"
+   }
   },
   {
    "id": "iran-dc-dirty-bomb",
@@ -4945,8 +5101,28 @@
        "https://www.fool.com/investing/2026/12/02/anthropic-stock-has-risen-4-days-in-a-row-here-s-the-growth-behind-it/"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "Thu 3 Dec, close",
+     "tag": "UPDATED",
+     "text": "Anthropic's shares jumped 8 percent to close at 121.04 dollars, a sixth day of gains and a new record. During the day they passed 123 dollars. The stock exchange operator Nasdaq said the company will join the Nasdaq-100, its index of 100 large companies, before trading opens on Monday 21 December, under a fast-entry rule for newly listed firms. Funds that copy the index then have to buy the shares. One report notes that a ban on early investors selling up to 303 million shares ends on 15 December.",
+     "src": [
+      [
+       "CNBC",
+       "https://www.cnbc.com/2026/12/03/anthropic-will-join-the-nasdaq-100-on-dec-21.html"
+      ],
+      [
+       "Stock Analysis",
+       "https://stockanalysis.com/stocks/ant/history/"
+      ]
+     ]
     }
-   ]
+   ],
+   "next": {
+    "what": "Anthropic joins the Nasdaq-100 index before the market opens (9:30 am Eastern)",
+    "utc": "2026-12-21T14:30:00Z"
+   }
   },
   {
    "id": "cyclone-akvan",
@@ -5967,7 +6143,7 @@
    "first": "2026-11-21",
    "next": {
     "what": "NTSB preliminary report on the Learjet 60 crash (usually about 30 days after; date not announced)",
-    "utc": "2026-12-04T17:00:00Z"
+    "utc": "2026-12-08T17:00:00Z"
    },
    "updates": [
     {
@@ -6155,6 +6331,12 @@
     {
      "ed": "2026-12-03",
      "when": "checked Thu 3 Dec",
+     "tag": "NO CHANGE",
+     "text": "Still no first report from the National Transportation Safety Board and no date announced."
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "checked Fri 4 Dec",
      "tag": "NO CHANGE",
      "text": "Still no first report from the National Transportation Safety Board and no date announced."
     }
@@ -7437,6 +7619,12 @@
      "when": null,
      "tag": "NO CHANGE",
      "text": "No change."
+    },
+    {
+     "ed": "2026-12-04",
+     "when": null,
+     "tag": "NO CHANGE",
+     "text": "No change."
     }
    ]
   },
@@ -7669,6 +7857,12 @@
      "when": null,
      "tag": "NO CHANGE",
      "text": "No change."
+    },
+    {
+     "ed": "2026-12-04",
+     "when": null,
+     "tag": "NO CHANGE",
+     "text": "No change."
     }
    ]
   },
@@ -7745,6 +7939,12 @@
      "when": null,
      "tag": "NO CHANGE",
      "text": "No change."
+    },
+    {
+     "ed": "2026-12-04",
+     "when": null,
+     "tag": "NO CHANGE",
+     "text": "No change."
     }
    ]
   },
@@ -7793,7 +7993,7 @@
   {
    "id": "spacex-million-satellites",
    "cat": "space",
-   "status": "developing",
+   "status": "watching",
    "title": "US clears SpaceX for up to one million satellites in space",
    "place": "Federal Communications Commission, Washington",
    "lat": 38.9,
@@ -7887,6 +8087,18 @@
      "when": "checked Thu 3 Dec",
      "tag": "NO CHANGE",
      "text": "Starship check: SpaceX has still not announced a date for Flight 16 and the Federal Aviation Administration has not cleared it. Listings say December, possibly slipping into early 2027. No change on the one-million-satellite licence."
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "checked Fri 4 Dec",
+     "tag": "NO CHANGE",
+     "text": "Starship check: SpaceX has still not announced a date for Flight 16 and the Federal Aviation Administration has not cleared it. Fan sites still disagree on whether it flies from Florida or Texas. One estimate puts a realistic launch at 20 to 31 December. No change on the one-million-satellite licence.",
+     "src": [
+      [
+       "Starlust",
+       "https://starlust.org/profile/starship-flight-16/"
+      ]
+     ]
     }
    ],
    "next": {
@@ -8063,6 +8275,12 @@
      "when": null,
      "tag": "NO CHANGE",
      "text": "No change."
+    },
+    {
+     "ed": "2026-12-04",
+     "when": null,
+     "tag": "NO CHANGE",
+     "text": "No change."
     }
    ]
   },
@@ -8230,6 +8448,12 @@
        "https://abcnews.com/International/wireStory/explosion-middle-school-eastern-afghanistan-kills-wounds-students-138493977"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "checked Fri 4 Dec",
+     "tag": "NO CHANGE",
+     "text": "No new toll or finding on the cause was found in today's search."
     }
    ]
   },
@@ -8361,6 +8585,18 @@
        "https://www.yahoo.com/news/world/articles/spanish-far-begin-talks-form-104508546.html"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "checked Fri 4 Dec",
+     "tag": "NO CHANGE",
+     "text": "No new step since Wednesday's meeting. The two parties say the talks will stay confidential until there is a deal. Reports say the People's Party is aiming for the vote that would make Alberto Nunez Feijoo prime minister between 15 and 20 January.",
+     "src": [
+      [
+       "The Spanish Eye",
+       "https://www.thespanisheye.com/2026/12/03/feijoo-and-abascal-meet-in-madrid-to-open-talks-on-spains-next-government/"
+      ]
+     ]
     }
    ]
   },
@@ -8437,6 +8673,12 @@
        "https://thenextweb.com/news/uk-dwp-universal-credit-back-online"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "checked Fri 4 Dec",
+     "tag": "NO CHANGE",
+     "text": "No further service was reported restored. Universal Credit is back online; no return date has been given for the state pension and Personal Independence Payment online services. Payments continue."
     }
    ]
   },
@@ -8444,7 +8686,7 @@
    "id": "falcon-double-launch",
    "title": "SpaceX flies two Falcon 9 rockets 12 hours apart",
    "cat": "space",
-   "status": "settled",
+   "status": "developing",
    "place": "Cape Canaveral, Florida and Vandenberg, California",
    "lat": 28.56,
    "lon": -80.58,
@@ -8502,11 +8744,31 @@
        "https://www.flightatlas.org/trackers/vandenberg"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "Thu 3 Dec",
+     "tag": "RESULT",
+     "text": "The secret NROL-132 satellite did not launch on Thursday. SpaceX's own mission page now targets Friday 4 December, in a three-hour window opening at 12:02 pm Pacific (3:02 pm Eastern) from Vandenberg in California, with a backup on Saturday. One listing says an earlier attempt was called off because of weather. The booster is on its 21st flight and will land on a ship in the Pacific. Before that, at 7:55 am Eastern on Friday, a Falcon 9 is due to lift off from Cape Canaveral in Florida with Canada's MDA CHORUS radar satellites; that was after this scan.",
+     "src": [
+      [
+       "SpaceX",
+       "https://www.spacex.com/launches/nrol132"
+      ],
+      [
+       "KEYT",
+       "https://keyt.com/vandenberg-space-base/2026/12/03/nrol-132-mission-scheduled-for-liftoff-from-vandenberg-space-force-base-friday/"
+      ],
+      [
+       "Space Coast Daily",
+       "https://spacecoastdaily.com/2026/12/spacex-set-for-mda-space-mda-chorus-mission-rocket-launch-from-cape-canaveral-on-friday-december-4/"
+      ]
+     ]
     }
    ],
    "next": {
-    "what": "Next SpaceX launch: Falcon 9 with the secret NROL-132 satellite from Vandenberg, California (12:16 pm Pacific; other listings say Friday 12:02 pm)",
-    "utc": "2026-12-03T20:16:00Z"
+    "what": "Two SpaceX launches on Friday: MDA CHORUS from Florida at 7:55 am Eastern, then the secret NROL-132 satellite from California at 3:02 pm Eastern (this countdown)",
+    "utc": "2026-12-04T20:02:00Z"
    }
   },
   {
@@ -8594,6 +8856,26 @@
        "https://ynetnews.com/article/syioxb6jql"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "Thu 3 Dec",
+     "tag": "UPDATED",
+     "text": "Negotiators for Gadi Eisenkot's party and the ultra-Orthodox United Torah Judaism party agreed on Thursday on an outline for drafting religious students into the army, after talks that ran through the night, the Jerusalem Post reports, quoting a senior source in that party. Its rabbis still have to approve it, and the source said they have refused twice before at this stage. With that party's seven seats and the lawmakers who broke from Naftali Bennett, Eisenkot would have a narrow majority. His bloc hopes to swear in a government on Monday. If it is not ready by Sunday's deadline he may ask the president for more time; the law allows up to two more weeks.",
+     "src": [
+      [
+       "Jerusalem Post",
+       "https://www.jpost.com/israel-news/politics-and-diplomacy/article-916969"
+      ],
+      [
+       "Ynet News",
+       "https://www.ynetnews.com/article/bk11ylc0jmg"
+      ],
+      [
+       "Haaretz",
+       "https://www.haaretz.com/israel-news/israel-politics/2026-12-03/ty-article/.premium/eisenkot-bloc-to-convene-following-haredi-coalition-talks-bennett-party-revolt/000001a2-3cea-dbe4-a3bb-7dfb61b30000"
+      ]
+     ]
     }
    ],
    "next": {
@@ -8640,6 +8922,12 @@
     },
     {
      "ed": "2026-12-03",
+     "when": null,
+     "tag": "NO CHANGE",
+     "text": "No change."
+    },
+    {
+     "ed": "2026-12-04",
      "when": null,
      "tag": "NO CHANGE",
      "text": "No change."
@@ -8760,6 +9048,22 @@
        "https://www.aa.com.tr/en/asia-pacific/kim-leaves-china-after-wrapping-up-1st-state-visit-report/4146116"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "Fri 4 Dec in North Korea (Thursday night Eastern)",
+     "tag": "UPDATED",
+     "text": "Kim Jong Un is home. North Korea's state news agency said he returned on Friday by private train after leaving Tianjin on Thursday, where he toured a dairy factory and the port. Senior Chinese official Wang Huning saw him off at the station. The agency called the trip, his seventh to China and the first named a state visit, a historic event.",
+     "src": [
+      [
+       "Korea Times",
+       "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261204/n-korean-leader-returns-home-after-state-visit-to-china-kcna"
+      ],
+      [
+       "Korea JoongAng Daily",
+       "https://www.koreajoongangdaily.com/korea/north-korean-leader-returns-home-after-state-visit-to-china-kcna/13005843"
+      ]
+     ]
     }
    ]
   },
@@ -8818,6 +9122,12 @@
      "when": "checked Thu 3 Dec",
      "tag": "NO CHANGE",
      "text": "No new development found today. The road crossings stay shut; rail freight at Narva continues under customs checks."
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "checked Fri 4 Dec",
+     "tag": "NO CHANGE",
+     "text": "No new report found in today's search. The road crossings stay shut."
     }
    ]
   },
@@ -8825,7 +9135,7 @@
    "id": "chiapas-quake",
    "title": "Magnitude 6.8 earthquake in Chiapas, southern Mexico",
    "cat": "acc",
-   "status": "developing",
+   "status": "quiet",
    "place": "Chiapas, Mexico",
    "lat": 16.475,
    "lon": -93.598,
@@ -8866,6 +9176,12 @@
      "when": "checked Thu 3 Dec",
      "tag": "NO CHANGE",
      "text": "No new damage report found in today's search."
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "checked Fri 4 Dec",
+     "tag": "NO CHANGE",
+     "text": "No new damage report found. Third scan with nothing new. Marked as gone quiet."
     }
    ]
   },
@@ -8920,6 +9236,22 @@
      "when": "checked Thu 3 Dec",
      "tag": "NO CHANGE",
      "text": "No new figures today. The government says the break-in at the export controls system is contained and it has not confirmed a breach of any other system. No one has been named as responsible."
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "update published by Thu 3 Dec",
+     "tag": "UPDATED",
+     "text": "Canada took its armed forces recruitment website offline as a precaution after its cyber security agency spotted suspicious activity; a check found no data was taken, a security news site reports. The government repeated its figures for the export controls system break-in: about 125,000 documents and about 4,600 people or organisations, all now told. That is still the only confirmed serious break-in, and nobody has been named as responsible.",
+     "src": [
+      [
+       "Government of Canada",
+       "https://www.canada.ca/en/global-affairs/news/2026/12/update-on-the-global-affairs-canada-cyber-security-breach.html"
+      ],
+      [
+       "The Cyber Express",
+       "https://thecyberexpress.com/canada-cyberattacks-armed-forces-portal/"
+      ]
+     ]
     }
    ]
   },
@@ -8927,7 +9259,7 @@
    "id": "sarkozy-appeal",
    "title": "France: appeals court upholds Sarkozy's conviction and five-year sentence",
    "cat": "world",
-   "status": "developing",
+   "status": "quiet",
    "place": "Paris, France",
    "lat": 48.86,
    "lon": 2.35,
@@ -8964,6 +9296,12 @@
      "when": "checked Thu 3 Dec",
      "tag": "NO CHANGE",
      "text": "No new development. His lawyers say they will go to France's highest appeals court, which looks only at points of law; he stays out of prison meanwhile."
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "checked Fri 4 Dec",
+     "tag": "NO CHANGE",
+     "text": "No new development. Third scan with nothing new. Marked as gone quiet."
     }
    ]
   },
@@ -9001,6 +9339,12 @@
     },
     {
      "ed": "2026-12-03",
+     "when": null,
+     "tag": "NO CHANGE",
+     "text": "No change."
+    },
+    {
+     "ed": "2026-12-04",
      "when": null,
      "tag": "NO CHANGE",
      "text": "No change."
@@ -9060,6 +9404,12 @@
        "https://www.trefis.com/stock/brk-b/articles/630525/will-buffett-s-157-billion-gift-weigh-on-berkshire-stock/2026-12-03"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "checked Fri 4 Dec",
+     "tag": "NO CHANGE",
+     "text": "No funeral or public memorial has been announced. Berkshire Hathaway still plans to honour him at its next annual meeting in Omaha."
     }
    ]
   },
@@ -9112,6 +9462,12 @@
        "https://www.euronews.com/2026/12/02/china-recently-conducted-space-based-weapons-system-test-pentagon-says"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "checked Fri 4 Dec",
+     "tag": "NO CHANGE",
+     "text": "No new detail found. The Pentagon has not said what the system is or whether it hit a target."
     }
    ]
   },
@@ -9160,6 +9516,12 @@
        "https://abcnews.com/US/26-million-flood-watch-heavy-rain-hits-southern/story?id=138560386"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "checked Fri 4 Dec",
+     "tag": "NO CHANGE",
+     "text": "No update found on the 72-year-old man missing in Lake Sherwood; the reports checked do not say he has been found."
     }
    ]
   },
@@ -9208,6 +9570,22 @@
        "https://theins.press/en/news/300195"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "attack now dated Wed 11 Nov",
+     "tag": "UPDATED",
+     "text": "The Associated Press now gives a date. The 15 crew were picked up on 11 November by the bulk carrier Napa and landed at Port Said the next day, according to that ship's insurer, a company called West. The Baltic Leader's last tracked position was off Alexandria at 4:31 am Greenwich time that day. The ship is presumed sunk, not confirmed. Its owner, MG-Flot, is under United States, British, Swiss and European Union sanctions. Russia, Ukraine and Egypt have still not commented, and nobody has claimed an attack.",
+     "src": [
+      [
+       "Associated Press via OPB",
+       "https://www.opb.org/article/2026/12/01/sanctioned-russian-cargo-ship-said-to-have-sunk-off-the-coast-of-egypt-after-coming-under-attack/"
+      ],
+      [
+       "Jerusalem Post",
+       "https://www.jpost.com/international/article-916693"
+      ]
+     ]
     }
    ]
   },
@@ -9243,6 +9621,12 @@
     },
     {
      "ed": "2026-12-03",
+     "when": null,
+     "tag": "NO CHANGE",
+     "text": "No change."
+    },
+    {
+     "ed": "2026-12-04",
      "when": null,
      "tag": "NO CHANGE",
      "text": "No change."
@@ -9294,6 +9678,18 @@
        "https://time.com/article/2026/12/02/epstein-files-transparency-act-ii-house-senate-passed/"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "checked Fri 4 Dec",
+     "tag": "NO CHANGE",
+     "text": "Not signed and not vetoed. The White House says it will review the bill like any other. Once it formally arrives the president has 10 days, not counting Sundays, to decide. Its author, Thomas Massie, says Congress has the votes to override a veto.",
+     "src": [
+      [
+       "Washington Examiner",
+       "https://www.washingtonexaminer.com/news/white-house/4821660/white-house-jeffrey-epstein-bill-thomas-massie-says-shouldnt-take-long-house-can-override-veto/"
+      ]
+     ]
     }
    ]
   },
@@ -9326,6 +9722,12 @@
        "https://www.washingtonpost.com/politics/2026/12/02/supreme-court-appears-skeptical-that-bans-ar-15-rifles-are-constitutional/"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "checked Fri 4 Dec",
+     "tag": "NO CHANGE",
+     "text": "Nothing new since the hearing. A ruling is expected by the end of June 2027."
     }
    ]
   },
@@ -9354,6 +9756,12 @@
        "https://www.skyatnightmagazine.com/news/gaia-data-release-4-december-2026"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": null,
+     "tag": "NO CHANGE",
+     "text": "No change."
     }
    ]
   },
@@ -9382,6 +9790,22 @@
        "https://technewsreel.com/cybersecurity/foxconn-and-accenture-confirm-separate-ransomware-breaches"
       ]
      ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": "checked Fri 4 Dec",
+     "tag": "UNPROVEN",
+     "text": "Still found only on technology and security sites, which credit the news site The Record. They quote Accenture as saying it is investigating the gang's claim and has no evidence of widespread impact on its own or its clients' systems, and Foxconn as saying servers were broken into and fixed and nothing was locked. The data sizes and the 15 million dollar demand remain the gangs' own claims.",
+     "src": [
+      [
+       "Cybersecurity Insiders",
+       "https://www.cybersecurity-insiders.com/accenture-and-foxconn-hit-by-inc-and-whitearmor-ransomware-gangs-in-separate-cyberattacks/"
+      ],
+      [
+       "MLQ.ai",
+       "https://mlq.ai/news/foxconn-and-accenture-confirm-breaches-after-ransomware-gangs-post-claims/"
+      ]
+     ]
     }
    ]
   },
@@ -9408,6 +9832,164 @@
       [
        "The Peninsula",
        "https://thepeninsulaqatar.com/article/02/12/2026/three-month-old-baby-among-four-killed-in-landslide-in-the-philippines"
+      ]
+     ]
+    },
+    {
+     "ed": "2026-12-04",
+     "when": null,
+     "tag": "NO CHANGE",
+     "text": "No change."
+    }
+   ]
+  },
+  {
+   "id": "encryption-ai-warning",
+   "title": "US agencies: AI has found weaknesses in some of today's encryption",
+   "cat": "tech",
+   "status": "developing",
+   "place": "Fort Meade, Maryland (National Security Agency)",
+   "lat": 39.11,
+   "lon": -76.77,
+   "first": "2026-12-04",
+   "updates": [
+    {
+     "ed": "2026-12-04",
+     "when": "statement Wed 2 Dec; markets reacted Thu 3 Dec",
+     "tag": "NEW",
+     "text": "Three United States government offices, the National Security Agency, the Cybersecurity and Infrastructure Security Agency and the Office of the National Cyber Director, said on Wednesday that American artificial intelligence (AI) companies had told them of discoveries that affect the security of some encryption in use today. Encryption is the maths that scrambles data so only the right person can read it. The statement said the advances do not present an immediate and widespread threat. It did not say which kinds of encryption are affected, and it did not name the companies that made the discoveries. The National Security Agency separately told owners of national security systems to speed up the move to newer methods called post-quantum cryptography. Eight technology companies, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle, backed the guidance and urged moving as soon as possible. Security writers guess from the agency's checklist that some elliptic curve methods are the ones in question; that is their reading, not confirmed. On Thursday Bitcoin, which relies on that kind of maths, fell about 12 percent and shares of security companies jumped.",
+     "src": [
+      [
+       "Associated Press via WCVB",
+       "https://www.wcvb.com/article/bitcoin-drops-us-stocks-slip-ai-threats-encryption/74601910"
+      ],
+      [
+       "SecureWorld",
+       "https://www.secureworld.io/industry-news/post-quantum-cryptography-nsa-ai-warning"
+      ],
+      [
+       "NewsNation",
+       "https://www.newsnationnow.com/business/your-money/bitcoin-crypto-market-encryption-concerns/"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "venezuela-gonzalez-returns",
+   "title": "Venezuela: opposition figure Edmundo Gonzalez returns from exile",
+   "cat": "world",
+   "status": "developing",
+   "place": "Caracas, Venezuela",
+   "lat": 10.6,
+   "lon": -66.99,
+   "first": "2026-12-04",
+   "updates": [
+    {
+     "ed": "2026-12-04",
+     "when": "late Thu 3 Dec",
+     "tag": "NEW",
+     "text": "Edmundo Gonzalez, the Venezuelan opposition figure who fled to Spain in September 2024 after an arrest warrant was issued against him, flew home from Madrid late on Thursday after about 27 months away. Supporters and the opposition leader Maria Corina Machado, who returned on 25 October, met him at the airport. Venezuela is run by an interim leader, Delcy Rodriguez, with the backing of the Trump administration. Gonzalez said his job is to help the country move toward a democracy that lasts.",
+     "src": [
+      [
+       "Al Jazeera",
+       "https://www.aljazeera.com/news/2026/12/3/venezuelan-opposition-figure-edmundo-gonzalez-returns-from-exile"
+      ],
+      [
+       "UPI",
+       "https://www.upi.com/Top_News/World-News/2026/12/03/latam-venezuela-gonzalez-return-exile/5301796323107/"
+      ],
+      [
+       "TRT World",
+       "https://trtworld.com/article/f0b852bb3fdd"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mauritania-migrant-boat",
+   "title": "Migrant boat from Senegal capsizes off Mauritania; at least 100 dead",
+   "cat": "acc",
+   "status": "developing",
+   "place": "off Nouadhibou, Mauritania",
+   "lat": 20.93,
+   "lon": -17.03,
+   "first": "2026-12-04",
+   "updates": [
+    {
+     "ed": "2026-12-04",
+     "when": "capsized Tue 1 Dec, by most reports",
+     "tag": "NEW",
+     "text": "An overcrowded boat carrying migrants from Senegal toward Spain's Canary Islands capsized near Nouadhibou on Mauritania's coast. The counts differ widely. The United Nations migration agency, the International Organization for Migration, said at least 100 people were killed and that it was still checking the numbers, France 24 reports. A local official in Bargny, the Senegalese fishing town the boat left on 19 November, said 395 people were on board and 224 are missing; some outlets report that figure as 224 dead. The first Associated Press report said at least 50.",
+     "src": [
+      [
+       "France 24",
+       "https://www.france24.com/en/africa/20261202-at-least-100-dead-as-migrant-boat-attempts-crossing-to-europe-from-senegal"
+      ],
+      [
+       "Associated Press via ABC News",
+       "https://abcnews.com/International/wireStory/boat-carrying-migrants-capsizes-off-mauritania-50-dead-138559397"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lebanon-hezbollah-protests",
+   "title": "Beirut: Hezbollah supporters clash with the army for a third day",
+   "cat": "world",
+   "status": "developing",
+   "place": "Beirut, Lebanon",
+   "lat": 33.89,
+   "lon": 35.5,
+   "first": "2026-12-04",
+   "updates": [
+    {
+     "ed": "2026-12-04",
+     "when": "Tue 1 Dec to Thu 3 Dec",
+     "tag": "NEW",
+     "text": "Supporters of Hezbollah, the armed Lebanese group backed by Iran, have blocked roads and clashed with soldiers in Beirut since Tuesday. It began when the cabinet sent the case of a truckload of explosives, seized at a checkpoint last month and acknowledged by Hezbollah as its own, to the Judicial Council, the court for crimes against national security. On Tuesday a car hit and killed a soldier during the protests, the Washington Post reports. On Wednesday police fired tear gas near the prime minister's office. By Thursday the army had sent armoured vehicles to reopen the airport road. Al Jazeera ties the unrest to the government's wider push to disarm the group.",
+     "src": [
+      [
+       "Washington Post",
+       "https://www.washingtonpost.com/world/2026/12/01/hezbollah-lebanon-weapons-cabinet-protests-israel/9c910dee-edae-11f1-9a60-dca748881cec_story.html"
+      ],
+      [
+       "Al Jazeera",
+       "https://www.aljazeera.com/video/newsfeed/2026/12/4/clashes-in-beirut-as-hezbollah-protests-enter-third-day"
+      ],
+      [
+       "Arab News",
+       "https://www.arabnews.com/middle-east/hezbollah-supporters-block-roads-clash-with-soldiers-in-beirut-for-second-day-3014976"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "europa-clipper-earth-flyby",
+   "title": "NASA's Europa Clipper swings past Earth on its way to Jupiter",
+   "cat": "space",
+   "status": "settled",
+   "place": "Earth flyby; flown from Pasadena, California",
+   "lat": 34.2,
+   "lon": -118.17,
+   "first": "2026-12-04",
+   "updates": [
+    {
+     "ed": "2026-12-04",
+     "when": "Thu 3 Dec, 3:14 pm Eastern",
+     "tag": "NEW",
+     "text": "NASA's Europa Clipper spacecraft flew past Earth at a height of 2,006 miles (3,228 kilometres), using the planet's gravity to pick up speed without burning fuel. NASA, the United States space agency, says the craft is healthy and on course. Teams used the pass to test its science instruments. It was the second and last such boost of the trip. It is due at Jupiter in 2030 to study the moon Europa, which has an ocean under its ice.",
+     "src": [
+      [
+       "NASA",
+       "https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/"
+      ],
+      [
+       "Space.com",
+       "https://space.com/space-exploration/launches-spacecraft/nasas-europa-clipper-slingshots-around-earth-today-on-its-way-to-the-jupiter-system"
       ]
      ]
     }
@@ -9656,11 +10238,11 @@
    "links": [
     [
      "World Desk",
-     "World-Desk-27Nov2026.html"
+     "archive/World-Desk-27Nov2026.html"
     ],
     [
      "Timeline",
-     "timelines/World-Events-Timeline-Update-27Nov2026.svg"
+     "archive/timelines/World-Events-Timeline-Update-27Nov2026.svg"
     ]
    ]
   },
@@ -9751,6 +10333,21 @@
     [
      "Timeline picture",
      "timelines/World-Events-Timeline-Update-03Dec2026.svg"
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "scan": "4 Dec, 6:50 am Eastern",
+   "headline": "United States agencies say AI has found weaknesses in some encryption: Bitcoin drops about 12 percent and security shares jump; Jensen Huang is grilled by the Senate for three hours; a third day of deadly strikes on Kyiv; Kim Jong Un is home",
+   "links": [
+    [
+     "World Desk",
+     "World-Desk-04Dec2026.html"
+    ],
+    [
+     "Timeline picture",
+     "timelines/World-Events-Timeline-Update-04Dec2026.svg"
     ]
    ]
   }
